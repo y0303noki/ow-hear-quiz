@@ -1,5 +1,6 @@
 import { ScoredHero } from "../lib/types";
 import HeroImage from "./HeroImage";
+import Link from "next/link";
 
 interface HeroCardProps {
   hero: ScoredHero;
@@ -42,7 +43,9 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
 
         {/* Hero name and role */}
         <div className="text-center space-y-1">
-          <h2 className={`${isTop ? "text-3xl" : "text-2xl"} font-bold`}>{hero.name_ja}</h2>
+          <Link href={`/hero/${hero.id}`} className="hover:opacity-80 transition-opacity">
+            <h2 className={`${isTop ? "text-3xl" : "text-2xl"} font-bold`}>{hero.name_ja}</h2>
+          </Link>
           <p className={`${roleTextColor} font-semibold`}>{hero.role_ja}</p>
         </div>
 

@@ -1,5 +1,6 @@
 import { ScoredHero } from "../lib/types";
 import HeroImage from "./HeroImage";
+import Link from "next/link";
 
 interface OppositeHeroCardProps {
   hero: ScoredHero;
@@ -33,7 +34,9 @@ export default function OppositeHeroCard({ hero, rank }: OppositeHeroCardProps) 
         {/* Hero info and reason */}
         <div className="flex-1 min-w-0 space-y-1">
           <div className="flex items-baseline gap-2">
-            <h3 className="text-base font-bold">{hero.name_ja}</h3>
+            <Link href={`/hero/${hero.id}`} className="hover:opacity-80 transition-opacity">
+              <h3 className="text-base font-bold">{hero.name_ja}</h3>
+            </Link>
             <p className={`text-xs ${roleTextColor} font-semibold`}>{hero.role_ja}</p>
           </div>
           
