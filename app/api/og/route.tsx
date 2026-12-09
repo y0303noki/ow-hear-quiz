@@ -73,7 +73,8 @@ export async function GET(request: NextRequest) {
           >
             {heroImageData && (
               <img
-                src={`data:image/webp;base64,${heroImageData.toString("base64")}`}
+                // @ts-ignore
+                src={heroImageData}
                 width="300"
                 height="300"
                 style={{

@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ogParams.append("third", result.top3[2].name_ja);
     }
 
-    const ogImageUrl = `${baseUrl}/api/og?${ogParams.toString()}`;
+    // Using simple OG until full image generation is fixed
+    const ogImageUrl = `${baseUrl}/api/og-simple?${ogParams.toString()}`;
 
     return {
       title: `${topHero.name_ja}（${topHero.role_ja}） | OWヒーロー診断`,
