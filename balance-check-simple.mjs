@@ -6,7 +6,7 @@ const heroes = quizData.heroes;
 const questionMap = Object.fromEntries(questions.map(q => [q.id, q]));
 
 // Simplified scorer matching the app logic
-const ORDER = ["q1", "q2", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"];
+const ORDER = ["q1", "q2", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
 const M64 = BigInt(2) ** BigInt(64) - BigInt(1);
 
 function splitmix(x) {

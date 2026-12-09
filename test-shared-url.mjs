@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 
 const shareUrl =
-  "http://localhost:3001/result?a=q1-duelist%2Cq2-jett%2Cq3-mid%2Cq4-high%2Cq5-flank%2Cq6-kill%2Cq7-mobile%2Cq8-attack%2Cq9-precise%2Cq10-skill";
+  "http://localhost:3001/result/q1-duelist%2Cq2-jett%2Cq12-rifle%2Cq4-high%2Cq5-flank%2Cq6-kill%2Cq11-solo%2Cq7-mobile%2Cq9-precise%2Cq10-skill";
 
 async function main() {
   const browser = await chromium.launch({ headless: true });

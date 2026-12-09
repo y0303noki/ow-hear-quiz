@@ -34,18 +34,23 @@ function scoreQuiz(answers, order) {
   answers.forEach((a) => {
     answerMap[a.questionId] = a;
   });
+
   const scores = {};
   heroes.forEach((h) => {
     scores[h.id] = 0;
   });
+
   let seed = BigInt(0);
 
   for (const qid of order) {
     const ans = answerMap[qid];
     if (!ans) continue;
+
     const q = questionMap[qid];
+    if (!q) continue;
     let choiceScores = {};
     let choiceIndex = 0;
+
     if (qid === "q2") {
       const q1ans = answerMap["q1"];
       if (!q1ans) continue;
@@ -61,9 +66,11 @@ function scoreQuiz(answers, order) {
         choiceIndex = q.choices.indexOf(choice);
       }
     }
+
     for (const [heroId, s] of Object.entries(choiceScores)) {
       scores[heroId] += s;
     }
+
     seed = (seed * BigInt(31) + BigInt(choiceIndex + 1)) & M64;
   }
 
@@ -72,7 +79,7 @@ function scoreQuiz(answers, order) {
     heroIndices[h.id] = i;
   });
 
-  return [...heroes].sort((a, b) => {
+  const sorted = [...heroes].sort((a, b) => {
     if (scores[a.id] !== scores[b.id]) return scores[b.id] - scores[a.id];
     const tbA = splitmix(
       (seed + splitmix(BigInt(heroIndices[a.id] * 7919 + 12345) & M64)) & M64
@@ -82,31 +89,37 @@ function scoreQuiz(answers, order) {
     );
     return Number(tbB >> BigInt(11)) - Number(tbA >> BigInt(11));
   });
+
+  return sorted[0].id;
 }
 
-function generateCombinations(order, sampleSize) {
-  const combinations = [];
+function generateSampleCombinations(order, sampleSize = 10000) {
   let seed = 42;
   function random() {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     return seed / 0x7fffffff;
   }
+
+  const combinations = [];
   for (let i = 0; i < sampleSize; i++) {
     const answers = [];
     let q1Choice = null;
     for (const qid of order) {
       const q = questionMap[qid];
-      let choices = [];
-      if (qid === "q2" && q1Choice) {
+      if (!q) continue;
+      if (qid === "q1") {
+        const choice = q.choices[Math.floor(random() * q.choices.length)];
+        q1Choice = choice.id;
+        answers.push({ questionId: qid, choiceId: choice.id });
+      } else if (qid === "q2") {
         const branch = q.branches[q1Choice];
-        if (branch) choices = branch.agent_options.map((o) => o.id);
+        const opts = branch.agent_options;
+        const choice = opts[Math.floor(random() * opts.length)];
+        answers.push({ questionId: qid, choiceId: choice.id });
       } else if (q.choices) {
-        choices = q.choices.map((c) => c.id);
+        const choice = q.choices[Math.floor(random() * q.choices.length)];
+        answers.push({ questionId: qid, choiceId: choice.id });
       }
-      if (!choices.length) continue;
-      const choiceId = choices[Math.floor(random() * choices.length)];
-      answers.push({ questionId: qid, choiceId, choiceLabel: choiceId });
-      if (qid === "q1") q1Choice = choiceId;
     }
     combinations.push(answers);
   }
@@ -115,88 +128,56 @@ function generateCombinations(order, sampleSize) {
 
 function runCheck(label, order, sampleSize = 10000) {
   console.log(`\n${"=".repeat(60)}`);
-  console.log(`${label}`);
-  console.log(`order: ${order.join(",")}`);
+  console.log(label);
   console.log("=".repeat(60));
-  const counts = {};
-  heroes.forEach((h) => {
-    counts[h.id] = 0;
-  });
-  for (const answers of generateCombinations(order, sampleSize)) {
-    counts[scoreQuiz(answers, order)[0].id]++;
+
+  const combinations = generateSampleCombinations(order, sampleSize);
+  const firstPlaceCounts = Object.fromEntries(heroes.map((h) => [h.id, 0]));
+
+  for (const answers of combinations) {
+    const winner = scoreQuiz(answers, order);
+    firstPlaceCounts[winner]++;
   }
+
   const stats = heroes
     .map((h) => ({
       id: h.id,
       name: h.name_ja,
-      count: counts[h.id],
-      pct: (counts[h.id] / sampleSize) * 100,
+      count: firstPlaceCounts[h.id],
+      pct: (firstPlaceCounts[h.id] / sampleSize) * 100,
     }))
     .sort((a, b) => b.count - a.count);
 
-  console.log("\nTop 5:");
-  stats.slice(0, 5).forEach((s, i) =>
+  console.log("\nTop 10:");
+  stats.slice(0, 10).forEach((s, i) =>
     console.log(`  ${i + 1}. ${s.name}: ${s.count} (${s.pct.toFixed(2)}%)`)
   );
-  console.log("\nBottom 5:");
+  console.log("\nBottom 10:");
   stats
-    .slice(-5)
+    .slice(-10)
     .reverse()
     .forEach((s, i) =>
       console.log(`  ${i + 1}. ${s.name}: ${s.count} (${s.pct.toFixed(2)}%)`)
     );
-  console.log(
-    `\nMin: ${stats[stats.length - 1].count} (${stats[stats.length - 1].pct.toFixed(2)}%)`
-  );
-  console.log(`Max: ${stats[0].count} (${stats[0].pct.toFixed(2)}%)`);
+
   const unreachable = stats.filter((s) => s.count === 0);
+  const min = stats[stats.length - 1];
+  const max = stats[0];
+  console.log(`\nMin: ${min.name} ${min.pct.toFixed(2)}%`);
+  console.log(`Max: ${max.name} ${max.pct.toFixed(2)}%`);
   console.log(
     unreachable.length === 0
       ? "✓ All heroes reachable as 1st"
       : `⚠️ Unreachable: ${unreachable.map((s) => s.name).join(", ")}`
   );
-  return stats;
+  return { stats, unreachable, min, max };
 }
 
-const SAMPLE = 10000;
-const beforeOrder = [
-  "q1", "q2", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10",
-];
-const afterOrder = [
-  "q1", "q2", "q12", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10",
-];
+const SAMPLE = 50000;
+const order = ["q1", "q2", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
+const result = runCheck("10Q (q3/q8 removed, q12 weight=7)", order, SAMPLE);
 
-const before = runCheck("BEFORE (current main, no q12)", beforeOrder, SAMPLE);
-const after = runCheck("AFTER (with q12)", afterOrder, SAMPLE);
-
-console.log(`\n${"=".repeat(60)}`);
-console.log("Biggest movers (after - before, pp)");
-console.log("=".repeat(60));
-const beforeMap = Object.fromEntries(before.map((s) => [s.id, s]));
-const movers = after
-  .map((s) => ({
-    name: s.name,
-    before: beforeMap[s.id].pct,
-    after: s.pct,
-    delta: s.pct - beforeMap[s.id].pct,
-  }))
-  .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
-
-console.log("\nTop 5 gainers:");
-movers
-  .filter((m) => m.delta > 0)
-  .slice(0, 5)
-  .forEach((m, i) =>
-    console.log(
-      `  ${i + 1}. ${m.name}: ${m.before.toFixed(2)}% → ${m.after.toFixed(2)}% (+${m.delta.toFixed(2)}pp)`
-    )
-  );
-console.log("\nTop 5 losers:");
-movers
-  .filter((m) => m.delta < 0)
-  .slice(0, 5)
-  .forEach((m, i) =>
-    console.log(
-      `  ${i + 1}. ${m.name}: ${m.before.toFixed(2)}% → ${m.after.toFixed(2)}% (${m.delta.toFixed(2)}pp)`
-    )
-  );
+console.log("\nSUMMARY");
+console.log(
+  `min=${result.min.pct.toFixed(2)}% max=${result.max.pct.toFixed(2)}% unreachable=${result.unreachable.length}`
+);

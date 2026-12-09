@@ -7,7 +7,8 @@ const questions = data.questions;
 const questionMap = Object.fromEntries(questions.map((q: any) => [q.id, q]));
 
 // Display order: Q12 3rd (after Q2), Q11 8th (after Q6). Internal IDs kept for share-code compatibility.
-const ORDER = ["q1", "q2", "q12", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"];
+// q3 / q8 are intentional gaps (share URL / result-code compatibility)
+const ORDER = ["q1", "q2", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
 
 function getQ2List(role: string, view: "web" | "chat"): AgentOption[] {
   const q2 = questionMap["q2"];
@@ -278,7 +279,7 @@ function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answ
       q9: "攻撃の気持ちよさより、味方を蘇生させる瞬間が魅力",
     },
     widowmaker: {
-      q3: "近距離より、遠く離れた位置から一撃で狙撃",
+      q12: "近距離武器より、オペレーターのような遠距離の一撃",
       q5: "前線より、後方からの完璧なヘッドショットが武器",
     },
     doomfist: {
@@ -294,8 +295,8 @@ function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answ
       q10: "個人技より、テレポーターで味方全体の動きをサポート",
     },
     torbjorn: {
-      q8: "攻めより、タレットを置いて守りを固めるスタイル",
       q5: "側面攻撃より、拠点に構えて守り抜く",
+      q9: "精密射撃より、タレットでエリアを固めて守り抜く",
     },
   };
 
@@ -305,13 +306,11 @@ function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answ
     { id: "q1", weight: 10 },
     { id: "q10", weight: 9 },
     { id: "q4", weight: 8 },
+    { id: "q12", weight: 7 },
     { id: "q6", weight: 7 },
     { id: "q11", weight: 6 },
     { id: "q5", weight: 6 },
-    { id: "q12", weight: 5 },
     { id: "q7", weight: 5 },
-    { id: "q3", weight: 4 },
-    { id: "q8", weight: 3 },
   ];
 
   // Try to find an unused question first
@@ -403,10 +402,10 @@ function generateReasons(heroId: string, answerMap: { [qid: string]: Answer }, c
     { id: "q1", weight: 10 },
     { id: "q10", weight: 9 },
     { id: "q4", weight: 8 },
+    { id: "q12", weight: 7 },
     { id: "q6", weight: 7 },
     { id: "q11", weight: 6 },
     { id: "q5", weight: 6 },
-    { id: "q12", weight: 5 },
     { id: "q7", weight: 5 },
   ];
 
