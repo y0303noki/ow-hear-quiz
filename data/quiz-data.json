@@ -1781,7 +1781,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -1805,7 +1805,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -1828,7 +1828,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -1845,7 +1845,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -1903,7 +1903,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -1927,7 +1927,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -1952,7 +1952,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -2014,7 +2014,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -2040,7 +2040,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -2063,7 +2063,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -2125,8 +2125,10 @@
         "ashe": 8,
         "cassidy": 8,
         "freja": 8,
+        "hanzo": 12,
         "illari": 4,
         "sierra": 8,
+        "widowmaker": 12,
         "zenyatta": 8
        }
       },
@@ -2301,7 +2303,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -2324,8 +2326,10 @@
         "ashe": 8,
         "cassidy": 8,
         "freja": 8,
+        "hanzo": 12,
         "illari": 4,
         "sierra": 8,
+        "widowmaker": 12,
         "zenyatta": 8
        }
       },
@@ -2411,7 +2415,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -2621,7 +2625,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -2760,7 +2764,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -3123,7 +3127,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -3147,7 +3151,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -3170,7 +3174,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -3187,7 +3191,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -3245,7 +3249,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -3269,7 +3273,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -3294,7 +3298,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -3532,7 +3536,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
@@ -3734,7 +3738,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -4026,7 +4030,7 @@
        "scores": {
         "anran": 12,
         "dva": 4,
-        "echo": 4,
+        "echo": 12,
         "genji": 8,
         "hazard": 4,
         "jetpackcat": 4,
@@ -4053,7 +4057,7 @@
        "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
        "scores": {
         "bastion": 8,
-        "brigitte": 12,
+        "brigitte": 8,
         "cassidy": 8,
         "doomfist": 8,
         "emre": 12,
@@ -4077,7 +4081,7 @@
        "archetype": "explosive",
        "archetype_ja": "爆発・範囲攻撃で崩す",
        "scores": {
-        "echo": 4,
+        "echo": 8,
         "junkrat": 12,
         "pharah": 8,
         "sigma": 8,
