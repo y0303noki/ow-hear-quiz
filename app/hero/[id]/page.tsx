@@ -201,7 +201,10 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
   const q12Label = getChoiceLabel("q12", hero.profile.q12);
   if (q12Label) {
     recommendations.push({
-      text: `メイン武器は「${q12Label}」寄りな人`,
+      text:
+        hero.profile.q12 === "any"
+          ? "VALORANTの武器は状況で買い分ける人"
+          : `メイン武器は「${q12Label}」寄りな人`,
       weight: 5,
     });
   }

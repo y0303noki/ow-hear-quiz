@@ -343,7 +343,7 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "メイスと盾で近接戦闘を行い、攻撃で周囲の味方を回復。前線付近で戦いながら味方を守る。",
    "q2_levels": {
@@ -804,7 +804,7 @@
     "q10": "deny",
     "q11": "solo",
     "q2_old": "smoke",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "跳ねるグレネードを撃ち、トラップで通路を封じる。範囲攻撃と設置で動きを止める。",
    "q2_levels": {
@@ -1005,7 +1005,7 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "rifle"
+    "q12": "any"
    },
    "blurb": "味方にくっついて回復やダメージブースト、復活も可能。後方から味方を継続支援。",
    "q2_levels": {
@@ -1062,7 +1062,7 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
    "q2_levels": {
@@ -1119,7 +1119,7 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "ジェットパックで飛び、ロケット弾で範囲攻撃。上空から撃ち下ろす。",
    "q2_levels": {
@@ -1205,7 +1205,7 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "大きなバリア・シールドとロケット・ハンマーで味方を率いて前進。先頭に立ってチームを引っ張る。",
    "q2_levels": {
@@ -1433,7 +1433,7 @@
     "q10": "deny",
     "q11": "follow",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "any"
    },
    "blurb": "テレポーターやタレットを設置し、ビームで削る。設置物でエリアをコントロール。",
    "q2_levels": {
@@ -1604,7 +1604,7 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "speed",
-    "q12": "close"
+    "q12": "any"
    },
    "blurb": "ジャンプ・パックで敵陣に飛び込み、バリアで味方の前線を作る。位置取りで勝負し、先頭で仕掛ける。",
    "q2_levels": {
@@ -5106,12 +5106,10 @@
       "lifeweaver": 5,
       "mauga": 5,
       "mei": 5,
-      "mercy": 5,
       "orisa": 5,
       "ramattra": 5,
       "sigma": 5,
       "soldier76": 5,
-      "symmetra": 5,
       "zarya": 5
      },
      "reason_phrase": "ヴァンダルやファントムのような継続ヒットスキャンの撃ち合いが得意"
@@ -5156,24 +5154,33 @@
      "id": "close",
      "label": "ジャッジ／バッキー／スペクター",
      "scores": {
-      "brigitte": 5,
       "doomfist": 5,
       "hazard": 5,
       "junkerqueen": 5,
-      "junkrat": 5,
       "lucio": 5,
-      "moira": 5,
-      "pharah": 5,
       "reaper": 5,
-      "reinhardt": 5,
       "roadhog": 5,
       "tracer": 5,
       "vendetta": 5,
       "venture": 5,
-      "winston": 5,
       "wreckingball": 5
      },
      "reason_phrase": "ジャッジやバッキー、スペクターのような近距離戦が得意"
+    },
+    {
+     "id": "any",
+     "label": "特にこだわりない（状況で買い分ける）",
+     "scores": {
+      "brigitte": 5,
+      "junkrat": 5,
+      "mercy": 5,
+      "moira": 5,
+      "pharah": 5,
+      "reinhardt": 5,
+      "symmetra": 5,
+      "winston": 5
+     },
+     "reason_phrase": "状況に合わせて武器を買い分ける柔軟な立ち回りが得意"
     }
    ]
   }
