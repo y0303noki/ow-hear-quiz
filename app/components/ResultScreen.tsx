@@ -5,19 +5,29 @@ import { Answer, ScoredHero, QuizResult } from "../lib/types";
 import { scoreQuizWithBottom } from "../lib/scorer";
 import HeroCard from "./HeroCard";
 import OppositeHeroCard from "./OppositeHeroCard";
+import ShareButtons from "./ShareButtons";
 
 interface ResultScreenProps {
-  answers: Answer[];
+  answers?: Answer[];
+  result?: QuizResult;
   onRestart: () => void;
+  isSharedResult?: boolean;
 }
 
-export default function ResultScreen({ answers, onRestart }: ResultScreenProps) {
-  const [result, setResult] = useState<QuizResult | null>(null);
+export default function ResultScreen({
+  answers,
+  result: propResult,
+  onRestart,
+  isSharedResult = false,
+}: ResultScreenProps) {
+  const [result, setResult] = useState<QuizResult | null>(propResult || null);
 
   useEffect(() => {
-    const scored = scoreQuizWithBottom(answers, "web");
-    setResult(scored);
-  }, [answers]);
+    if (!propResult && answers) {
+      const scored = scoreQuizWithBottom(answers, "web");
+      setResult(scored);
+    }
+  }, [answers, propResult]);
 
   if (!result) {
     return <div className="min-h-screen flex items-center justify-center">計算中...</div>;
@@ -37,7 +47,29 @@ export default function ResultScreen({ answers, onRestart }: ResultScreenProps) 
         {/* Top result */}
         <div className="space-y-4">
           <HeroCard hero={topHero} rank={1} isTop={true} />
+
+          {/* Share buttons */}
+          {!isSharedResult && answers && (
+            <ShareButtons
+              hero={topHero}
+              secondPlace={result.top3[1]?.name_ja}
+              thirdPlace={result.top3[2]?.name_ja}
+              answers={answers}
+            />
+          )}
         </div>
+
+        {/* Self-diagnosis button for shared results */}
+        {isSharedResult && (
+          <div className="text-center">
+            <button
+              onClick={onRestart}
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-lg transition-all"
+            >
+              自分も診断する
+            </button>
+          </div>
+        )}
 
         {/* 2nd and 3rd */}
         <div className="grid md:grid-cols-2 gap-4">
