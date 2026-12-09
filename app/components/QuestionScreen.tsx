@@ -38,6 +38,11 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
   };
 
   const handleAnswer = (choiceId: string, choiceLabel: string) => {
+    // Blur the active element to prevent sticky focus on mobile
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     const newAnswers = [...answers, { questionId: currentQuestionId, choiceId, choiceLabel }];
     setAnswers(newAnswers);
 
@@ -98,12 +103,12 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
         <div className="bg-gray-800 rounded-lg p-6 md:p-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">{currentQuestion.text}</h2>
 
-          <div className="space-y-3">
+          <div key={currentQuestionId} className="space-y-3">
             {options.map((option: any) => (
               <button
                 key={option.id}
                 onClick={() => handleAnswer(option.id, option.label)}
-                className="w-full text-left p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition-all transform hover:scale-[1.02] border-2 border-transparent hover:border-purple-500"
+                className="w-full text-left p-4 bg-gray-700 rounded-lg transition-all border-2 border-transparent choice-button"
               >
                 <span className="text-lg">{option.label}</span>
               </button>
