@@ -26,12 +26,22 @@ export default function StartScreen({ onStart }: StartScreenProps) {
           </p>
         </div>
 
-        <button
-          onClick={onStart}
-          className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-12 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg"
-        >
-          診断を始める
-        </button>
+        <div className="space-y-4">
+          <button
+            onClick={onStart}
+            className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-12 rounded-lg text-xl transition-all transform hover:scale-105 shadow-lg w-full sm:w-auto"
+          >
+            診断を始める
+          </button>
+          <div className="text-center">
+            <a
+              href="/heroes"
+              className="inline-block text-gray-400 hover:text-white transition-colors text-sm"
+            >
+              ヒーローから探す →
+            </a>
+          </div>
+        </div>
 
         <footer className="text-xs text-gray-500 pt-8">
           非公式ファンメイド診断です。イラストは非公式のファンアートです。
