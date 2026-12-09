@@ -75,7 +75,7 @@ export default function ResultScreen({ answers, onRestart }: ResultScreenProps) 
 
         {/* Footer */}
         <footer className="text-xs text-gray-500 text-center pt-8">
-          非公式ファンメイド診断です。
+          非公式ファンメイド診断です。イラストは非公式のファンアートです。
           <br />
           OverwatchはBlizzard Entertainment、VALORANTはRiot Gamesの商標です。
         </footer>

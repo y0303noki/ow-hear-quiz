@@ -30,7 +30,7 @@ export default function HeroImage({ heroId, heroName, role, size }: HeroImagePro
   if (imageError) {
     return (
       <div
-        className={`${sizeClasses[size]} ${roleColor} rounded-full flex items-center justify-center text-white font-bold ${
+        className={`${sizeClasses[size]} ${roleColor} rounded-lg flex items-center justify-center text-white font-bold ${
           size === "large" ? "text-6xl" : size === "medium" ? "text-4xl" : "text-2xl"
         }`}
       >
@@ -40,7 +40,7 @@ export default function HeroImage({ heroId, heroName, role, size }: HeroImagePro
   }
 
   return (
-    <div className={`${sizeClasses[size]} rounded-full overflow-hidden bg-gray-700`}>
+    <div className={`${sizeClasses[size]} rounded-lg overflow-hidden bg-gray-900`}>
       <img
         src={imagePath}
         alt={heroName}
