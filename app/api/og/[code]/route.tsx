@@ -73,9 +73,9 @@ export async function GET(
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "flex-start",
             backgroundColor: "#0f172a",
-            padding: "60px",
+            padding: "50px 60px",
           }}
         >
           <div
@@ -83,17 +83,19 @@ export async function GET(
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: "30px",
+              gap: "20px",
+              width: "100%",
             }}
           >
             {/* Title */}
             <div
               style={{
                 display: "flex",
-                fontSize: 48,
+                fontSize: 36,
                 fontWeight: 700,
                 color: "#e2e8f0",
-                marginBottom: "20px",
+                marginTop: "0px",
+                marginBottom: "10px",
               }}
             >
               VALORANTプレイヤー向け OWヒーロー診断
@@ -103,8 +105,8 @@ export async function GET(
             {heroImageBase64 && (
               <img
                 src={heroImageBase64}
-                width={300}
-                height={300}
+                width={220}
+                height={220}
                 style={{
                   borderRadius: "16px",
                   border: `4px solid ${roleColor}`,
@@ -117,9 +119,10 @@ export async function GET(
             <div
               style={{
                 display: "flex",
-                fontSize: 72,
+                fontSize: 56,
                 fontWeight: 700,
                 color: "#ffffff",
+                marginTop: "10px",
               }}
             >
               {topHero.name_ja}
@@ -129,7 +132,7 @@ export async function GET(
             <div
               style={{
                 display: "flex",
-                fontSize: 36,
+                fontSize: 32,
                 fontWeight: 600,
                 color: roleColor,
               }}
@@ -143,14 +146,14 @@ export async function GET(
                 style={{
                   display: "flex",
                   flexDirection: "row",
-                  gap: "30px",
-                  marginTop: "20px",
+                  gap: "24px",
+                  marginTop: "12px",
                 }}
               >
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 28,
+                    fontSize: 24,
                     color: "#94a3b8",
                   }}
                 >
@@ -159,7 +162,7 @@ export async function GET(
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 28,
+                    fontSize: 24,
                     color: "#94a3b8",
                   }}
                 >
