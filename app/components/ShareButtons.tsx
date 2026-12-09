@@ -6,6 +6,7 @@ import {
   generateShareUrl,
   generateXShareUrl,
   generateXShareText,
+  encodeAnswers,
 } from "../lib/shareUtils";
 
 interface ShareButtonsProps {
@@ -42,14 +43,15 @@ export default function ShareButtons({
   };
 
   const getOgImageUrl = () => {
-    const params = new URLSearchParams({
-      hero: hero.id,
-      name: hero.name_ja,
-      role: hero.role_ja,
-    });
-    if (secondPlace) params.append("second", secondPlace);
-    if (thirdPlace) params.append("third", thirdPlace);
-    return `/api/og?${params.toString()}`;
+    // Use the same code-based OG route as metadata
+    const encoded = encodeAnswers(
+      answers.map((a) => ({
+        questionId: a.questionId,
+        choiceId: a.choiceId,
+        choiceLabel: a.choiceLabel,
+      }))
+    );
+    return `/api/og/${encodeURIComponent(encoded)}`;
   };
 
   const handleImageShare = async () => {

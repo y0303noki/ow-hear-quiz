@@ -11,7 +11,8 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const resolvedParams = await params;
-    const answers = decodeAnswers(decodeURIComponent(resolvedParams.code));
+    const code = decodeURIComponent(resolvedParams.code);
+    const answers = decodeAnswers(code);
     if (!answers) {
       return {
         title: "診断結果 | OWヒーロー診断",
@@ -22,22 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const topHero = result.top3[0];
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ow-hear-quiz.vercel.app";
 
-    const ogParams = new URLSearchParams({
-      hero: topHero.id,
-      name: topHero.name_ja,
-      role: topHero.role_ja,
-    });
-
-    if (result.top3[1]) {
-      ogParams.append("second", result.top3[1].name_ja);
-    }
-    if (result.top3[2]) {
-      ogParams.append("third", result.top3[2].name_ja);
-    }
-
-    // Using og-simple temporarily due to base64 image size limits
-    // Full hero image version requires further optimization
-    const ogImageUrl = `${baseUrl}/api/og-simple?${ogParams.toString()}`;
+    // Server-rendered OG image with hero art
+    const ogImageUrl = `${baseUrl}/api/og/${encodeURIComponent(code)}`;
 
     return {
       title: `${topHero.name_ja}（${topHero.role_ja}） | OWヒーロー診断`,
