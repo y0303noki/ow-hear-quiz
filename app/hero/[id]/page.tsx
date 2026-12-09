@@ -188,6 +188,24 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     });
   }
 
+  // Q11: Team role
+  const q11Label = getChoiceLabel("q11", hero.profile.q11);
+  if (q11Label) {
+    recommendations.push({
+      text: `チームでは「${q11Label}」タイプの人`,
+      weight: 6,
+    });
+  }
+
+  // Q12: VALORANT weapon
+  const q12Label = getChoiceLabel("q12", hero.profile.q12);
+  if (q12Label) {
+    recommendations.push({
+      text: `メイン武器は「${q12Label}」寄りな人`,
+      weight: 5,
+    });
+  }
+
   // Sort by weight (highest first) and return
   return recommendations.sort((a, b) => b.weight - a.weight);
 }

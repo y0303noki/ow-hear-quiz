@@ -30,10 +30,10 @@ function generateRandomAnswers(): Answer[] {
     });
   }
 
-  // Q3-Q10: Random choices
-  for (let i = 3; i <= 10; i++) {
-    const question = questions.find((q) => q.id === `q${i}`)!;
-    if (question.choices) {
+  // Remaining non-branched questions (including q11, q12)
+  for (const qid of ["q12", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"]) {
+    const question = questions.find((q) => q.id === qid)!;
+    if (question?.choices) {
       const choice =
         question.choices[Math.floor(Math.random() * question.choices.length)];
       answers.push({
