@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Answer, ScoredHero } from "../lib/types";
-import { scoreQuiz } from "../lib/scorer";
+import { Answer, ScoredHero, QuizResult } from "../lib/types";
+import { scoreQuizWithBottom } from "../lib/scorer";
 import HeroCard from "./HeroCard";
+import OppositeHeroCard from "./OppositeHeroCard";
 
 interface ResultScreenProps {
   answers: Answer[];
@@ -11,18 +12,18 @@ interface ResultScreenProps {
 }
 
 export default function ResultScreen({ answers, onRestart }: ResultScreenProps) {
-  const [results, setResults] = useState<ScoredHero[]>([]);
+  const [result, setResult] = useState<QuizResult | null>(null);
 
   useEffect(() => {
-    const scored = scoreQuiz(answers, "web");
-    setResults(scored);
+    const scored = scoreQuizWithBottom(answers, "web");
+    setResult(scored);
   }, [answers]);
 
-  if (results.length === 0) {
+  if (!result) {
     return <div className="min-h-screen flex items-center justify-center">計算中...</div>;
   }
 
-  const topHero = results[0];
+  const topHero = result.top3[0];
 
   return (
     <div className="min-h-screen flex flex-col px-4 py-8">
@@ -40,9 +41,26 @@ export default function ResultScreen({ answers, onRestart }: ResultScreenProps) 
 
         {/* 2nd and 3rd */}
         <div className="grid md:grid-cols-2 gap-4">
-          {results.slice(1, 3).map((hero) => (
+          {result.top3.slice(1, 3).map((hero) => (
             <HeroCard key={hero.id} hero={hero} rank={hero.rank} isTop={false} />
           ))}
+        </div>
+
+        {/* Opposite heroes section */}
+        <div className="space-y-4 pt-8">
+          <div className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              真逆のヒーロー TOP3
+            </h2>
+            <p className="text-sm text-gray-400 mt-2">
+              あなたのプレイスタイルとは対照的なヒーロー
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-3">
+            {result.bottom3.map((hero, idx) => (
+              <OppositeHeroCard key={hero.id} hero={hero} rank={idx + 1} />
+            ))}
+          </div>
         </div>
 
         {/* Restart button */}

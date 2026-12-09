@@ -57,7 +57,7 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
           <div className="w-full space-y-2 pt-2">
             <h3 className="font-semibold text-sm text-gray-400">選ばれた理由:</h3>
             <ul className="space-y-1">
-              {hero.reasons.map((reason, idx) => (
+              {hero.reasons.slice(0, isTop ? 4 : 2).map((reason, idx) => (
                 <li key={idx} className="text-sm text-gray-300 flex items-start">
                   <span className="mr-2">•</span>
                   <span>{reason}</span>

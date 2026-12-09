@@ -33,11 +33,13 @@ export interface Question {
     id: string;
     label: string;
     scores: { [heroId: string]: number };
+    reason_phrase?: string;
   }>;
   branch_on?: string;
   level_points?: { [level: string]: number };
   archetypes?: { [key: string]: string };
   agent_archetype?: { [agent: string]: string };
+  reason_archetypes?: { [key: string]: string };
   branches?: {
     [roleId: string]: {
       q1_choice: string;
@@ -84,4 +86,9 @@ export interface ScoredHero {
   score: number;
   blurb: string;
   reasons: string[];
+}
+
+export interface QuizResult {
+  top3: ScoredHero[];
+  bottom3: ScoredHero[];
 }
