@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
+import type { Metadata } from "next";
 import ResultScreen from "../components/ResultScreen";
 import { decodeAnswers } from "../lib/shareUtils";
 import { scoreQuizWithBottom } from "../lib/scorer";

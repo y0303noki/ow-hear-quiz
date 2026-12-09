@@ -41,11 +41,23 @@ export default function ShareButtons({
     }
   };
 
+  const getOgImageUrl = () => {
+    const params = new URLSearchParams({
+      hero: hero.id,
+      name: hero.name_ja,
+      role: hero.role_ja,
+    });
+    if (secondPlace) params.append("second", secondPlace);
+    if (thirdPlace) params.append("third", thirdPlace);
+    return `/api/og?${params.toString()}`;
+  };
+
   const handleImageShare = async () => {
     setIsGeneratingImage(true);
     try {
-      const { generateOgImage } = await import("../lib/imageGenerator");
-      const blob = await generateOgImage(hero, secondPlace, thirdPlace);
+      const ogUrl = getOgImageUrl();
+      const response = await fetch(ogUrl);
+      const blob = await response.blob();
 
       const shareText = generateXShareText(hero.name_ja, hero.role_ja);
       const file = new File([blob], `ow-hero-${hero.id}.png`, {
@@ -77,8 +89,9 @@ export default function ShareButtons({
   const handleSaveImage = async () => {
     setIsGeneratingImage(true);
     try {
-      const { generateOgImage } = await import("../lib/imageGenerator");
-      const blob = await generateOgImage(hero, secondPlace, thirdPlace);
+      const ogUrl = getOgImageUrl();
+      const response = await fetch(ogUrl);
+      const blob = await response.blob();
 
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 

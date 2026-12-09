@@ -36,7 +36,7 @@ export function generateShareUrl(answers: Answer[]): string {
     typeof window !== "undefined"
       ? window.location.origin
       : "https://ow-hear-quiz.vercel.app";
-  return `${baseUrl}/result?a=${encoded}`;
+  return `${baseUrl}/result/${encoded}`;
 }
 
 // Generate X (Twitter) share text
