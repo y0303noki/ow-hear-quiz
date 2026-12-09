@@ -546,7 +546,7 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "rifle"
    },
    "blurb": "飛行しながら粘着爆弾などで攻撃し、敵に変身できる。状況に応じて立ち回りを変えられる。",
    "q2_levels": {
@@ -804,7 +804,7 @@
     "q10": "deny",
     "q11": "solo",
     "q2_old": "smoke",
-    "q12": "sniper"
+    "q12": "close"
    },
    "blurb": "跳ねるグレネードを撃ち、トラップで通路を封じる。範囲攻撃と設置で動きを止める。",
    "q2_levels": {
@@ -862,7 +862,7 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "sniper"
+    "q12": "precision"
    },
    "blurb": "クナイのヘッドショットと味方へのテレポート、すずで無敵化。狙撃とサポートを両立。",
    "q2_levels": {
@@ -1119,7 +1119,7 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "close"
    },
    "blurb": "ジェットパックで飛び、ロケット弾で範囲攻撃。上空から撃ち下ろす。",
    "q2_levels": {
@@ -1318,7 +1318,7 @@
     "q10": "deny",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "sniper"
+    "q12": "rifle"
    },
    "blurb": "浮遊しながらバリアや重力の力で戦線をコントロール。前線を守りつつ範囲で制圧。",
    "q2_levels": {
@@ -5097,20 +5097,22 @@
      "id": "rifle",
      "label": "ヴァンダル／ファントム",
      "scores": {
-      "soldier76": 5,
       "bastion": 5,
-      "orisa": 5,
-      "dva": 5,
-      "zarya": 5,
-      "mercy": 5,
-      "lifeweaver": 5,
-      "jetpackcat": 5,
-      "domina": 5,
-      "mauga": 5,
       "dmon": 5,
-      "symmetra": 5,
+      "domina": 5,
+      "dva": 5,
+      "echo": 5,
+      "jetpackcat": 5,
+      "lifeweaver": 5,
+      "mauga": 5,
       "mei": 5,
-      "ramattra": 5
+      "mercy": 5,
+      "orisa": 5,
+      "ramattra": 5,
+      "sigma": 5,
+      "soldier76": 5,
+      "symmetra": 5,
+      "zarya": 5
      },
      "reason_phrase": "ヴァンダルやファントムのような継続ヒットスキャンの撃ち合いが得意"
     },
@@ -5120,17 +5122,12 @@
      "scores": {
       "ana": 5,
       "ashe": 5,
-      "echo": 5,
+      "doctrine": 5,
       "freja": 5,
       "hanzo": 5,
-      "widowmaker": 5,
-      "pharah": 5,
-      "sojourn": 5,
       "sierra": 5,
-      "sigma": 5,
-      "junkrat": 5,
-      "doctrine": 5,
-      "kiriko": 5
+      "sojourn": 5,
+      "widowmaker": 5
      },
      "reason_phrase": "オペレーターやマーシャルのような遠距離の一撃が得意"
     },
@@ -5138,19 +5135,20 @@
      "id": "precision",
      "label": "シェリフ／ガーディアン",
      "scores": {
-      "cassidy": 5,
+      "anran": 5,
       "baptiste": 5,
-      "zenyatta": 5,
-      "illari": 5,
+      "cassidy": 5,
       "emre": 5,
       "genji": 5,
-      "shion": 5,
-      "anran": 5,
-      "sombra": 5,
+      "illari": 5,
+      "juno": 5,
+      "kiriko": 5,
       "mizuki": 5,
-      "wuyang": 5,
+      "shion": 5,
+      "sombra": 5,
       "torbjorn": 5,
-      "juno": 5
+      "wuyang": 5,
+      "zenyatta": 5
      },
      "reason_phrase": "シェリフやガーディアンのような精密な単発撃ちが得意"
     },
@@ -5162,8 +5160,10 @@
       "doomfist": 5,
       "hazard": 5,
       "junkerqueen": 5,
+      "junkrat": 5,
       "lucio": 5,
       "moira": 5,
+      "pharah": 5,
       "reaper": 5,
       "reinhardt": 5,
       "roadhog": 5,
