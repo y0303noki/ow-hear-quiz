@@ -27,7 +27,7 @@ function getChoicesForQuestion(qid) {
 
 // Generate a deterministic sample of answer combinations
 function generateSampleCombinations(sampleSize = 10000) {
-  const questionOrder = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q11', 'q7', 'q8', 'q9', 'q10'];
+  const questionOrder = ['q1', 'q2', 'q12', 'q4', 'q5', 'q6', 'q11', 'q7', 'q9', 'q10'];
   const combinations = [];
   
   // Use a deterministic random generator

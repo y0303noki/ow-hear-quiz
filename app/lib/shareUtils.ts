@@ -3,7 +3,7 @@ import { Answer } from "./types";
 // Encode answers to a compact URL-safe string
 export function encodeAnswers(answers: Answer[]): string {
   // Format: questionId-choiceId pairs joined by comma
-  // Example: q1-duelist,q2-jett,q3-mid
+  // Example: q1-duelist,q2-jett,q12-rifle
   const encoded = answers
     .map((a) => `${a.questionId}-${a.choiceId}`)
     .join(",");

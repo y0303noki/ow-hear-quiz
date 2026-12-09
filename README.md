@@ -94,14 +94,14 @@ vercel
   "profile": {
     "q1": "controller",
     "q2": "area_support",
-    "q3": "mid",
     "q4": "normal",
     "q5": "front",
     "q6": "protect",
     "q7": "mobile",
-    "q8": "both",
     "q9": "spray",
-    "q10": "team"
+    "q10": "team",
+    "q11": "follow",
+    "q12": "rifle"
   },
   "blurb": "ヒーローの説明文",
   "q2_levels": {

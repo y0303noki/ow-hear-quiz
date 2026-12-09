@@ -46,15 +46,6 @@ function getChoiceLabel(questionId: string, choiceId: string): string {
 function generateRecommendations(hero: Hero): Array<{ text: string; weight: number }> {
   const recommendations: Array<{ text: string; weight: number }> = [];
 
-  // Q3: Distance preference
-  const q3Label = getChoiceLabel("q3", hero.profile.q3);
-  if (q3Label && hero.profile.q3 !== "any") {
-    recommendations.push({
-      text: `${q3Label}での戦闘を好む人`,
-      weight: 4,
-    });
-  }
-
   // Q4: Aim confidence
   const q4Label = getChoiceLabel("q4", hero.profile.q4);
   if (q4Label === "かなりある。ヘッドショットを狙う") {
@@ -121,20 +112,6 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     });
   }
 
-  // Q8: Attack/Defense
-  const q8Label = getChoiceLabel("q8", hero.profile.q8);
-  if (q8Label === "アタック（攻め）") {
-    recommendations.push({
-      text: "攻めの立ち回りが得意な人",
-      weight: 3,
-    });
-  } else if (q8Label === "ディフェンス（守り）") {
-    recommendations.push({
-      text: "守りの立ち回りが得意な人",
-      weight: 3,
-    });
-  }
-
   // Q9: Combat feel
   const q9Label = getChoiceLabel("q9", hero.profile.q9);
   if (q9Label === "一発の精密なショット") {
@@ -197,7 +174,7 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     });
   }
 
-  // Q12: VALORANT weapon
+  // Q12: VALORANT weapon (also carries former distance preference)
   const q12Label = getChoiceLabel("q12", hero.profile.q12);
   if (q12Label) {
     recommendations.push({
@@ -205,7 +182,7 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
         hero.profile.q12 === "any"
           ? "VALORANTの武器は状況で買い分ける人"
           : `メイン武器は「${q12Label}」寄りな人`,
-      weight: 5,
+      weight: 7,
     });
   }
 

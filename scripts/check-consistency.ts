@@ -30,8 +30,8 @@ function generateRandomAnswers(): Answer[] {
     });
   }
 
-  // Remaining non-branched questions (including q11, q12)
-  for (const qid of ["q12", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"]) {
+  // Remaining non-branched questions (q3/q8 removed; IDs kept as gaps)
+  for (const qid of ["q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"]) {
     const question = questions.find((q) => q.id === qid)!;
     if (question?.choices) {
       const choice =
