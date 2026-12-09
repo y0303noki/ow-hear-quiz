@@ -1,0 +1,4911 @@
+{
+ "title": "VALORANTプレイヤー向け オーバーウォッチ ヒーロー診断",
+ "version": "draft-2 (2026-12-09, Q2 branching)",
+ "sources": {
+  "ow_roster_official_ja": "https://overwatch.blizzard.com/ja-jp/heroes/",
+  "ow_roster_wiki": "https://overwatch.weirdgloop.org/w/Heroes",
+  "valorant_agents_official": "https://playvalorant.com/ja-jp/agents/",
+  "valorant_agents_roles": "https://games.gg/valorant/guides/valorant-agents-all-30-characters-and-roles/"
+ },
+ "valorant_agents": {
+  "duelist": {
+   "role_ja": "デュエリスト",
+   "agents": [
+    [
+     "jett",
+     "ジェット"
+    ],
+    [
+     "reyna",
+     "レイナ"
+    ],
+    [
+     "raze",
+     "レイズ"
+    ],
+    [
+     "phoenix",
+     "フェニックス"
+    ],
+    [
+     "yoru",
+     "ヨル"
+    ],
+    [
+     "neon",
+     "ネオン"
+    ],
+    [
+     "iso",
+     "アイソ"
+    ],
+    [
+     "waylay",
+     "ウェイレイ"
+    ],
+    [
+     "hush",
+     "ハッシュ"
+    ]
+   ]
+  },
+  "initiator": {
+   "role_ja": "イニシエーター",
+   "agents": [
+    [
+     "sova",
+     "ソーヴァ"
+    ],
+    [
+     "breach",
+     "ブリーチ"
+    ],
+    [
+     "skye",
+     "スカイ"
+    ],
+    [
+     "kayo",
+     "KAY/O"
+    ],
+    [
+     "fade",
+     "フェイド"
+    ],
+    [
+     "gekko",
+     "ゲッコー"
+    ],
+    [
+     "tejo",
+     "テホ"
+    ]
+   ]
+  },
+  "controller": {
+   "role_ja": "コントローラー",
+   "agents": [
+    [
+     "brimstone",
+     "ブリムストーン"
+    ],
+    [
+     "omen",
+     "オーメン"
+    ],
+    [
+     "viper",
+     "ヴァイパー"
+    ],
+    [
+     "astra",
+     "アストラ"
+    ],
+    [
+     "harbor",
+     "ハーバー"
+    ],
+    [
+     "clove",
+     "クローヴ"
+    ],
+    [
+     "miks",
+     "ミクス"
+    ]
+   ]
+  },
+  "sentinel": {
+   "role_ja": "センチネル",
+   "agents": [
+    [
+     "sage",
+     "セージ"
+    ],
+    [
+     "cypher",
+     "サイファー"
+    ],
+    [
+     "killjoy",
+     "キルジョイ"
+    ],
+    [
+     "chamber",
+     "チェンバー"
+    ],
+    [
+     "deadlock",
+     "デッドロック"
+    ],
+    [
+     "vyse",
+     "ヴァイス"
+    ],
+    [
+     "veto",
+     "ヴィトー"
+    ]
+   ]
+  }
+ },
+ "scoring": {
+  "rule": "各質問には配点（weight）がある。Q1・Q3〜Q10は、選んだ選択肢を『得意な選択肢（profile）』とするヒーロー全員に、その質問の配点を加算する。Q2はQ1で選んだロールによって選択肢が変わる（分岐）。各エージェントは6つのプレイスタイル（archetype）のどれか1つに属し、そのプレイスタイルごとにヒーローへの加点レベル（0〜3）が決まっている。レベル3=Q2の配点12、レベル2=8、レベル1=4、レベル0=0。全問の合計点がいちばん高いヒーローが結果。2位・3位も同じ並び順で決める。",
+  "question_weights": {
+   "q1": 10,
+   "q2": 12,
+   "q3": 4,
+   "q4": 8,
+   "q5": 6,
+   "q6": 7,
+   "q7": 5,
+   "q8": 3,
+   "q9": 12,
+   "q10": 9
+  },
+  "tie_break": [
+   "1. 合計点が高いヒーロー",
+   "2. 同点なら、回答の組み合わせとヒーローから決まる決定的な擬似乱数（splitmix64）が大きい方。同じ回答なら毎回同じ結果になり、古い/新しいヒーローに偏らない。実装は balance.py の splitmix を参照。"
+  ],
+  "tie_break_hash": {
+   "algorithm": "splitmix64",
+   "seed": "seed = 0; for each question in order q1..q10: seed = seed*31 + (choice_index + 1)  (uint64 wrap). Q2の choice_index は、そのQ1分岐で実際に表示したリスト（presented_web または presented_chat）の中での位置（0始まり）。同じエージェントでも、エージェント単位のリストとグループ単位のリストでは位置が違うことがあるので、同点時の結果がWebとチャットで変わることはある（同点でない場合は同じ）。",
+   "hero_salt": "hero_salt[i] = splitmix64(i*7919 + 12345)  (i = hero index in heroes array)",
+   "value": "splitmix64(seed + hero_salt[i]); largest value among tied heroes wins"
+  },
+  "q2_branching": "Q2の選択肢は questions[q2].branches[Q1の選択肢id] にある。Webでは branches[role].presented_web、チャットでは presented_chat のリストを表示する（フレックスはどちらも chat_options = 6グループ）。"
+ },
+ "heroes": [
+  {
+   "id": "ana",
+   "name_ja": "アナ",
+   "name_en": "Ana",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 22,
+   "profile": {
+    "q1": "initiator",
+    "q2": "recon_sniper",
+    "q3": "long",
+    "q4": "high",
+    "q5": "back",
+    "q6": "assist",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "スリープダーツで敵を無力化し、バイオティック・グレネードで回復を増幅または阻害する遠距離サポート。狙撃による回復と妨害で戦況を動かす。",
+   "q2_levels": {
+    "recon_sniper": 2,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "anran",
+   "name_ja": "アンラン",
+   "name_en": "Anran",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 46,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "survive",
+    "q2_old": "speed"
+   },
+   "blurb": "炎の扇で持続ダメージを与え、前方突進で敵陣を崩す機動型ダメージ。継続ダメージと奇襲で敵の後衛を脅かす。",
+   "q2_levels": {
+    "mobility": 3,
+    "disrupt": 2
+   }
+  },
+  {
+   "id": "ashe",
+   "name_ja": "アッシュ",
+   "name_en": "Ashe",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "sharpshooter",
+   "release_no": 29,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "recon_sniper",
+    "q3": "long",
+    "q4": "high",
+    "q5": "back",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "precise",
+    "q10": "team",
+    "q2_old": "setup"
+   },
+   "blurb": "スコープ付きライフルで遠距離から精密射撃を行い、ダイナマイトで範囲ダメージ。アルティメットのボブが独立して戦う。",
+   "q2_levels": {
+    "recon_sniper": 2,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "baptiste",
+   "name_ja": "バティスト",
+   "name_en": "Baptiste",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 30,
+   "profile": {
+    "q1": "flex",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "info"
+   },
+   "blurb": "回復と射撃を両立するバーストライフルと、味方を無敵化するイモータリティ・フィールド。攻守のバランスが取れた多機能サポート。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "bastion",
+   "name_ja": "バスティオン",
+   "name_en": "Bastion",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 11,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "setup"
+   },
+   "blurb": "強力な射撃モードに変形して高火力を発揮し、自己修復で耐久力を維持。動かずに場所を取って撃ち続ける。",
+   "q2_levels": {
+    "skirmish": 2,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "brigitte",
+   "name_ja": "ブリギッテ",
+   "name_en": "Brigitte",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 27,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "skirmish",
+    "q3": "close",
+    "q4": "low",
+    "q5": "front",
+    "q6": "protect",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "melee",
+    "q10": "survive",
+    "q2_old": "setup"
+   },
+   "blurb": "メイスと盾で近接戦闘を行い、攻撃で周囲の味方を回復。前線付近で戦いながら味方を守る。",
+   "q2_levels": {
+    "skirmish": 3,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "cassidy",
+   "name_ja": "キャスディ",
+   "name_en": "Cassidy",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "sharpshooter",
+   "release_no": 14,
+   "profile": {
+    "q1": "duelist",
+    "q2": "skirmish",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "skill",
+    "q2_old": "speed"
+   },
+   "blurb": "リボルバーの重い一撃とフラッシュバン。中距離での撃ち合いでヘッドショットを狙う精密射撃が武器。",
+   "q2_levels": {
+    "skirmish": 2,
+    "recon_sniper": 2
+   }
+  },
+  {
+   "id": "dmon",
+   "name_ja": "D.Mon",
+   "name_en": "D.Mon",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 53,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "melee",
+    "q10": "team",
+    "q2_old": "smoke"
+   },
+   "blurb": "プラズマ・セイバーの近接攻撃と腕のバリア、推進装置で機動力を発揮。前線で切り込みながら味方を守る。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "doctrine",
+   "name_ja": "ドクトリン",
+   "name_en": "Doctrine",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 54,
+   "profile": {
+    "q1": "controller",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "low",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "both",
+    "q9": "support",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "生命力を吸い取るドローンの群れで味方を強化し敵を弱らせる。相手の動きを封じながら後方から支援。",
+   "q2_levels": {
+    "disrupt": 2,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "domina",
+   "name_ja": "ドミナ",
+   "name_en": "Domina",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 47,
+   "profile": {
+    "q1": "controller",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "aoe",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "ハードライトの分割バリアと爆発するクリスタルでエリアを制圧。空間管理と範囲攻撃で相手を寄せつけない。",
+   "q2_levels": {
+    "disrupt": 3,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "doomfist",
+   "name_ja": "ドゥームフィスト",
+   "name_en": "Doomfist",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "initiator",
+   "release_no": 25,
+   "profile": {
+    "q1": "duelist",
+    "q2": "skirmish",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "skill",
+    "q2_old": "disrupt"
+   },
+   "blurb": "ロケット・パンチで距離を詰め、コンボで大ダメージ。近接戦闘特化で突進して暴れる。",
+   "q2_levels": {
+    "skirmish": 2,
+    "disrupt": 2
+   }
+  },
+  {
+   "id": "dva",
+   "name_ja": "D.Va",
+   "name_en": "D.Va",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "initiator",
+   "release_no": 19,
+   "profile": {
+    "q1": "flex",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "team",
+    "q2_old": "speed"
+   },
+   "blurb": "ブースターで飛び回り、ディフェンス・マトリックスで飛び道具を消去。機動力と防御で攻守を切り替える。",
+   "q2_levels": {
+    "mobility": 1,
+    "disrupt": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "echo",
+   "name_ja": "エコー",
+   "name_en": "Echo",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "recon",
+   "release_no": 32,
+   "profile": {
+    "q1": "flex",
+    "q2": "mobility",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "飛行しながら粘着爆弾などで攻撃し、敵に変身できる。状況に応じて立ち回りを変えられる。",
+   "q2_levels": {
+    "mobility": 1,
+    "explosive": 1
+   }
+  },
+  {
+   "id": "emre",
+   "name_ja": "エムレ",
+   "name_en": "Emre",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 48,
+   "profile": {
+    "q1": "duelist",
+    "q2": "skirmish",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "skill",
+    "q2_old": "speed"
+   },
+   "blurb": "3点バーストのライフルで近〜中距離を走り撃ち。テンポよく前に出て撃ち合う。",
+   "q2_levels": {
+    "skirmish": 3
+   }
+  },
+  {
+   "id": "freja",
+   "name_ja": "フレイヤ",
+   "name_en": "Freja",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "recon",
+   "release_no": 43,
+   "profile": {
+    "q1": "initiator",
+    "q2": "recon_sniper",
+    "q3": "long",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "precise",
+    "q10": "skill",
+    "q2_old": "info"
+   },
+   "blurb": "高精度のクロスボウで狙撃し、素早いダッシュと上昇で機動力を発揮。正確さと動きを両立。",
+   "q2_levels": {
+    "recon_sniper": 2
+   }
+  },
+  {
+   "id": "genji",
+   "name_ja": "ゲンジ",
+   "name_en": "Genji",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 21,
+   "profile": {
+    "q1": "duelist",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "skill",
+    "q2_old": "disrupt"
+   },
+   "blurb": "手裏剣と風斬り、木の葉返しで切り込む。近距離での機動力と反射が武器。",
+   "q2_levels": {
+    "mobility": 2,
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "hanzo",
+   "name_ja": "ハンゾー",
+   "name_en": "Hanzo",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "sharpshooter",
+   "release_no": 8,
+   "profile": {
+    "q1": "duelist",
+    "q2": "recon_sniper",
+    "q3": "long",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "skill",
+    "q2_old": "info"
+   },
+   "blurb": "弓で遠距離から狙い撃ち、音響の矢で索敵。精密なエイムと情報収集が可能。",
+   "q2_levels": {
+    "recon_sniper": 3
+   }
+  },
+  {
+   "id": "hazard",
+   "name_ja": "ハザード",
+   "name_en": "Hazard",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "initiator",
+   "release_no": 42,
+   "profile": {
+    "q1": "duelist",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "ショットガンと高いジャンプ力で飛び込んでは離脱。機動力を活かした立ち回り。",
+   "q2_levels": {
+    "mobility": 1,
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "illari",
+   "name_ja": "イラリー",
+   "name_en": "Illari",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 38,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "survive",
+    "q2_old": "info"
+   },
+   "blurb": "ソーラー・ライフルで精密射撃し、ヒーリング・パイロンを設置して味方を回復。設置回復と狙撃を組み合わせる。",
+   "q2_levels": {
+    "recon_sniper": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "jetpackcat",
+   "name_ja": "ジェットパック・キャット",
+   "name_en": "Jetpack Cat",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 50,
+   "profile": {
+    "q1": "initiator",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "low",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "support",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "常に空を飛びながら味方を運んだり範囲回復で支える。空中機動と味方支援。",
+   "q2_levels": {
+    "mobility": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "junkerqueen",
+   "name_ja": "ジャンカー・クイーン",
+   "name_en": "Junker Queen",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 34,
+   "profile": {
+    "q1": "duelist",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "斧やナイフで傷を負わせ、雄叫びで味方を鼓舞。近接武器と持続ダメージで前線を制圧。",
+   "q2_levels": {
+    "skirmish": 2,
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "junkrat",
+   "name_ja": "ジャンクラット",
+   "name_en": "Junkrat",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 18,
+   "profile": {
+    "q1": "controller",
+    "q2": "explosive",
+    "q3": "mid",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "跳ねるグレネードを撃ち、トラップで通路を封じる。範囲攻撃と設置で動きを止める。",
+   "q2_levels": {
+    "explosive": 3,
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "juno",
+   "name_ja": "ジュノ",
+   "name_en": "Juno",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 41,
+   "profile": {
+    "q1": "flex",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "back",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "空中を滑空しながら味方を回復し、魚雷で味方の強化と敵へのダメージ。動きながら後方支援。",
+   "q2_levels": {
+    "mobility": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "kiriko",
+   "name_ja": "キリコ",
+   "name_en": "Kiriko",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "medic",
+   "release_no": 35,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "survive",
+    "q2_old": "setup"
+   },
+   "blurb": "クナイのヘッドショットと味方へのテレポート、すずで無敵化。狙撃とサポートを両立。",
+   "q2_levels": {
+    "disrupt": 2,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "lifeweaver",
+   "name_ja": "ライフウィーバー",
+   "name_en": "Lifeweaver",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "medic",
+   "release_no": 37,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "area_support",
+    "q3": "any",
+    "q4": "low",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "support",
+    "q10": "survive",
+    "q2_old": "setup"
+   },
+   "blurb": "味方を引き寄せて救い、プラットフォームで持ち上げる。味方の位置を操作して守る。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "lucio",
+   "name_ja": "ルシオ",
+   "name_en": "Lúcio",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 16,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "close",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "support",
+    "q10": "team",
+    "q2_old": "smoke"
+   },
+   "blurb": "周囲の味方を回復またはスピードアップ、壁走りで自由に動く。移動速度と範囲バフでチームを加速。",
+   "q2_levels": {
+    "mobility": 1,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "mauga",
+   "name_ja": "マウガ",
+   "name_en": "Mauga",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "bruiser",
+   "release_no": 39,
+   "profile": {
+    "q1": "duelist",
+    "q2": "skirmish",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "二丁のチェーンガンで撃ち続け、撃つほど回復。前に出て撃ち合いで押し切る。",
+   "q2_levels": {
+    "skirmish": 3
+   }
+  },
+  {
+   "id": "mei",
+   "name_ja": "メイ",
+   "name_en": "Mei",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 20,
+   "profile": {
+    "q1": "controller",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "low",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "aoe",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "氷の壁で通路を分断し、敵の動きを鈍らせる。エリアを区切って相手を妨害。",
+   "q2_levels": {
+    "disrupt": 3,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "mercy",
+   "name_ja": "マーシー",
+   "name_en": "Mercy",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "medic",
+   "release_no": 6,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "area_support",
+    "q3": "any",
+    "q4": "low",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "support",
+    "q10": "team",
+    "q2_old": "setup"
+   },
+   "blurb": "味方にくっついて回復やダメージブースト、復活も可能。後方から味方を継続支援。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "mizuki",
+   "name_ja": "ミズキ",
+   "name_en": "Mizuki",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 49,
+   "profile": {
+    "q1": "initiator",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "aoe",
+    "q10": "survive",
+    "q2_old": "info"
+   },
+   "blurb": "ダメージを与えるほど回復力が増すオーラと、投げて回復するかさ、鎖での足止め。攻めと守りを両立。",
+   "q2_levels": {
+    "disrupt": 3,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "moira",
+   "name_ja": "モイラ",
+   "name_en": "Moira",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "medic",
+   "release_no": 26,
+   "profile": {
+    "q1": "duelist",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
+   "q2_levels": {
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "orisa",
+   "name_ja": "オリーサ",
+   "name_en": "Orisa",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "bruiser",
+   "release_no": 24,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "spray",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "ジャベリンで敵を止め、フォーティファイで耐える。前線を維持して防御を固める。",
+   "q2_levels": {
+    "disrupt": 2,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "pharah",
+   "name_ja": "ファラ",
+   "name_en": "Pharah",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "recon",
+   "release_no": 4,
+   "profile": {
+    "q1": "initiator",
+    "q2": "mobility",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "skill",
+    "q2_old": "info"
+   },
+   "blurb": "ジェットパックで飛び、ロケット弾で範囲攻撃。上空から撃ち下ろす。",
+   "q2_levels": {
+    "mobility": 3,
+    "explosive": 2
+   }
+  },
+  {
+   "id": "ramattra",
+   "name_ja": "ラマットラ",
+   "name_en": "Ramattra",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 36,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "close",
+    "q4": "low",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "survive",
+    "q2_old": "smoke"
+   },
+   "blurb": "ネメシス・フォームに変身して近接で押し込む。前線で粘り強く戦う。",
+   "q2_levels": {
+    "skirmish": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "reaper",
+   "name_ja": "リーパー",
+   "name_en": "Reaper",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 2,
+   "profile": {
+    "q1": "duelist",
+    "q2": "skirmish",
+    "q3": "close",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "speed"
+   },
+   "blurb": "二丁のショットガンで近距離を制圧、レイス・フォームで離脱。近距離の撃ち合いで倒し切る。",
+   "q2_levels": {
+    "skirmish": 3
+   }
+  },
+  {
+   "id": "reinhardt",
+   "name_ja": "ラインハルト",
+   "name_en": "Reinhardt",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 5,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "close",
+    "q4": "low",
+    "q5": "front",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "team",
+    "q2_old": "smoke"
+   },
+   "blurb": "大きなバリア・シールドとロケット・ハンマーで味方を率いて前進。先頭に立ってチームを引っ張る。",
+   "q2_levels": {
+    "skirmish": 1,
+    "area_support": 3
+   }
+  },
+  {
+   "id": "roadhog",
+   "name_ja": "ロードホッグ",
+   "name_en": "Roadhog",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "bruiser",
+   "release_no": 17,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "setup"
+   },
+   "blurb": "チェーン・フックで敵を引き寄せ、至近距離で仕留める。側面から単独でキルを狙う。",
+   "q2_levels": {
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "shion",
+   "name_ja": "シオン",
+   "name_en": "Shion",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 52,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "close",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "speed"
+   },
+   "blurb": "二丁のセミオート・ピストルと全方向ダッシュ、投げ飛ばせるバイクで暴れ回る。高機動で危険な場所に突入。",
+   "q2_levels": {
+    "mobility": 3
+   }
+  },
+  {
+   "id": "sierra",
+   "name_ja": "シエラ",
+   "name_en": "Sierra",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "recon",
+   "release_no": 51,
+   "profile": {
+    "q1": "initiator",
+    "q2": "recon_sniper",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "狙いを定めた敵を自動追尾するライフルとドローンを使った移動。情報を取って味方のキルを作る。",
+   "q2_levels": {
+    "recon_sniper": 2
+   }
+  },
+  {
+   "id": "sigma",
+   "name_ja": "シグマ",
+   "name_en": "Sigma",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "stalwart",
+   "release_no": 31,
+   "profile": {
+    "q1": "controller",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "protect",
+    "q7": "anchor",
+    "q8": "both",
+    "q9": "aoe",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "浮遊しながらバリアや重力の力で戦線をコントロール。前線を守りつつ範囲で制圧。",
+   "q2_levels": {
+    "explosive": 2,
+    "disrupt": 3,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "sojourn",
+   "name_ja": "ソジョーン",
+   "name_en": "Sojourn",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "sharpshooter",
+   "release_no": 33,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "precise",
+    "q10": "skill",
+    "q2_old": "speed"
+   },
+   "blurb": "スライディングで素早く動き、レールガンの精密射撃で仕留める。動きながら当てる。",
+   "q2_levels": {
+    "mobility": 3,
+    "skirmish": 1
+   }
+  },
+  {
+   "id": "soldier76",
+   "name_ja": "ソルジャー76",
+   "name_en": "Soldier: 76",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 15,
+   "profile": {
+    "q1": "flex",
+    "q2": "skirmish",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "kill",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "survive",
+    "q2_old": "speed"
+   },
+   "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
+   "q2_levels": {
+    "skirmish": 2
+   }
+  },
+  {
+   "id": "sombra",
+   "name_ja": "ソンブラ",
+   "name_en": "Sombra",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 23,
+   "profile": {
+    "q1": "initiator",
+    "q2": "disrupt",
+    "q3": "close",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "deny",
+    "q2_old": "info"
+   },
+   "blurb": "ステルスやテレポートで潜入し、ハッキングで敵の行動を封じる。裏をかいて相手の動きを止める。",
+   "q2_levels": {
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "symmetra",
+   "name_ja": "シンメトラ",
+   "name_en": "Symmetra",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 12,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "close",
+    "q4": "low",
+    "q5": "back",
+    "q6": "assist",
+    "q7": "anchor",
+    "q8": "both",
+    "q9": "aoe",
+    "q10": "deny",
+    "q2_old": "smoke"
+   },
+   "blurb": "テレポーターやタレットを設置し、ビームで削る。設置物でエリアをコントロール。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "torbjorn",
+   "name_ja": "トールビョーン",
+   "name_en": "Torbjörn",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "specialist",
+   "release_no": 7,
+   "profile": {
+    "q1": "sentinel",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "low",
+    "q5": "back",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "spray",
+    "q10": "deny",
+    "q2_old": "setup"
+   },
+   "blurb": "タレットを設置して守りを固める。ディフェンスで拠点を守る。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "tracer",
+   "name_ja": "トレーサー",
+   "name_en": "Tracer",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 1,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "close",
+    "q4": "normal",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "spray",
+    "q10": "skill",
+    "q2_old": "speed"
+   },
+   "blurb": "ブリンクで縦横無尽に動き回り、リコールで仕切り直せる。超高速で先に仕掛ける。",
+   "q2_levels": {
+    "mobility": 3
+   }
+  },
+  {
+   "id": "vendetta",
+   "name_ja": "ヴェンデッタ",
+   "name_en": "Vendetta",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 45,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "mid",
+    "q4": "high",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "melee",
+    "q10": "skill",
+    "q2_old": "disrupt"
+   },
+   "blurb": "大剣で切り込み、防御の構えから反撃できる。リスクを取るぶん見返りも大きい。",
+   "q2_levels": {
+    "mobility": 2,
+    "skirmish": 1,
+    "disrupt": 2
+   }
+  },
+  {
+   "id": "venture",
+   "name_ja": "ベンチャー",
+   "name_en": "Venture",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "flanker",
+   "release_no": 40,
+   "profile": {
+    "q1": "duelist",
+    "q2": "explosive",
+    "q3": "close",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "kill",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "地面に潜って奇襲し、飛び出すドリル攻撃で仕掛ける。奇襲や立ち回りで当てる。",
+   "q2_levels": {
+    "explosive": 3,
+    "disrupt": 1
+   }
+  },
+  {
+   "id": "widowmaker",
+   "name_ja": "ウィドウメイカー",
+   "name_en": "Widowmaker",
+   "role": "damage",
+   "role_ja": "ダメージ",
+   "subrole": "sharpshooter",
+   "release_no": 3,
+   "profile": {
+    "q1": "duelist",
+    "q2": "recon_sniper",
+    "q3": "long",
+    "q4": "high",
+    "q5": "back",
+    "q6": "kill",
+    "q7": "anchor",
+    "q8": "defense",
+    "q9": "precise",
+    "q10": "skill",
+    "q2_old": "info"
+   },
+   "blurb": "遠距離からヘッドショットを狙うスナイパー。離れた位置から正確な一発で仕留める。",
+   "q2_levels": {
+    "recon_sniper": 3
+   }
+  },
+  {
+   "id": "winston",
+   "name_ja": "ウィンストン",
+   "name_en": "Winston",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "initiator",
+   "release_no": 9,
+   "profile": {
+    "q1": "duelist",
+    "q2": "mobility",
+    "q3": "close",
+    "q4": "low",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "aoe",
+    "q10": "team",
+    "q2_old": "speed"
+   },
+   "blurb": "ジャンプ・パックで敵陣に飛び込み、バリアで味方の前線を作る。位置取りで勝負し、先頭で仕掛ける。",
+   "q2_levels": {
+    "mobility": 2,
+    "disrupt": 2
+   }
+  },
+  {
+   "id": "wreckingball",
+   "name_ja": "レッキング・ボール",
+   "name_en": "Wrecking Ball",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "initiator",
+   "release_no": 28,
+   "profile": {
+    "q1": "duelist",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "low",
+    "q5": "flank",
+    "q6": "assist",
+    "q7": "mobile",
+    "q8": "attack",
+    "q9": "melee",
+    "q10": "survive",
+    "q2_old": "disrupt"
+   },
+   "blurb": "ボール状になって転がり回り、グラップルで敵陣をかく乱。裏取りや撹乱で相手を振り回す。",
+   "q2_levels": {
+    "disrupt": 3
+   }
+  },
+  {
+   "id": "wuyang",
+   "name_ja": "ウーヤン",
+   "name_en": "Wuyang",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "survivor",
+   "release_no": 44,
+   "profile": {
+    "q1": "controller",
+    "q2": "area_support",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "back",
+    "q6": "protect",
+    "q7": "mobile",
+    "q8": "both",
+    "q9": "aoe",
+    "q10": "team",
+    "q2_old": "smoke"
+   },
+   "blurb": "水の力で回復と妨害を行い、波で敵を押し返す。流れを読んでエリアをコントロール。",
+   "q2_levels": {
+    "area_support": 3
+   }
+  },
+  {
+   "id": "zarya",
+   "name_ja": "ザリア",
+   "name_en": "Zarya",
+   "role": "tank",
+   "role_ja": "タンク",
+   "subrole": "bruiser",
+   "release_no": 13,
+   "profile": {
+    "q1": "controller",
+    "q2": "disrupt",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "front",
+    "q6": "assist",
+    "q7": "normal",
+    "q8": "both",
+    "q9": "spray",
+    "q10": "team",
+    "q2_old": "smoke"
+   },
+   "blurb": "バリアでダメージを吸収し、そのエネルギーを火力に変える。味方を守りながら撃ち合う。",
+   "q2_levels": {
+    "disrupt": 3,
+    "area_support": 2
+   }
+  },
+  {
+   "id": "zenyatta",
+   "name_ja": "ゼニヤッタ",
+   "name_en": "Zenyatta",
+   "role": "support",
+   "role_ja": "サポート",
+   "subrole": "tactician",
+   "release_no": 10,
+   "profile": {
+    "q1": "initiator",
+    "q2": "recon_sniper",
+    "q3": "mid",
+    "q4": "normal",
+    "q5": "back",
+    "q6": "assist",
+    "q7": "anchor",
+    "q8": "both",
+    "q9": "precise",
+    "q10": "team",
+    "q2_old": "info"
+   },
+   "blurb": "調和のオーブで味方を回復し、不和のオーブで敵を狙いやすくする。後方から味方を支えつつ精密射撃。",
+   "q2_levels": {
+    "recon_sniper": 2,
+    "area_support": 2
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "text": "VALORANTでメインで使うロールは？",
+   "weight": 10,
+   "choices": [
+    {
+     "id": "duelist",
+     "label": "デュエリスト",
+     "scores": {
+      "anran": 10,
+      "cassidy": 10,
+      "doomfist": 10,
+      "emre": 10,
+      "genji": 10,
+      "hanzo": 10,
+      "hazard": 10,
+      "junkerqueen": 10,
+      "mauga": 10,
+      "moira": 10,
+      "reaper": 10,
+      "shion": 10,
+      "sojourn": 10,
+      "tracer": 10,
+      "vendetta": 10,
+      "venture": 10,
+      "widowmaker": 10,
+      "winston": 10,
+      "wreckingball": 10
+     },
+     "reason_phrase": "デュエリストとして先頭で撃ち合う"
+    },
+    {
+     "id": "initiator",
+     "label": "イニシエーター",
+     "scores": {
+      "ana": 10,
+      "freja": 10,
+      "jetpackcat": 10,
+      "mizuki": 10,
+      "pharah": 10,
+      "sierra": 10,
+      "sombra": 10,
+      "zenyatta": 10
+     },
+     "reason_phrase": "イニシエーターとして索敵や妨害で仕掛ける"
+    },
+    {
+     "id": "controller",
+     "label": "コントローラー",
+     "scores": {
+      "dmon": 10,
+      "doctrine": 10,
+      "domina": 10,
+      "junkrat": 10,
+      "lucio": 10,
+      "mei": 10,
+      "orisa": 10,
+      "ramattra": 10,
+      "reinhardt": 10,
+      "sigma": 10,
+      "symmetra": 10,
+      "wuyang": 10,
+      "zarya": 10
+     },
+     "reason_phrase": "コントローラーとしてエリアを管理する"
+    },
+    {
+     "id": "sentinel",
+     "label": "センチネル",
+     "scores": {
+      "ashe": 10,
+      "bastion": 10,
+      "brigitte": 10,
+      "illari": 10,
+      "kiriko": 10,
+      "lifeweaver": 10,
+      "mercy": 10,
+      "roadhog": 10,
+      "torbjorn": 10
+     },
+     "reason_phrase": "センチネルとして守りを固める"
+    },
+    {
+     "id": "flex",
+     "label": "特に決まっていない（フレックス）",
+     "scores": {
+      "baptiste": 10,
+      "dva": 10,
+      "echo": 10,
+      "juno": 10,
+      "soldier76": 10
+     },
+     "reason_phrase": "フレックスとして柔軟に立ち回る"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "text": "そのロールでいちばん使うエージェントは？",
+   "weight": 12,
+   "branch_on": "q1",
+   "level_points": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12
+   },
+   "archetypes": {
+    "mobility": "高速移動で先に仕掛ける",
+    "skirmish": "撃ち合いで押し切り、倒して立て直す",
+    "explosive": "爆発・範囲攻撃で崩す",
+    "disrupt": "裏をかく・妨害する・位置をずらして前線を崩す",
+    "recon_sniper": "索敵で居場所をつかみ、正確に仕留める",
+    "area_support": "エリアを管理し、設置物や回復で味方を支える"
+   },
+   "agent_archetype": {
+    "jett": "mobility",
+    "neon": "mobility",
+    "waylay": "mobility",
+    "reyna": "skirmish",
+    "phoenix": "skirmish",
+    "iso": "skirmish",
+    "raze": "explosive",
+    "yoru": "disrupt",
+    "hush": "disrupt",
+    "sova": "recon_sniper",
+    "fade": "recon_sniper",
+    "breach": "disrupt",
+    "kayo": "disrupt",
+    "skye": "area_support",
+    "gekko": "area_support",
+    "tejo": "explosive",
+    "brimstone": "area_support",
+    "viper": "area_support",
+    "astra": "area_support",
+    "harbor": "area_support",
+    "miks": "area_support",
+    "omen": "disrupt",
+    "clove": "skirmish",
+    "sage": "area_support",
+    "killjoy": "area_support",
+    "deadlock": "area_support",
+    "vyse": "area_support",
+    "cypher": "recon_sniper",
+    "chamber": "recon_sniper",
+    "veto": "disrupt"
+   },
+   "branches": {
+    "duelist": {
+     "q1_choice": "duelist",
+     "q1_label": "デュエリスト",
+     "agent_options": [
+      {
+       "id": "jett",
+       "label": "ジェット",
+       "agents": [
+        "jett"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "reyna",
+       "label": "レイナ",
+       "agents": [
+        "reyna"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "raze",
+       "label": "レイズ",
+       "agents": [
+        "raze"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      },
+      {
+       "id": "phoenix",
+       "label": "フェニックス",
+       "agents": [
+        "phoenix"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "yoru",
+       "label": "ヨル",
+       "agents": [
+        "yoru"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "neon",
+       "label": "ネオン",
+       "agents": [
+        "neon"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "iso",
+       "label": "アイソ",
+       "agents": [
+        "iso"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "waylay",
+       "label": "ウェイレイ",
+       "agents": [
+        "waylay"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "hush",
+       "label": "ハッシュ",
+       "agents": [
+        "hush"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      }
+     ],
+     "chat_options": [
+      {
+       "id": "duelist_mobility",
+       "label": "ジェット／ネオン／ウェイレイ",
+       "agents": [
+        "jett",
+        "neon",
+        "waylay"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "duelist_skirmish",
+       "label": "レイナ／フェニックス／アイソ",
+       "agents": [
+        "reyna",
+        "phoenix",
+        "iso"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "duelist_explosive",
+       "label": "レイズ",
+       "agents": [
+        "raze"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      },
+      {
+       "id": "duelist_disrupt",
+       "label": "ヨル／ハッシュ",
+       "agents": [
+        "yoru",
+        "hush"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      }
+     ],
+     "presented_web": "agent_options",
+     "presented_chat": "chat_options"
+    },
+    "initiator": {
+     "q1_choice": "initiator",
+     "q1_label": "イニシエーター",
+     "agent_options": [
+      {
+       "id": "sova",
+       "label": "ソーヴァ",
+       "agents": [
+        "sova"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "breach",
+       "label": "ブリーチ",
+       "agents": [
+        "breach"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "skye",
+       "label": "スカイ",
+       "agents": [
+        "skye"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "kayo",
+       "label": "KAY/O",
+       "agents": [
+        "kayo"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "fade",
+       "label": "フェイド",
+       "agents": [
+        "fade"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "gekko",
+       "label": "ゲッコー",
+       "agents": [
+        "gekko"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "tejo",
+       "label": "テホ",
+       "agents": [
+        "tejo"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      }
+     ],
+     "chat_options": [
+      {
+       "id": "initiator_recon_sniper",
+       "label": "ソーヴァ／フェイド",
+       "agents": [
+        "sova",
+        "fade"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "initiator_disrupt",
+       "label": "ブリーチ／KAY/O",
+       "agents": [
+        "breach",
+        "kayo"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "initiator_area_support",
+       "label": "スカイ／ゲッコー",
+       "agents": [
+        "skye",
+        "gekko"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "initiator_explosive",
+       "label": "テホ",
+       "agents": [
+        "tejo"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      }
+     ],
+     "presented_web": "agent_options",
+     "presented_chat": "chat_options"
+    },
+    "controller": {
+     "q1_choice": "controller",
+     "q1_label": "コントローラー",
+     "agent_options": [
+      {
+       "id": "brimstone",
+       "label": "ブリムストーン",
+       "agents": [
+        "brimstone"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "omen",
+       "label": "オーメン",
+       "agents": [
+        "omen"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "viper",
+       "label": "ヴァイパー",
+       "agents": [
+        "viper"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "astra",
+       "label": "アストラ",
+       "agents": [
+        "astra"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "harbor",
+       "label": "ハーバー",
+       "agents": [
+        "harbor"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "clove",
+       "label": "クローヴ",
+       "agents": [
+        "clove"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "miks",
+       "label": "ミクス",
+       "agents": [
+        "miks"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      }
+     ],
+     "chat_options": [
+      {
+       "id": "controller_area_support",
+       "label": "ブリムストーン／ヴァイパー／アストラ／ハーバー／ミクス",
+       "agents": [
+        "brimstone",
+        "viper",
+        "astra",
+        "harbor",
+        "miks"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "controller_disrupt",
+       "label": "オーメン",
+       "agents": [
+        "omen"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "controller_skirmish",
+       "label": "クローヴ",
+       "agents": [
+        "clove"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      }
+     ],
+     "presented_web": "agent_options",
+     "presented_chat": "chat_options"
+    },
+    "sentinel": {
+     "q1_choice": "sentinel",
+     "q1_label": "センチネル",
+     "agent_options": [
+      {
+       "id": "sage",
+       "label": "セージ",
+       "agents": [
+        "sage"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "cypher",
+       "label": "サイファー",
+       "agents": [
+        "cypher"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "killjoy",
+       "label": "キルジョイ",
+       "agents": [
+        "killjoy"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "chamber",
+       "label": "チェンバー",
+       "agents": [
+        "chamber"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "deadlock",
+       "label": "デッドロック",
+       "agents": [
+        "deadlock"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "vyse",
+       "label": "ヴァイス",
+       "agents": [
+        "vyse"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "veto",
+       "label": "ヴィトー",
+       "agents": [
+        "veto"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      }
+     ],
+     "chat_options": [
+      {
+       "id": "sentinel_area_support",
+       "label": "セージ／キルジョイ／デッドロック／ヴァイス",
+       "agents": [
+        "sage",
+        "killjoy",
+        "deadlock",
+        "vyse"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "sentinel_recon_sniper",
+       "label": "サイファー／チェンバー",
+       "agents": [
+        "cypher",
+        "chamber"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "sentinel_disrupt",
+       "label": "ヴィトー",
+       "agents": [
+        "veto"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      }
+     ],
+     "presented_web": "agent_options",
+     "presented_chat": "chat_options"
+    },
+    "flex": {
+     "q1_choice": "flex",
+     "q1_label": "特に決まっていない（フレックス）",
+     "agent_options": [
+      {
+       "id": "jett",
+       "label": "ジェット",
+       "agents": [
+        "jett"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "reyna",
+       "label": "レイナ",
+       "agents": [
+        "reyna"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "raze",
+       "label": "レイズ",
+       "agents": [
+        "raze"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      },
+      {
+       "id": "phoenix",
+       "label": "フェニックス",
+       "agents": [
+        "phoenix"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "yoru",
+       "label": "ヨル",
+       "agents": [
+        "yoru"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "neon",
+       "label": "ネオン",
+       "agents": [
+        "neon"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "iso",
+       "label": "アイソ",
+       "agents": [
+        "iso"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "waylay",
+       "label": "ウェイレイ",
+       "agents": [
+        "waylay"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "hush",
+       "label": "ハッシュ",
+       "agents": [
+        "hush"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "sova",
+       "label": "ソーヴァ",
+       "agents": [
+        "sova"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "breach",
+       "label": "ブリーチ",
+       "agents": [
+        "breach"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "skye",
+       "label": "スカイ",
+       "agents": [
+        "skye"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "kayo",
+       "label": "KAY/O",
+       "agents": [
+        "kayo"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "fade",
+       "label": "フェイド",
+       "agents": [
+        "fade"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "gekko",
+       "label": "ゲッコー",
+       "agents": [
+        "gekko"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "tejo",
+       "label": "テホ",
+       "agents": [
+        "tejo"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      },
+      {
+       "id": "brimstone",
+       "label": "ブリムストーン",
+       "agents": [
+        "brimstone"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "omen",
+       "label": "オーメン",
+       "agents": [
+        "omen"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "viper",
+       "label": "ヴァイパー",
+       "agents": [
+        "viper"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "astra",
+       "label": "アストラ",
+       "agents": [
+        "astra"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "harbor",
+       "label": "ハーバー",
+       "agents": [
+        "harbor"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "clove",
+       "label": "クローヴ",
+       "agents": [
+        "clove"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "miks",
+       "label": "ミクス",
+       "agents": [
+        "miks"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "sage",
+       "label": "セージ",
+       "agents": [
+        "sage"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "cypher",
+       "label": "サイファー",
+       "agents": [
+        "cypher"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "killjoy",
+       "label": "キルジョイ",
+       "agents": [
+        "killjoy"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "chamber",
+       "label": "チェンバー",
+       "agents": [
+        "chamber"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "deadlock",
+       "label": "デッドロック",
+       "agents": [
+        "deadlock"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "vyse",
+       "label": "ヴァイス",
+       "agents": [
+        "vyse"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "veto",
+       "label": "ヴィトー",
+       "agents": [
+        "veto"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      }
+     ],
+     "chat_options": [
+      {
+       "id": "flex_mobility",
+       "label": "ジェット／ネオン／ウェイレイ",
+       "agents": [
+        "jett",
+        "neon",
+        "waylay"
+       ],
+       "archetype": "mobility",
+       "archetype_ja": "高速移動で先に仕掛ける",
+       "scores": {
+        "anran": 12,
+        "dva": 4,
+        "echo": 4,
+        "genji": 8,
+        "hazard": 4,
+        "jetpackcat": 4,
+        "juno": 4,
+        "lucio": 4,
+        "pharah": 12,
+        "shion": 12,
+        "sojourn": 12,
+        "tracer": 12,
+        "vendetta": 8,
+        "winston": 8
+       }
+      },
+      {
+       "id": "flex_skirmish",
+       "label": "レイナ／フェニックス／アイソ／クローヴ",
+       "agents": [
+        "reyna",
+        "phoenix",
+        "iso",
+        "clove"
+       ],
+       "archetype": "skirmish",
+       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
+       "scores": {
+        "bastion": 8,
+        "brigitte": 12,
+        "cassidy": 8,
+        "doomfist": 8,
+        "emre": 12,
+        "junkerqueen": 8,
+        "mauga": 12,
+        "ramattra": 4,
+        "reaper": 12,
+        "reinhardt": 4,
+        "sojourn": 4,
+        "soldier76": 8,
+        "vendetta": 4
+       }
+      },
+      {
+       "id": "flex_explosive",
+       "label": "レイズ／テホ",
+       "agents": [
+        "raze",
+        "tejo"
+       ],
+       "archetype": "explosive",
+       "archetype_ja": "爆発・範囲攻撃で崩す",
+       "scores": {
+        "echo": 4,
+        "junkrat": 12,
+        "pharah": 8,
+        "sigma": 8,
+        "venture": 12
+       }
+      },
+      {
+       "id": "flex_disrupt",
+       "label": "ヨル／ハッシュ／ブリーチ／KAY/O／オーメン／ヴィトー",
+       "agents": [
+        "yoru",
+        "hush",
+        "breach",
+        "kayo",
+        "omen",
+        "veto"
+       ],
+       "archetype": "disrupt",
+       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
+       "scores": {
+        "anran": 8,
+        "doctrine": 8,
+        "domina": 12,
+        "doomfist": 8,
+        "dva": 4,
+        "genji": 12,
+        "hazard": 12,
+        "junkerqueen": 12,
+        "junkrat": 12,
+        "kiriko": 8,
+        "mei": 12,
+        "mizuki": 12,
+        "moira": 12,
+        "orisa": 8,
+        "roadhog": 12,
+        "sigma": 12,
+        "sombra": 12,
+        "vendetta": 8,
+        "venture": 4,
+        "winston": 8,
+        "wreckingball": 12,
+        "zarya": 12
+       }
+      },
+      {
+       "id": "flex_recon_sniper",
+       "label": "ソーヴァ／フェイド／サイファー／チェンバー",
+       "agents": [
+        "sova",
+        "fade",
+        "cypher",
+        "chamber"
+       ],
+       "archetype": "recon_sniper",
+       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "cassidy": 8,
+        "freja": 8,
+        "hanzo": 12,
+        "illari": 4,
+        "sierra": 8,
+        "widowmaker": 12,
+        "zenyatta": 8
+       }
+      },
+      {
+       "id": "flex_area_support",
+       "label": "スカイ／ゲッコー／ブリムストーン／ヴァイパー／アストラ／ハーバー／ミクス／セージ／キルジョイ／デッドロック／ヴァイス",
+       "agents": [
+        "skye",
+        "gekko",
+        "brimstone",
+        "viper",
+        "astra",
+        "harbor",
+        "miks",
+        "sage",
+        "killjoy",
+        "deadlock",
+        "vyse"
+       ],
+       "archetype": "area_support",
+       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
+       "scores": {
+        "ana": 8,
+        "ashe": 8,
+        "baptiste": 12,
+        "bastion": 12,
+        "brigitte": 8,
+        "dmon": 12,
+        "doctrine": 8,
+        "domina": 12,
+        "dva": 12,
+        "illari": 12,
+        "jetpackcat": 12,
+        "juno": 12,
+        "kiriko": 8,
+        "lifeweaver": 12,
+        "lucio": 8,
+        "mei": 12,
+        "mercy": 12,
+        "mizuki": 8,
+        "orisa": 12,
+        "ramattra": 12,
+        "reinhardt": 12,
+        "sigma": 8,
+        "symmetra": 12,
+        "torbjorn": 12,
+        "wuyang": 12,
+        "zarya": 8,
+        "zenyatta": 8
+       }
+      }
+     ],
+     "presented_web": "chat_options",
+     "presented_chat": "chat_options"
+    }
+   },
+   "flex_note": "フレックスは30体すべてを1問に並べると多すぎる（チャットのカードは6つまで）ので、Web・チャットとも6つのプレイスタイル別グループ（chat_options）を出す。各グループは同じプレイスタイルのエージェントをまとめ、点数も同じ。30体のエージェント単位の選択肢は agent_options に保存（グループと同じ点数）。",
+   "reason_archetypes": {
+    "mobility": "高速移動で先に仕掛けるタイプ。機動力を活かした立ち回りが得意",
+    "skirmish": "撃ち合いで押し切るタイプ。正面からの撃ち合いで勝負",
+    "explosive": "爆発・範囲攻撃で崩すタイプ。範囲ダメージでまとめて倒す",
+    "disrupt": "裏をかいたり妨害したりするタイプ。相手を惑わせて前線を崩す",
+    "recon_sniper": "索敵して正確に仕留めるタイプ。情報収集と精密射撃を組み合わせる",
+    "area_support": "エリアを管理して味方を支えるタイプ。設置物や回復で空間をコントロール"
+   }
+  },
+  {
+   "id": "q3",
+   "text": "撃ち合うなら好きな距離は？",
+   "weight": 4,
+   "choices": [
+    {
+     "id": "close",
+     "label": "近距離",
+     "scores": {
+      "anran": 4,
+      "brigitte": 4,
+      "dmon": 4,
+      "doomfist": 4,
+      "emre": 4,
+      "genji": 4,
+      "hazard": 4,
+      "junkerqueen": 4,
+      "lucio": 4,
+      "mauga": 4,
+      "mei": 4,
+      "moira": 4,
+      "ramattra": 4,
+      "reaper": 4,
+      "reinhardt": 4,
+      "roadhog": 4,
+      "shion": 4,
+      "sombra": 4,
+      "symmetra": 4,
+      "tracer": 4,
+      "venture": 4,
+      "winston": 4
+     },
+     "reason_phrase": "近距離での戦闘を好む"
+    },
+    {
+     "id": "mid",
+     "label": "中距離",
+     "scores": {
+      "baptiste": 4,
+      "bastion": 4,
+      "cassidy": 4,
+      "doctrine": 4,
+      "domina": 4,
+      "dva": 4,
+      "echo": 4,
+      "illari": 4,
+      "jetpackcat": 4,
+      "junkrat": 4,
+      "juno": 4,
+      "kiriko": 4,
+      "mizuki": 4,
+      "orisa": 4,
+      "pharah": 4,
+      "sierra": 4,
+      "sigma": 4,
+      "sojourn": 4,
+      "soldier76": 4,
+      "torbjorn": 4,
+      "vendetta": 4,
+      "wreckingball": 4,
+      "wuyang": 4,
+      "zarya": 4,
+      "zenyatta": 4
+     },
+     "reason_phrase": "中距離での撃ち合いを好む"
+    },
+    {
+     "id": "long",
+     "label": "遠距離",
+     "scores": {
+      "ana": 4,
+      "ashe": 4,
+      "freja": 4,
+      "hanzo": 4,
+      "widowmaker": 4
+     },
+     "reason_phrase": "遠距離からの狙撃を好む"
+    },
+    {
+     "id": "any",
+     "label": "距離より位置取りやアビリティ次第",
+     "scores": {
+      "lifeweaver": 4,
+      "mercy": 4
+     },
+     "reason_phrase": "距離より位置取りやアビリティ重視"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "text": "エイムにはどれくらい自信がある？",
+   "weight": 8,
+   "choices": [
+    {
+     "id": "high",
+     "label": "かなりある。ヘッドショットを狙う",
+     "scores": {
+      "ana": 8,
+      "ashe": 8,
+      "cassidy": 8,
+      "echo": 8,
+      "freja": 8,
+      "genji": 8,
+      "hanzo": 8,
+      "illari": 8,
+      "kiriko": 8,
+      "shion": 8,
+      "sojourn": 8,
+      "vendetta": 8,
+      "widowmaker": 8
+     },
+     "reason_phrase": "精密なエイムでヘッドショットを狙う"
+    },
+    {
+     "id": "normal",
+     "label": "普通",
+     "scores": {
+      "anran": 8,
+      "baptiste": 8,
+      "bastion": 8,
+      "dmon": 8,
+      "domina": 8,
+      "doomfist": 8,
+      "dva": 8,
+      "emre": 8,
+      "hazard": 8,
+      "junkerqueen": 8,
+      "juno": 8,
+      "mauga": 8,
+      "mizuki": 8,
+      "orisa": 8,
+      "pharah": 8,
+      "roadhog": 8,
+      "sierra": 8,
+      "sigma": 8,
+      "soldier76": 8,
+      "tracer": 8,
+      "wuyang": 8,
+      "zarya": 8,
+      "zenyatta": 8
+     },
+     "reason_phrase": "標準的なエイムで立ち回る"
+    },
+    {
+     "id": "low",
+     "label": "エイムより立ち回りやアビリティで勝ちたい",
+     "scores": {
+      "brigitte": 8,
+      "doctrine": 8,
+      "jetpackcat": 8,
+      "junkrat": 8,
+      "lifeweaver": 8,
+      "lucio": 8,
+      "mei": 8,
+      "mercy": 8,
+      "moira": 8,
+      "ramattra": 8,
+      "reaper": 8,
+      "reinhardt": 8,
+      "sombra": 8,
+      "symmetra": 8,
+      "torbjorn": 8,
+      "venture": 8,
+      "winston": 8,
+      "wreckingball": 8
+     },
+     "reason_phrase": "エイムよりアビリティや立ち回りで勝負"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "text": "試合中、自分はどこにいることが多い？",
+   "weight": 6,
+   "choices": [
+    {
+     "id": "front",
+     "label": "いちばん前",
+     "scores": {
+      "bastion": 6,
+      "brigitte": 6,
+      "cassidy": 6,
+      "dmon": 6,
+      "domina": 6,
+      "doomfist": 6,
+      "dva": 6,
+      "emre": 6,
+      "hazard": 6,
+      "junkerqueen": 6,
+      "mauga": 6,
+      "mei": 6,
+      "orisa": 6,
+      "ramattra": 6,
+      "reinhardt": 6,
+      "sigma": 6,
+      "soldier76": 6,
+      "winston": 6,
+      "zarya": 6
+     },
+     "reason_phrase": "最前線で戦う"
+    },
+    {
+     "id": "flank",
+     "label": "側面・裏取り",
+     "scores": {
+      "anran": 6,
+      "echo": 6,
+      "freja": 6,
+      "genji": 6,
+      "hanzo": 6,
+      "junkrat": 6,
+      "lucio": 6,
+      "mizuki": 6,
+      "moira": 6,
+      "pharah": 6,
+      "reaper": 6,
+      "roadhog": 6,
+      "shion": 6,
+      "sierra": 6,
+      "sojourn": 6,
+      "sombra": 6,
+      "tracer": 6,
+      "vendetta": 6,
+      "venture": 6,
+      "wreckingball": 6
+     },
+     "reason_phrase": "側面や裏取りで奇襲"
+    },
+    {
+     "id": "back",
+     "label": "後ろから味方を見る",
+     "scores": {
+      "ana": 6,
+      "ashe": 6,
+      "baptiste": 6,
+      "doctrine": 6,
+      "illari": 6,
+      "jetpackcat": 6,
+      "juno": 6,
+      "kiriko": 6,
+      "lifeweaver": 6,
+      "mercy": 6,
+      "symmetra": 6,
+      "torbjorn": 6,
+      "widowmaker": 6,
+      "wuyang": 6,
+      "zenyatta": 6
+     },
+     "reason_phrase": "後方から味方を見守る"
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "text": "チームの中で自分がやりたいことは？",
+   "weight": 7,
+   "choices": [
+    {
+     "id": "kill",
+     "label": "自分でキルを取る",
+     "scores": {
+      "anran": 7,
+      "ashe": 7,
+      "bastion": 7,
+      "cassidy": 7,
+      "doomfist": 7,
+      "echo": 7,
+      "emre": 7,
+      "freja": 7,
+      "genji": 7,
+      "hanzo": 7,
+      "junkerqueen": 7,
+      "junkrat": 7,
+      "mauga": 7,
+      "pharah": 7,
+      "ramattra": 7,
+      "reaper": 7,
+      "roadhog": 7,
+      "shion": 7,
+      "sojourn": 7,
+      "soldier76": 7,
+      "torbjorn": 7,
+      "tracer": 7,
+      "vendetta": 7,
+      "venture": 7,
+      "widowmaker": 7
+     },
+     "reason_phrase": "自分でキルを取ることを重視"
+    },
+    {
+     "id": "assist",
+     "label": "味方のキルを作り出す",
+     "scores": {
+      "ana": 7,
+      "domina": 7,
+      "dva": 7,
+      "hazard": 7,
+      "juno": 7,
+      "lucio": 7,
+      "mei": 7,
+      "mizuki": 7,
+      "moira": 7,
+      "sierra": 7,
+      "sombra": 7,
+      "symmetra": 7,
+      "winston": 7,
+      "wreckingball": 7,
+      "zarya": 7,
+      "zenyatta": 7
+     },
+     "reason_phrase": "味方のキルを作り出すことを重視"
+    },
+    {
+     "id": "protect",
+     "label": "味方を守り、立て直す",
+     "scores": {
+      "baptiste": 7,
+      "brigitte": 7,
+      "dmon": 7,
+      "doctrine": 7,
+      "illari": 7,
+      "jetpackcat": 7,
+      "kiriko": 7,
+      "lifeweaver": 7,
+      "mercy": 7,
+      "orisa": 7,
+      "reinhardt": 7,
+      "sigma": 7,
+      "wuyang": 7
+     },
+     "reason_phrase": "味方を守り、立て直すことを重視"
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "text": "動き方の好みは？",
+   "weight": 5,
+   "choices": [
+    {
+     "id": "mobile",
+     "label": "ダッシュや飛行など、素早く動き回りたい",
+     "scores": {
+      "anran": 5,
+      "baptiste": 5,
+      "dmon": 5,
+      "domina": 5,
+      "doomfist": 5,
+      "dva": 5,
+      "echo": 5,
+      "freja": 5,
+      "genji": 5,
+      "hazard": 5,
+      "jetpackcat": 5,
+      "juno": 5,
+      "kiriko": 5,
+      "lucio": 5,
+      "mercy": 5,
+      "mizuki": 5,
+      "moira": 5,
+      "pharah": 5,
+      "shion": 5,
+      "sierra": 5,
+      "sojourn": 5,
+      "sombra": 5,
+      "tracer": 5,
+      "vendetta": 5,
+      "venture": 5,
+      "winston": 5,
+      "wreckingball": 5,
+      "wuyang": 5
+     },
+     "reason_phrase": "ダッシュや飛行など高い機動力"
+    },
+    {
+     "id": "normal",
+     "label": "普通の移動で十分",
+     "scores": {
+      "ana": 5,
+      "brigitte": 5,
+      "cassidy": 5,
+      "emre": 5,
+      "hanzo": 5,
+      "junkerqueen": 5,
+      "mauga": 5,
+      "reaper": 5,
+      "soldier76": 5,
+      "zarya": 5
+     },
+     "reason_phrase": "標準的な移動速度"
+    },
+    {
+     "id": "anchor",
+     "label": "あまり動かず、場所を取って戦いたい",
+     "scores": {
+      "ashe": 5,
+      "bastion": 5,
+      "doctrine": 5,
+      "illari": 5,
+      "junkrat": 5,
+      "lifeweaver": 5,
+      "mei": 5,
+      "orisa": 5,
+      "ramattra": 5,
+      "reinhardt": 5,
+      "roadhog": 5,
+      "sigma": 5,
+      "symmetra": 5,
+      "torbjorn": 5,
+      "widowmaker": 5,
+      "zenyatta": 5
+     },
+     "reason_phrase": "あまり動かず場所を取る"
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "text": "アタックとディフェンス、好きなのは？",
+   "weight": 3,
+   "choices": [
+    {
+     "id": "attack",
+     "label": "アタック（攻め）",
+     "scores": {
+      "anran": 3,
+      "doomfist": 3,
+      "echo": 3,
+      "emre": 3,
+      "freja": 3,
+      "genji": 3,
+      "hazard": 3,
+      "junkerqueen": 3,
+      "junkrat": 3,
+      "lucio": 3,
+      "moira": 3,
+      "pharah": 3,
+      "ramattra": 3,
+      "reaper": 3,
+      "reinhardt": 3,
+      "shion": 3,
+      "sierra": 3,
+      "sojourn": 3,
+      "sombra": 3,
+      "tracer": 3,
+      "venture": 3,
+      "winston": 3,
+      "wreckingball": 3
+     },
+     "reason_phrase": "攻めでの立ち回りが得意"
+    },
+    {
+     "id": "defense",
+     "label": "ディフェンス（守り）",
+     "scores": {
+      "ashe": 3,
+      "bastion": 3,
+      "lifeweaver": 3,
+      "mei": 3,
+      "orisa": 3,
+      "roadhog": 3,
+      "torbjorn": 3,
+      "widowmaker": 3
+     },
+     "reason_phrase": "守りでの立ち回りが得意"
+    },
+    {
+     "id": "both",
+     "label": "どちらも同じくらい",
+     "scores": {
+      "ana": 3,
+      "baptiste": 3,
+      "brigitte": 3,
+      "cassidy": 3,
+      "dmon": 3,
+      "doctrine": 3,
+      "domina": 3,
+      "dva": 3,
+      "hanzo": 3,
+      "illari": 3,
+      "jetpackcat": 3,
+      "juno": 3,
+      "kiriko": 3,
+      "mauga": 3,
+      "mercy": 3,
+      "mizuki": 3,
+      "sigma": 3,
+      "soldier76": 3,
+      "symmetra": 3,
+      "vendetta": 3,
+      "wuyang": 3,
+      "zarya": 3,
+      "zenyatta": 3
+     },
+     "reason_phrase": "攻守どちらも得意"
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "text": "戦闘で「気持ちいい」のは？",
+   "weight": 12,
+   "choices": [
+    {
+     "id": "precise",
+     "label": "一発の精密なショット",
+     "scores": {
+      "ana": 12,
+      "ashe": 12,
+      "cassidy": 12,
+      "freja": 12,
+      "hanzo": 12,
+      "illari": 12,
+      "kiriko": 12,
+      "sojourn": 12,
+      "widowmaker": 12,
+      "zenyatta": 12
+     },
+     "reason_phrase": "一発の精密なショットが気持ちいい"
+    },
+    {
+     "id": "spray",
+     "label": "撃ち続けて削る",
+     "scores": {
+      "baptiste": 12,
+      "bastion": 12,
+      "dva": 12,
+      "emre": 12,
+      "juno": 12,
+      "mauga": 12,
+      "moira": 12,
+      "orisa": 12,
+      "reaper": 12,
+      "roadhog": 12,
+      "shion": 12,
+      "sierra": 12,
+      "soldier76": 12,
+      "sombra": 12,
+      "torbjorn": 12,
+      "tracer": 12,
+      "zarya": 12
+     },
+     "reason_phrase": "撃ち続けて削るのが気持ちいい"
+    },
+    {
+     "id": "aoe",
+     "label": "爆発や範囲でまとめて当てる",
+     "scores": {
+      "anran": 12,
+      "domina": 12,
+      "echo": 12,
+      "junkrat": 12,
+      "mei": 12,
+      "mizuki": 12,
+      "pharah": 12,
+      "sigma": 12,
+      "symmetra": 12,
+      "venture": 12,
+      "winston": 12,
+      "wuyang": 12
+     },
+     "reason_phrase": "爆発や範囲でまとめて当てるのが気持ちいい"
+    },
+    {
+     "id": "melee",
+     "label": "殴る・体当たり・近接",
+     "scores": {
+      "brigitte": 12,
+      "dmon": 12,
+      "doomfist": 12,
+      "genji": 12,
+      "hazard": 12,
+      "junkerqueen": 12,
+      "ramattra": 12,
+      "reinhardt": 12,
+      "vendetta": 12,
+      "wreckingball": 12
+     },
+     "reason_phrase": "殴る・体当たり・近接が気持ちいい"
+    },
+    {
+     "id": "support",
+     "label": "回復やバフで味方を生かす",
+     "scores": {
+      "doctrine": 12,
+      "jetpackcat": 12,
+      "lifeweaver": 12,
+      "lucio": 12,
+      "mercy": 12
+     },
+     "reason_phrase": "回復やバフで味方を生かすのが気持ちいい"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "text": "どんな勝ち方が好き？",
+   "weight": 9,
+   "choices": [
+    {
+     "id": "skill",
+     "label": "個人の技術でねじ伏せる",
+     "scores": {
+      "cassidy": 9,
+      "doomfist": 9,
+      "emre": 9,
+      "freja": 9,
+      "genji": 9,
+      "hanzo": 9,
+      "pharah": 9,
+      "sojourn": 9,
+      "tracer": 9,
+      "vendetta": 9,
+      "widowmaker": 9
+     },
+     "reason_phrase": "個人の技術でねじ伏せる勝ち方が好き"
+    },
+    {
+     "id": "team",
+     "label": "連携して仕掛ける",
+     "scores": {
+      "ana": 9,
+      "ashe": 9,
+      "dmon": 9,
+      "dva": 9,
+      "echo": 9,
+      "jetpackcat": 9,
+      "juno": 9,
+      "lucio": 9,
+      "mercy": 9,
+      "reinhardt": 9,
+      "sierra": 9,
+      "winston": 9,
+      "wuyang": 9,
+      "zarya": 9,
+      "zenyatta": 9
+     },
+     "reason_phrase": "連携して仕掛ける勝ち方が好き"
+    },
+    {
+     "id": "deny",
+     "label": "相手の動きを封じる",
+     "scores": {
+      "doctrine": 9,
+      "domina": 9,
+      "junkrat": 9,
+      "mei": 9,
+      "orisa": 9,
+      "sigma": 9,
+      "sombra": 9,
+      "symmetra": 9,
+      "torbjorn": 9
+     },
+     "reason_phrase": "相手の動きを封じる勝ち方が好き"
+    },
+    {
+     "id": "survive",
+     "label": "粘って生き残る",
+     "scores": {
+      "anran": 9,
+      "baptiste": 9,
+      "bastion": 9,
+      "brigitte": 9,
+      "hazard": 9,
+      "illari": 9,
+      "junkerqueen": 9,
+      "kiriko": 9,
+      "lifeweaver": 9,
+      "mauga": 9,
+      "mizuki": 9,
+      "moira": 9,
+      "ramattra": 9,
+      "reaper": 9,
+      "roadhog": 9,
+      "shion": 9,
+      "soldier76": 9,
+      "venture": 9,
+      "wreckingball": 9
+     },
+     "reason_phrase": "粘って生き残る勝ち方が好き"
+    }
+   ]
+  }
+ ],
+ "excluded_heroes": [
+  {
+   "id": "hudson",
+   "name_ja": "ハドソン",
+   "name_en": "Hudson",
+   "role": "damage",
+   "subrole": "specialist",
+   "release_no": 55,
+   "note": "2026-12-08 シーズン6で追加。のり指示（2026-12-09）で今回は対象外。追加時はprofileとblurbを足す。"
+  }
+ ]
+}
