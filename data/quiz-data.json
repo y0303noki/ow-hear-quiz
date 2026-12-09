@@ -252,7 +252,7 @@
     "q8": "defense",
     "q9": "precise",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "setup"
    },
    "blurb": "スコープ付きライフルで遠距離から精密射撃を行い、ダイナマイトで範囲ダメージ。アルティメットのボブが独立して戦う。",
@@ -307,7 +307,7 @@
     "q8": "defense",
     "q9": "spray",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "setup"
    },
    "blurb": "強力な射撃モードに変形して高火力を発揮し、自己修復で耐久力を維持。動かずに場所を取って撃ち続ける。",
@@ -363,7 +363,7 @@
     "q8": "both",
     "q9": "precise",
     "q10": "skill",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "speed"
    },
    "blurb": "リボルバーの重い一撃とフラッシュバン。中距離での撃ち合いでヘッドショットを狙う精密射撃が武器。",
@@ -474,7 +474,7 @@
     "q8": "attack",
     "q9": "melee",
     "q10": "skill",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "disrupt"
    },
    "blurb": "ロケット・パンチで距離を詰め、コンボで大ダメージ。近接戦闘特化で突進して暴れる。",
@@ -531,7 +531,7 @@
     "q8": "attack",
     "q9": "aoe",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "飛行しながら粘着爆弾などで攻撃し、敵に変身できる。状況に応じて立ち回りを変えられる。",
@@ -586,7 +586,7 @@
     "q8": "attack",
     "q9": "precise",
     "q10": "skill",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "高精度のクロスボウで狙撃し、素早いダッシュと上昇で機動力を発揮。正確さと動きを両立。",
@@ -668,7 +668,7 @@
     "q8": "attack",
     "q9": "melee",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "disrupt"
    },
    "blurb": "ショットガンと高いジャンプ力で飛び込んでは離脱。機動力を活かした立ち回り。",
@@ -696,7 +696,7 @@
     "q8": "both",
     "q9": "precise",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "ソーラー・ライフルで精密射撃し、ヒーリング・パイロンを設置して味方を回復。設置回復と狙撃を組み合わせる。",
@@ -724,7 +724,7 @@
     "q8": "both",
     "q9": "support",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "常に空を飛びながら味方を運んだり範囲回復で支える。空中機動と味方支援。",
@@ -919,7 +919,7 @@
     "q8": "both",
     "q9": "spray",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "disrupt"
    },
    "blurb": "二丁のチェーンガンで撃ち続け、撃つほど回復。前に出て撃ち合いで押し切る。",
@@ -1001,7 +1001,7 @@
     "q8": "both",
     "q9": "aoe",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "ダメージを与えるほど回復力が増すオーラと、投げて回復するかさ、鎖での足止め。攻めと守りを両立。",
@@ -1029,7 +1029,7 @@
     "q8": "attack",
     "q9": "spray",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "disrupt"
    },
    "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
@@ -1195,7 +1195,7 @@
     "q8": "defense",
     "q9": "spray",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "setup"
    },
    "blurb": "チェーン・フックで敵を引き寄せ、至近距離で仕留める。側面から単独でキルを狙う。",
@@ -1249,7 +1249,7 @@
     "q8": "attack",
     "q9": "spray",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "info"
    },
    "blurb": "狙いを定めた敵を自動追尾するライフルとドローンを使った移動。情報を取って味方のキルを作る。",
@@ -1333,7 +1333,7 @@
     "q8": "both",
     "q9": "spray",
     "q10": "survive",
-    "q11": "solo",
+    "q11": "igl",
     "q2_old": "speed"
    },
    "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
@@ -1414,7 +1414,7 @@
     "q8": "defense",
     "q9": "spray",
     "q10": "deny",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "setup"
    },
    "blurb": "タレットを設置して守りを固める。ディフェンスで拠点を守る。",
@@ -1607,7 +1607,7 @@
     "q8": "both",
     "q9": "aoe",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "smoke"
    },
    "blurb": "水の力で回復と妨害を行い、波で敵を押し返す。流れを読んでエリアをコントロール。",
@@ -1634,7 +1634,7 @@
     "q8": "both",
     "q9": "spray",
     "q10": "team",
-    "q11": "solo",
+    "q11": "follow",
     "q2_old": "smoke"
    },
    "blurb": "バリアでダメージを吸収し、そのエネルギーを火力に変える。味方を守りながら撃ち合う。",
@@ -4962,15 +4962,21 @@
      "scores": {
       "ana": 6,
       "baptiste": 6,
+      "cassidy": 6,
       "dmon": 6,
       "domina": 6,
+      "doomfist": 6,
       "dva": 6,
+      "hazard": 6,
       "junkerqueen": 6,
       "lucio": 6,
+      "mauga": 6,
       "orisa": 6,
       "ramattra": 6,
       "reinhardt": 6,
+      "roadhog": 6,
       "sigma": 6,
+      "soldier76": 6,
       "winston": 6,
       "wreckingball": 6,
       "zenyatta": 6
@@ -4981,13 +4987,25 @@
      "id": "follow",
      "label": "味方の指示に合わせて動く",
      "scores": {
+      "ashe": 6,
+      "bastion": 6,
       "brigitte": 6,
+      "echo": 6,
+      "freja": 6,
+      "illari": 6,
+      "jetpackcat": 6,
       "juno": 6,
       "kiriko": 6,
       "lifeweaver": 6,
       "mei": 6,
       "mercy": 6,
-      "symmetra": 6
+      "mizuki": 6,
+      "moira": 6,
+      "sierra": 6,
+      "symmetra": 6,
+      "torbjorn": 6,
+      "wuyang": 6,
+      "zarya": 6
      },
      "reason_phrase": "味方の指示に合わせて動く"
     },
@@ -4996,38 +5014,20 @@
      "label": "報告はするけど、基本は黙々と自分の仕事をする",
      "scores": {
       "anran": 6,
-      "ashe": 6,
-      "bastion": 6,
-      "cassidy": 6,
       "doctrine": 6,
-      "doomfist": 6,
-      "echo": 6,
       "emre": 6,
-      "freja": 6,
       "genji": 6,
       "hanzo": 6,
-      "hazard": 6,
-      "illari": 6,
-      "jetpackcat": 6,
       "junkrat": 6,
-      "mauga": 6,
-      "mizuki": 6,
-      "moira": 6,
       "pharah": 6,
       "reaper": 6,
-      "roadhog": 6,
       "shion": 6,
-      "sierra": 6,
       "sojourn": 6,
-      "soldier76": 6,
       "sombra": 6,
-      "torbjorn": 6,
       "tracer": 6,
       "vendetta": 6,
       "venture": 6,
-      "widowmaker": 6,
-      "wuyang": 6,
-      "zarya": 6
+      "widowmaker": 6
      },
      "reason_phrase": "報告はするけど、基本は黙々と自分の仕事をする"
     }
