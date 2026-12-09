@@ -306,6 +306,7 @@ function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answ
     { id: "q10", weight: 9 },
     { id: "q4", weight: 8 },
     { id: "q6", weight: 7 },
+    { id: "q11", weight: 6 },
     { id: "q5", weight: 6 },
     { id: "q7", weight: 5 },
     { id: "q3", weight: 4 },
