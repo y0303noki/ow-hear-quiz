@@ -40,9 +40,9 @@ def main():
     unicodes = "".join(sorted(chars))
     print(f"Total characters: {len(chars)}")
     
-    # Download static Noto Sans JP if needed
-    input_font = Path("public/fonts/NotoSansJP-Bold.ttf")
-    output_font = Path("public/fonts/NotoSansJP-Bold-subset.ttf")
+    # Use static font generated from variable font
+    input_font = Path("public/fonts/NotoSansJP-Bold-static.ttf")
+    output_font = Path("public/fonts/NotoSansJP-Bold.ttf")
     
     if not input_font.exists():
         print(f"Error: {input_font} not found")

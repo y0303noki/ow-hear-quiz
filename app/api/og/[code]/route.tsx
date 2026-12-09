@@ -46,7 +46,7 @@ export async function GET(
     // Load subset font from filesystem
     const fontPath = path.join(
       process.cwd(),
-      "public/fonts/NotoSansJP-Bold-subset.ttf"
+      "public/fonts/NotoSansJP-Bold.ttf"
     );
     const fontData = fs.readFileSync(fontPath);
 
