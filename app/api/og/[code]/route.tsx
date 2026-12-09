@@ -43,10 +43,10 @@ export async function GET(
 
     const roleColor = getRoleColor(topHero.role_ja);
 
-    // Load font from filesystem
+    // Load subset font from filesystem
     const fontPath = path.join(
       process.cwd(),
-      "public/fonts/NotoSansJP-Bold.ttf"
+      "public/fonts/NotoSansJP-Bold-subset.ttf"
     );
     const fontData = fs.readFileSync(fontPath);
 
@@ -63,6 +63,7 @@ export async function GET(
       console.error("Failed to load hero image:", e);
     }
 
+    // Wrap ImageResponse in try/catch to handle Satori errors
     return new ImageResponse(
       (
         <div
@@ -184,6 +185,10 @@ export async function GET(
     );
   } catch (error) {
     console.error("OG image generation error:", error);
-    return new Response("Error generating image", { status: 500 });
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    return new Response(`Error generating OG image: ${errorMessage}`, {
+      status: 500,
+      headers: { "Content-Type": "text/plain" },
+    });
   }
 }
