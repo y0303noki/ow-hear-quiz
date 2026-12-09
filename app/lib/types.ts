@@ -18,6 +18,7 @@ export interface Hero {
     q9: string;
     q10: string;
     q11: string;
+    q12: string;
     q2_old?: string;
   };
   blurb: string;
