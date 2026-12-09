@@ -6,7 +6,8 @@ const heroes = data.heroes;
 const questions = data.questions;
 const questionMap = Object.fromEntries(questions.map((q: any) => [q.id, q]));
 
-const ORDER = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"];
+// Display order: Q11 appears 7th (after Q6), but keeps internal ID q11 for backwards compatibility
+const ORDER = ["q1", "q2", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"];
 
 function getQ2List(role: string, view: "web" | "chat"): AgentOption[] {
   const q2 = questionMap["q2"];

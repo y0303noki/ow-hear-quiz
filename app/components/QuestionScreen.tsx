@@ -15,7 +15,8 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
 
-  const questionOrder = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"];
+  // Display order: Q11 appears 7th (after Q6), but keeps internal ID q11 for backwards compatibility
+  const questionOrder = ["q1", "q2", "q3", "q4", "q5", "q6", "q11", "q7", "q8", "q9", "q10"];
   const currentQuestionId = questionOrder[currentQuestionIndex];
   const currentQuestion = questions.find((q: Question) => q.id === currentQuestionId);
 
