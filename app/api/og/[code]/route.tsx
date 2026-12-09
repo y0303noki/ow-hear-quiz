@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 const validHeroIds = new Set(quizData.heroes.map((h) => h.id));
 
 function getRoleColor(roleJa: string): string {
-  if (roleJa === "タンク") return "#fbbf24";
+  if (roleJa === "タンク") return "#3b82f6";
   if (roleJa === "ダメージ") return "#ef4444";
   if (roleJa === "サポート") return "#22c55e";
   return "#a855f7";
