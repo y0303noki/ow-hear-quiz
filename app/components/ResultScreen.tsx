@@ -56,7 +56,7 @@ export default function ResultScreen({ answers, onRestart }: ResultScreenProps) 
               あなたのプレイスタイルとは対照的なヒーロー
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-3">
+          <div className="space-y-3">
             {result.bottom3.map((hero, idx) => (
               <OppositeHeroCard key={hero.id} hero={hero} rank={idx + 1} />
             ))}

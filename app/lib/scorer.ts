@@ -232,9 +232,12 @@ export function scoreQuizWithBottom(answers: Answer[], view: "web" | "chat" = "w
   const top3 = sortedHeroes.slice(0, 3);
   const bottom3 = sortedHeroes.slice(-3).reverse();
 
+  // Track used questions for opposite reasons to avoid duplicates
+  const usedQuestions = new Set<string>();
+
   const mapHero = (h: any, idx: number, isBottom: boolean) => {
     const reasons = isBottom 
-      ? generateOppositeReason(h.id, answerMap)
+      ? generateOppositeReason(h.id, answerMap, usedQuestions)
       : generateReasons(h.id, answerMap, contributingAnswers[h.id] || []);
     return {
       rank: idx + 1,
@@ -255,57 +258,108 @@ export function scoreQuizWithBottom(answers: Answer[], view: "web" | "chat" = "w
   };
 }
 
-function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answer }): string[] {
+function generateOppositeReason(heroId: string, answerMap: { [qid: string]: Answer }, usedQuestions: Set<string>): string[] {
   const hero = heroes.find((h) => h.id === heroId);
   if (!hero) return [""];
 
-  // Find most significant differences
-  const differences: Array<{ text: string; weight: number }> = [];
+  // Hero-specific opposite hints
+  const heroHints: { [heroId: string]: { [qid: string]: string } } = {
+    mei: {
+      q9: "一発で仕留めるより、凍らせて壁で分断するじっくり型",
+      q7: "高速移動より、氷壁で場所を固めてエリア管理",
+    },
+    reinhardt: {
+      q5: "裏取りより、先頭に立ってシールドで味方を守る",
+      q9: "精密射撃より、ハンマーの豪快な近接攻撃",
+    },
+    mercy: {
+      q6: "自分でキルより、味方を回復してダメージブーストで支える",
+      q9: "攻撃の気持ちよさより、味方を蘇生させる瞬間が魅力",
+    },
+    widowmaker: {
+      q3: "近距離より、遠く離れた位置から一撃で狙撃",
+      q5: "前線より、後方からの完璧なヘッドショットが武器",
+    },
+    doomfist: {
+      q4: "精密エイムより、パンチの一撃で距離を詰める豪快さ",
+      q9: "精密射撃より、ロケット・パンチの爽快な近接コンボ",
+    },
+    winston: {
+      q4: "精密エイムより、ジャンプで飛び込む大胆な立ち回り",
+      q9: "精密射撃より、範囲電撃で複数を巻き込む戦い方",
+    },
+    symmetra: {
+      q5: "側面攻撃より、設置物で後方から空間を支配",
+      q10: "個人技より、テレポーターで味方全体の動きをサポート",
+    },
+    torbjorn: {
+      q8: "攻めより、タレットを置いて守りを固めるスタイル",
+      q5: "側面攻撃より、拠点に構えて守り抜く",
+    },
+  };
 
-  // Check high-weight questions where hero's preference differs from user's answer
+  // Find the highest-weight question where the hero differs from the user
   const questionsToCheck = [
     { id: "q9", weight: 12 },
     { id: "q1", weight: 10 },
     { id: "q10", weight: 9 },
-    { id: "q5", weight: 6 },
+    { id: "q4", weight: 8 },
     { id: "q6", weight: 7 },
+    { id: "q5", weight: 6 },
+    { id: "q7", weight: 5 },
+    { id: "q3", weight: 4 },
+    { id: "q8", weight: 3 },
   ];
 
+  // Try to find an unused question first
   for (const wq of questionsToCheck) {
+    if (usedQuestions.has(wq.id)) continue;
+    
     const ans = answerMap[wq.id];
     if (ans) {
-      const q = questionMap[wq.id];
       const heroProfile = hero.profile[wq.id as keyof typeof hero.profile];
-      if (heroProfile !== ans.choiceId && q.choices) {
-        const userChoice = q.choices.find(c => c.id === ans.choiceId);
-        const heroChoice = q.choices.find(c => c.id === heroProfile);
-        if (userChoice && heroChoice) {
-          let oppositeText = "";
-          if (wq.id === "q5") {
-            oppositeText = `${userChoice.label}を好むあなたとは逆に、${heroChoice.label}で戦うヒーロー`;
-          } else if (wq.id === "q6") {
-            oppositeText = `${userChoice.label}スタイルとは逆に、${heroChoice.label}タイプ`;
-          } else if (wq.id === "q9") {
-            oppositeText = `${userChoice.label}とは真逆のプレイ感覚`;
-          } else if (wq.id === "q1") {
-            oppositeText = `${userChoice.label}とは異なる${heroChoice.label}志向`;
-          } else if (wq.id === "q10") {
-            oppositeText = `${userChoice.label}とは別の、${heroChoice.label}スタイル`;
-          }
-          if (oppositeText) {
-            differences.push({ text: oppositeText, weight: wq.weight });
+      if (heroProfile !== ans.choiceId) {
+        // Use hero-specific hint if available
+        if (heroHints[heroId]?.[wq.id]) {
+          usedQuestions.add(wq.id);
+          return [heroHints[heroId][wq.id]];
+        }
+        
+        // Generate generic opposite text
+        const q = questionMap[wq.id];
+        if (q.choices) {
+          const heroChoice = q.choices.find(c => c.id === heroProfile);
+          if (heroChoice?.reason_phrase) {
+            usedQuestions.add(wq.id);
+            return [`${heroChoice.reason_phrase}（あなたとは逆のスタイル）`];
           }
         }
       }
     }
   }
 
-  if (differences.length === 0) {
-    return ["あなたのプレイスタイルとは別の方向性を持つヒーロー"];
+  // If all preferred questions are used, pick any difference
+  for (const wq of questionsToCheck) {
+    const ans = answerMap[wq.id];
+    if (ans) {
+      const heroProfile = hero.profile[wq.id as keyof typeof hero.profile];
+      if (heroProfile !== ans.choiceId) {
+        if (heroHints[heroId]?.[wq.id]) {
+          return [heroHints[heroId][wq.id]];
+        }
+        
+        const q = questionMap[wq.id];
+        if (q.choices) {
+          const heroChoice = q.choices.find(c => c.id === heroProfile);
+          if (heroChoice?.reason_phrase) {
+            return [`${heroChoice.reason_phrase}を好む`];
+          }
+        }
+      }
+    }
   }
 
-  differences.sort((a, b) => b.weight - a.weight);
-  return [differences[0].text];
+  return ["あなたのプレイスタイルとは別の方向性を持つヒーロー"];
 }
 
 function fixBlurb(hero: Hero, answerMap: { [qid: string]: Answer }): string {

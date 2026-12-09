@@ -23,23 +23,27 @@ export default function OppositeHeroCard({ hero, rank }: OppositeHeroCardProps) 
   const roleTextColor = roleTextColors[hero.role as keyof typeof roleTextColors] || roleTextColors.damage;
 
   return (
-    <div className={`rounded-lg border p-4 ${roleColor}`}>
-      <div className="flex flex-col items-center space-y-3">
-        {/* Hero image */}
-        <HeroImage heroId={hero.id} heroName={hero.name_ja} role={hero.role} size="small" />
-
-        {/* Hero name and role */}
-        <div className="text-center space-y-1">
-          <h3 className="text-lg font-bold">{hero.name_ja}</h3>
-          <p className={`text-xs ${roleTextColor} font-semibold`}>{hero.role_ja}</p>
+    <div className={`rounded-lg border p-3 ${roleColor}`}>
+      <div className="flex items-center gap-3">
+        {/* Hero image (smaller) */}
+        <div className="flex-shrink-0">
+          <HeroImage heroId={hero.id} heroName={hero.name_ja} role={hero.role} size="small" />
         </div>
 
-        {/* Opposite reason */}
-        {hero.reasons.length > 0 && (
-          <p className="text-xs text-gray-400 text-center leading-relaxed">
-            {hero.reasons[0]}
-          </p>
-        )}
+        {/* Hero info and reason */}
+        <div className="flex-1 min-w-0 space-y-1">
+          <div className="flex items-baseline gap-2">
+            <h3 className="text-base font-bold">{hero.name_ja}</h3>
+            <p className={`text-xs ${roleTextColor} font-semibold`}>{hero.role_ja}</p>
+          </div>
+          
+          {/* Opposite reason */}
+          {hero.reasons.length > 0 && (
+            <p className="text-xs text-gray-400 leading-snug">
+              {hero.reasons[0]}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
