@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import quizData from "@/data/quiz-data.json";
-import { Answer, Question, AgentOption } from "../lib/types";
+import { Answer, Question, QuestionChoice } from "../lib/types";
+import { ORDER } from "../lib/scorer";
 
 const data = quizData as any;
 const questions = data.questions;
@@ -15,37 +16,22 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
 
-  // Display order: Q12 3rd (after Q2), Q11 8th (after Q6). Internal IDs kept for share-code compatibility.
-  // q3 / q8 removed (IDs kept as gaps for share URL compatibility)
-  const questionOrder = ["q1", "q2", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
+  // Display order: combined Q1, then Q12, ... q2/q3/q8 kept as ID gaps for share URL compatibility
+  const questionOrder = ORDER;
   const currentQuestionId = questionOrder[currentQuestionIndex];
-  const currentQuestion = questions.find((q: Question) => q.id === currentQuestionId);
-
-  const getOptions = () => {
-    if (!currentQuestion) return [];
-
-    if (currentQuestion.id === "q2") {
-      const q1Answer = answers.find((a) => a.questionId === "q1");
-      if (!q1Answer || !currentQuestion.branches) return [];
-      const branch = currentQuestion.branches[q1Answer.choiceId];
-      if (!branch) return [];
-      // Use agent_options for web display
-      return branch.agent_options.map((opt: AgentOption) => ({
-        id: opt.id,
-        label: opt.label,
-      }));
-    }
-
-    return currentQuestion.choices || [];
-  };
+  const currentQuestion = questions.find(
+    (q: Question) => q.id === currentQuestionId
+  );
 
   const handleAnswer = (choiceId: string, choiceLabel: string) => {
-    // Blur the active element to prevent sticky focus on mobile
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
 
-    const newAnswers = [...answers, { questionId: currentQuestionId, choiceId, choiceLabel }];
+    const newAnswers = [
+      ...answers,
+      { questionId: currentQuestionId, choiceId, choiceLabel },
+    ];
     setAnswers(newAnswers);
 
     if (currentQuestionIndex < questionOrder.length - 1) {
@@ -57,33 +43,48 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
 
   const handleBack = () => {
     if (currentQuestionIndex > 0) {
-      const newAnswers = answers.slice(0, -1);
-      setAnswers(newAnswers);
+      setAnswers(answers.slice(0, -1));
       setCurrentQuestionIndex(currentQuestionIndex - 1);
-
-      // If going back from Q3 to Q2, and Q1 was changed, need to handle that
-      // For now, simple back navigation
     }
   };
-
-  useEffect(() => {
-    // If on Q2 and Q1 answer changed, reset Q2 answer
-    if (currentQuestionId === "q2" && currentQuestionIndex === 1) {
-      const hasQ2Answer = answers.find((a) => a.questionId === "q2");
-      if (hasQ2Answer) {
-        // Q1 was changed after Q2 was answered, reset
-        const withoutQ2 = answers.filter((a) => a.questionId !== "q2");
-        setAnswers(withoutQ2);
-      }
-    }
-  }, [currentQuestionId, answers, currentQuestionIndex]);
 
   if (!currentQuestion) {
     return <div>Loading...</div>;
   }
 
-  const options = getOptions();
-  const progress = ((currentQuestionIndex + 1) / questionOrder.length) * 100;
+  const options: QuestionChoice[] = currentQuestion.choices || [];
+  const progress =
+    ((currentQuestionIndex + 1) / questionOrder.length) * 100;
+
+  const isGroupedByRole =
+    currentQuestionId === "q1" &&
+    options.some((o) => o.role) &&
+    Array.isArray(currentQuestion.role_order);
+
+  const roleGroups = isGroupedByRole
+    ? (currentQuestion.role_order as string[])
+        .map((roleId) => ({
+          roleId,
+          roleJa:
+            currentQuestion.role_ja?.[roleId] ||
+            options.find((o) => o.role === roleId)?.role_ja ||
+            roleId,
+          choices: options.filter((o) => o.role === roleId),
+        }))
+        .filter((g) => g.choices.length > 0)
+    : [];
+
+  const renderChoiceButton = (option: QuestionChoice) => (
+    <button
+      key={option.id}
+      onClick={() => handleAnswer(option.id, option.label)}
+      className="w-full text-left p-4 bg-gray-700 rounded-lg transition-all border-2 border-transparent choice-button"
+    >
+      <span className="text-base sm:text-lg leading-snug break-words">
+        {option.label}
+      </span>
+    </button>
+  );
 
   return (
     <div className="min-h-screen flex flex-col px-4 py-8">
@@ -91,7 +92,9 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
         {/* Progress bar */}
         <div className="space-y-2">
           <div className="flex justify-between text-sm text-gray-400">
-            <span>質問 {currentQuestionIndex + 1} / {questionOrder.length}</span>
+            <span>
+              質問 {currentQuestionIndex + 1} / {questionOrder.length}
+            </span>
           </div>
           <div className="w-full bg-gray-700 rounded-full h-2">
             <div
@@ -103,18 +106,21 @@ export default function QuestionScreen({ onComplete }: QuestionScreenProps) {
 
         {/* Question */}
         <div className="bg-gray-800 rounded-lg p-6 md:p-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">{currentQuestion.text}</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6">
+            {currentQuestion.text}
+          </h2>
 
-          <div key={currentQuestionId} className="space-y-3">
-            {options.map((option: any) => (
-              <button
-                key={option.id}
-                onClick={() => handleAnswer(option.id, option.label)}
-                className="w-full text-left p-4 bg-gray-700 rounded-lg transition-all border-2 border-transparent choice-button"
-              >
-                <span className="text-lg">{option.label}</span>
-              </button>
-            ))}
+          <div key={currentQuestionId} className="space-y-5">
+            {isGroupedByRole
+              ? roleGroups.map((group) => (
+                  <div key={group.roleId} className="space-y-2">
+                    <h3 className="text-sm font-semibold text-gray-400 tracking-wide pt-1">
+                      {group.roleJa}
+                    </h3>
+                    <div className="space-y-2">{group.choices.map(renderChoiceButton)}</div>
+                  </div>
+                ))
+              : options.map(renderChoiceButton)}
           </div>
         </div>
 

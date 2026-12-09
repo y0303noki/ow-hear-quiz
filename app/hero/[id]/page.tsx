@@ -46,6 +46,18 @@ function getChoiceLabel(questionId: string, choiceId: string): string {
 function generateRecommendations(hero: Hero): Array<{ text: string; weight: number }> {
   const recommendations: Array<{ text: string; weight: number }> = [];
 
+  // Combined Q1: role × archetype
+  const q1 = questions.find((q) => q.id === "q1");
+  const q1Choice = q1?.choices?.find(
+    (c) => c.role === hero.profile.q1 && c.archetype === hero.profile.q2
+  );
+  if (q1Choice?.label) {
+    recommendations.push({
+      text: `VALORANTでは「${q1Choice.label}」寄りの人`,
+      weight: 22,
+    });
+  }
+
   // Q4: Aim confidence
   const q4Label = getChoiceLabel("q4", hero.profile.q4);
   if (q4Label === "かなりある。ヘッドショットを狙う") {
@@ -190,67 +202,68 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
   return recommendations.sort((a, b) => b.weight - a.weight);
 }
 
-// Get VALORANT agents for the hero's archetypes
+// Get VALORANT agents for the hero's archetypes (data lives on combined Q1)
 function getValorantAgents(hero: Hero): Array<{ role: string; roleJa: string; agents: Array<{ name: string; archetype: string; level: number }> }> {
-  const q2 = questions.find((q) => q.id === "q2");
-  if (!q2 || !q2.archetypes || !q2.agent_archetype) return [];
+  const q1 = questions.find((q) => q.id === "q1");
+  if (!q1 || !q1.archetypes || !q1.agent_archetype) return [];
 
-  const agentArchetype = q2.agent_archetype;
-  const archetypes = q2.archetypes;
+  const agentArchetype = q1.agent_archetype;
+  const archetypes = q1.archetypes;
+  const longLabels = q1.archetypes_long || {};
 
-  // Find agents for each archetype level
+  // Prefer agents matching the hero's VALORANT role × high-level archetypes
   const agentsByRole: { [role: string]: Array<{ name: string; archetype: string; archetypeJa: string; level: number }> } = {};
 
   for (const [archetype, level] of Object.entries(hero.q2_levels)) {
     if (level === 0) continue;
 
-    const archetypeJa = archetypes[archetype];
-    if (!archetypeJa) continue;
+    const archetypeJa =
+      archetypes[archetype] || longLabels[archetype] || archetype;
 
-    // Find all agents with this archetype
     for (const [agent, agentArch] of Object.entries(agentArchetype)) {
-      if (agentArch === archetype) {
-        // Find which role this agent belongs to
-        for (const [roleId, roleData] of Object.entries(valorantAgents)) {
-          const roleInfo = roleData as any;
-          const agentEntry = roleInfo.agents.find((a: any) => a[0] === agent);
-          if (agentEntry) {
-            if (!agentsByRole[roleId]) {
-              agentsByRole[roleId] = [];
-            }
-            agentsByRole[roleId].push({
-              name: agentEntry[1],
-              archetype: archetype,
-              archetypeJa: archetypeJa,
-              level: level,
-            });
-          }
+      if (agentArch !== archetype) continue;
+
+      for (const [roleId, roleData] of Object.entries(valorantAgents)) {
+        const roleInfo = roleData as any;
+        const agentEntry = roleInfo.agents.find((a: any) => a[0] === agent);
+        if (!agentEntry) continue;
+
+        // Prefer the hero's own VALORANT role; still show others at lower priority via sort
+        if (!agentsByRole[roleId]) {
+          agentsByRole[roleId] = [];
         }
+        agentsByRole[roleId].push({
+          name: agentEntry[1],
+          archetype: archetype,
+          archetypeJa: archetypeJa,
+          level: level,
+        });
       }
     }
   }
 
-  // Format by role
   const result: Array<{ role: string; roleJa: string; agents: Array<{ name: string; archetype: string; level: number }> }> = [];
-  for (const [roleId, agents] of Object.entries(agentsByRole)) {
+  const roleOrder = q1.role_order || Object.keys(agentsByRole);
+  for (const roleId of roleOrder) {
+    const agents = agentsByRole[roleId];
+    if (!agents?.length) continue;
     const roleData = valorantAgents[roleId as keyof typeof valorantAgents] as any;
-    if (roleData) {
-      // Sort by level (3 first) then by name
-      const sortedAgents = agents.sort((a, b) => {
-        if (a.level !== b.level) return b.level - a.level;
-        return a.name.localeCompare(b.name, "ja");
-      });
+    if (!roleData) continue;
 
-      result.push({
-        role: roleId,
-        roleJa: roleData.role_ja,
-        agents: sortedAgents.map(a => ({
-          name: a.name,
-          archetype: a.archetypeJa,
-          level: a.level,
-        })),
-      });
-    }
+    const sortedAgents = agents.sort((a, b) => {
+      if (a.level !== b.level) return b.level - a.level;
+      return a.name.localeCompare(b.name, "ja");
+    });
+
+    result.push({
+      role: roleId,
+      roleJa: roleData.role_ja,
+      agents: sortedAgents.map((a) => ({
+        name: a.name,
+        archetype: a.archetypeJa,
+        level: a.level,
+      })),
+    });
   }
 
   return result;

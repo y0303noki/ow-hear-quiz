@@ -1,10 +1,110 @@
+import quizData from "@/data/quiz-data.json";
 import { Answer } from "./types";
+
+const data = quizData as any;
+const q1 = data.questions.find((q: any) => q.id === "q1");
+const agentArchetype: Record<string, string> = q1?.agent_archetype || {};
+const agentRole: Record<string, string> = q1?.agent_role || {};
+const validCombinedIds = new Set(
+  (q1?.choices || []).map((c: any) => c.id as string)
+);
+
+const OLD_ROLES = new Set([
+  "duelist",
+  "initiator",
+  "controller",
+  "sentinel",
+  "flex",
+]);
+
+function resolveArchetypeFromChoice(choiceId: string): string | null {
+  if (agentArchetype[choiceId]) return agentArchetype[choiceId];
+
+  // Group ids like duelist_mobility / flex_skirmish / initiator_disrupt
+  const parts = choiceId.split("_");
+  if (parts.length >= 2) {
+    const maybeArch = parts.slice(1).join("_");
+    if (
+      [
+        "mobility",
+        "skirmish",
+        "explosive",
+        "disrupt",
+        "recon_sniper",
+        "area_support",
+      ].includes(maybeArch)
+    ) {
+      return maybeArch;
+    }
+  }
+  return null;
+}
+
+function resolveRoleFromLegacy(
+  roleChoice: string,
+  agentOrGroupId: string
+): string | null {
+  if (roleChoice && roleChoice !== "flex" && OLD_ROLES.has(roleChoice)) {
+    return roleChoice;
+  }
+  // Flex (or unknown): prefer the agent's official role
+  if (agentRole[agentOrGroupId]) return agentRole[agentOrGroupId];
+
+  // Group id may already start with a role
+  const parts = agentOrGroupId.split("_");
+  if (parts.length >= 2 && OLD_ROLES.has(parts[0]) && parts[0] !== "flex") {
+    return parts[0];
+  }
+  // flex_<archetype> group — pick first role that has that archetype combo
+  const arch = resolveArchetypeFromChoice(agentOrGroupId);
+  if (arch) {
+    const match = (q1?.choices || []).find((c: any) => c.archetype === arch);
+    return match?.role || null;
+  }
+  return null;
+}
+
+/**
+ * Normalize answers for scoring.
+ * - New format: q1=<role>_<archetype>, no q2
+ * - Legacy: q1=<role>, q2=<agent|group> → q1=<role>_<archetype>
+ * Drops q2 after migration. q2/q3/q8 remain intentional ID gaps.
+ */
+export function normalizeAnswers(answers: Answer[]): Answer[] {
+  const q1Ans = answers.find((a) => a.questionId === "q1");
+  const q2Ans = answers.find((a) => a.questionId === "q2");
+
+  let migrated = answers;
+
+  if (q1Ans && OLD_ROLES.has(q1Ans.choiceId) && q2Ans) {
+    const arch = resolveArchetypeFromChoice(q2Ans.choiceId);
+    const role = resolveRoleFromLegacy(q1Ans.choiceId, q2Ans.choiceId);
+    if (arch && role) {
+      const combined = `${role}_${arch}`;
+      if (validCombinedIds.has(combined)) {
+        migrated = answers.map((a) =>
+          a.questionId === "q1"
+            ? {
+                ...a,
+                choiceId: combined,
+                choiceLabel: a.choiceLabel || combined,
+              }
+            : a
+        );
+      }
+    }
+  }
+
+  // Already combined, or migration done — drop legacy q2
+  return migrated.filter((a) => a.questionId !== "q2");
+}
 
 // Encode answers to a compact URL-safe string
 export function encodeAnswers(answers: Answer[]): string {
   // Format: questionId-choiceId pairs joined by comma
-  // Example: q1-duelist,q2-jett,q12-rifle
-  const encoded = answers
+  // Example: q1-duelist_mobility,q12-rifle
+  const normalized = normalizeAnswers(answers);
+  const encoded = normalized
     .map((a) => `${a.questionId}-${a.choiceId}`)
     .join(",");
   return encodeURIComponent(encoded);
@@ -18,12 +118,15 @@ export function decodeAnswers(encoded: string): Answer[] | null {
     const answers: Answer[] = [];
 
     for (const pair of pairs) {
-      const [questionId, choiceId] = pair.split("-");
+      const dash = pair.indexOf("-");
+      if (dash <= 0) return null;
+      const questionId = pair.slice(0, dash);
+      const choiceId = pair.slice(dash + 1);
       if (!questionId || !choiceId) return null;
       answers.push({ questionId, choiceId, choiceLabel: "" });
     }
 
-    return answers;
+    return normalizeAnswers(answers);
   } catch {
     return null;
   }

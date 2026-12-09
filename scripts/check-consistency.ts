@@ -8,30 +8,18 @@ function generateRandomAnswers(): Answer[] {
   const answers: Answer[] = [];
   const questions = quizData.questions;
 
-  // Q1: Role selection
-  const q1 = questions.find((q) => q.id === "q1")!;
-  const q1Choice = q1.choices![Math.floor(Math.random() * q1.choices!.length)];
-  answers.push({
-    questionId: "q1",
-    choiceId: q1Choice.id,
-    choiceLabel: q1Choice.label,
-  });
-
-  // Q2: Based on Q1 choice
-  const q2 = questions.find((q) => q.id === "q2")!;
-  const branch = q2.branches![q1Choice.id];
-  if (branch) {
-    const allOptions = [...branch.agent_options, ...branch.chat_options];
-    const q2Choice = allOptions[Math.floor(Math.random() * allOptions.length)];
-    answers.push({
-      questionId: "q2",
-      choiceId: q2Choice.id,
-      choiceLabel: q2Choice.label,
-    });
-  }
-
-  // Remaining non-branched questions (q3/q8 removed; IDs kept as gaps)
-  for (const qid of ["q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"]) {
+  // Combined Q1 (role × archetype) + remaining questions
+  for (const qid of [
+    "q1",
+    "q12",
+    "q4",
+    "q5",
+    "q6",
+    "q11",
+    "q7",
+    "q9",
+    "q10",
+  ]) {
     const question = questions.find((q) => q.id === qid)!;
     if (question?.choices) {
       const choice =
@@ -121,14 +109,41 @@ for (let i = 0; i < 500; i++) {
   passed++;
 }
 
+// Legacy share URL migration smoke test
+const legacyEncoded = encodeURIComponent(
+  "q1-duelist,q2-jett,q12-rifle,q4-high,q5-flank,q6-kill,q11-solo,q7-mobile,q9-precise,q10-skill"
+);
+const legacyDecoded = decodeAnswers(legacyEncoded);
+if (
+  !legacyDecoded ||
+  !legacyDecoded.find((a) => a.questionId === "q1" && a.choiceId === "duelist_mobility") ||
+  legacyDecoded.some((a) => a.questionId === "q2")
+) {
+  console.error("FAIL - Legacy q1+q2 migration");
+  console.error(legacyDecoded);
+  failed++;
+} else {
+  const legacyResult = scoreQuizWithBottom(legacyDecoded);
+  if (!legacyResult.top3[0]?.id) {
+    console.error("FAIL - Legacy URL scoring produced no top hero");
+    failed++;
+  } else {
+    console.log(
+      `✓ Legacy share URL migrates to duelist_mobility → ${legacyResult.top3[0].name_ja}`
+    );
+    passed++;
+  }
+}
+
 console.log(`\n${"=".repeat(50)}`);
-console.log(`Results: ${passed}/500 tests passed`);
+console.log(`Results: ${passed} tests passed`);
 if (failed > 0) {
-  console.log(`         ${failed}/500 tests failed`);
+  console.log(`         ${failed} tests failed`);
   process.exit(1);
 } else {
   console.log("✓ All tests passed!");
   console.log("  - Encode/decode round-trips exactly");
   console.log("  - Top 3 rankings are consistent");
   console.log("  - Bottom 3 rankings are consistent");
+  console.log("  - Legacy q1+q2 share URLs migrate");
 }
