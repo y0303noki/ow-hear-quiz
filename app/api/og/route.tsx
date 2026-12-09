@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     const fontPath = path.join(process.cwd(), "public/fonts/NotoSansJP-Bold.ttf");
     const fontData = fs.readFileSync(fontPath);
 
-    const heroImagePath = path.join(process.cwd(), `public/heroes/${heroId}.webp`);
+    const heroImagePath = path.join(process.cwd(), `public/heroes-og/${heroId}.png`);
     let heroImageData: Buffer | null = null;
     try {
       heroImageData = fs.readFileSync(heroImagePath);
@@ -73,8 +73,7 @@ export async function GET(request: NextRequest) {
           >
             {heroImageData && (
               <img
-                // @ts-ignore
-                src={heroImageData}
+                src={`data:image/png;base64,${heroImageData.toString("base64")}`}
                 width="300"
                 height="300"
                 style={{

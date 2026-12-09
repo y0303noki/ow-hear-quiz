@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ogParams.append("third", result.top3[2].name_ja);
     }
 
-    // Using simple OG until full image generation is fixed
+    // Using og-simple temporarily due to base64 image size limits
+    // Full hero image version requires further optimization
     const ogImageUrl = `${baseUrl}/api/og-simple?${ogParams.toString()}`;
 
     return {
