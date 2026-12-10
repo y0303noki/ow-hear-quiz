@@ -11,7 +11,7 @@ const testCases = [
         choiceId: "duelist_mobility",
         choiceLabel: "高速移動：ジェット・ネオン・ウェイレイ",
       },
-      { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
+      { questionId: "q12", choiceId: "rifle", choiceLabel: "スプレーで押し切る" },
       { questionId: "q4", choiceId: "high", choiceLabel: "高い" },
       { questionId: "q5", choiceId: "flank", choiceLabel: "裏取り" },
       { questionId: "q6", choiceId: "kill", choiceLabel: "キル" },
@@ -30,7 +30,7 @@ const testCases = [
         choiceLabel:
           "エリア支援：ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
       },
-      { questionId: "q12", choiceId: "any", choiceLabel: "特にこだわりない" },
+      { questionId: "q12", choiceId: "any", choiceLabel: "撃ち合いよりスキルで勝つ" },
       { questionId: "q4", choiceId: "normal", choiceLabel: "普通" },
       { questionId: "q5", choiceId: "front", choiceLabel: "前線" },
       { questionId: "q6", choiceId: "assist", choiceLabel: "味方のキルを作り出す" },
@@ -45,7 +45,7 @@ const testCases = [
     answers: [
       { questionId: "q1", choiceId: "duelist", choiceLabel: "デュエリスト" },
       { questionId: "q2", choiceId: "jett", choiceLabel: "ジェット" },
-      { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
+      { questionId: "q12", choiceId: "rifle", choiceLabel: "スプレーで押し切る" },
       { questionId: "q4", choiceId: "high", choiceLabel: "高い" },
       { questionId: "q5", choiceId: "flank", choiceLabel: "裏取り" },
       { questionId: "q6", choiceId: "kill", choiceLabel: "キル" },

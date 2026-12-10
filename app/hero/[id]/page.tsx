@@ -187,14 +187,14 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     });
   }
 
-  // Q12: VALORANT weapon (also carries former distance preference)
+  // Q12: gunfight preference (also carries distance feel)
   const q12Label = getChoiceLabel("q12", hero.profile.q12);
   if (q12Label) {
     recommendations.push({
       text:
         hero.profile.q12 === "any"
-          ? "VALORANTの武器は状況で買い分ける人"
-          : `メイン武器は「${q12Label}」寄りな人`,
+          ? "撃ち合いよりスキルで勝つのが好きな人"
+          : `撃ち合いでは「${q12Label}」が好きな人`,
       weight: 7,
     });
   }

@@ -8,7 +8,7 @@ const { scoreQuiz } = await import("./app/lib/scorer.ts");
 // Sample answers for the 9-question set (q1 combined, q2/q3/q8 gaps)
 const testAnswers = [
   { questionId: "q1", choiceId: "duelist_mobility", choiceLabel: "高速移動：ジェット・ネオン・ウェイレイ" },
-  { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
+  { questionId: "q12", choiceId: "rifle", choiceLabel: "スプレーで押し切る" },
   { questionId: "q4", choiceId: "high", choiceLabel: "かなりある。ヘッドショットを狙う" },
   { questionId: "q5", choiceId: "flank", choiceLabel: "側面・裏取り" },
   { questionId: "q6", choiceId: "kill", choiceLabel: "自分でキルを取る" },

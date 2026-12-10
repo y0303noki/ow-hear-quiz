@@ -4,22 +4,22 @@ const path = new URL("../data/quiz-data.json", import.meta.url);
 const data = JSON.parse(readFileSync(path, "utf8"));
 
 const ASSIGN = {
-  // sniper 13 — Operator/Marshal: long-range picks
+  // sniper — long-range one-shot preference
   sniper: [
     "ana", "ashe", "echo", "freja", "hanzo", "widowmaker", "pharah",
     "sojourn", "sierra", "sigma", "junkrat", "doctrine", "kiriko",
   ],
-  // precision 13 — Sheriff/Guardian: tap / precise single shots
+  // precision — one-tap HS preference
   precision: [
     "cassidy", "baptiste", "zenyatta", "illari", "emre", "genji", "shion",
     "anran", "sombra", "mizuki", "wuyang", "torbjorn", "juno",
   ],
-  // rifle 14 — Vandal/Phantom: sustained mid-range fire
+  // rifle — spray-and-push preference
   rifle: [
     "soldier76", "bastion", "orisa", "dva", "zarya", "mercy", "lifeweaver",
     "jetpackcat", "domina", "mauga", "dmon", "symmetra", "mei", "ramattra",
   ],
-  // close 14 — Judge/Bucky/Spectre: close-range brawl
+  // close — close-range push preference
   close: [
     "brigitte", "doomfist", "hazard", "junkerqueen", "lucio", "moira",
     "reaper", "reinhardt", "roadhog", "tracer", "vendetta", "venture",
@@ -53,14 +53,14 @@ for (const [choice, ids] of Object.entries(ASSIGN)) {
 }
 
 // Update version / scoring meta
-data.version = "draft-3 (2026-03-09, Q12 weapon)";
+data.version = "draft-3 (2026-03-09, Q12 gunfight preference)";
 data.scoring.question_weights.q12 = WEIGHT;
 data.scoring.rule = data.scoring.rule.replace(
   /Q1・Q3〜Q10は/,
   "Q1・Q3〜Q12は"
 ).replace(
   /全問の合計点/,
-  "Q11はチーム立ち位置、Q12はVALORANT武器。全問の合計点"
+  "Q11はチーム立ち位置、Q12は撃ち合いの好み。全問の合計点"
 );
 if (data.scoring.tie_break_hash?.seed) {
   data.scoring.tie_break_hash.seed = data.scoring.tie_break_hash.seed.replace(
@@ -83,32 +83,32 @@ function scoresFor(choice) {
 
 const q12 = {
   id: "q12",
-  text: "メインで使う武器は？",
+  text: "撃ち合いで一番気持ちいい瞬間は？",
   weight: WEIGHT,
   choices: [
     {
       id: "rifle",
-      label: "ヴァンダル／ファントム",
+      label: "スプレーで押し切る",
       scores: scoresFor("rifle"),
-      reason_phrase: "ヴァンダルやファントムのような継続ヒットスキャンの撃ち合いが得意",
+      reason_phrase: "スプレーで押し切る撃ち合いが好み",
     },
     {
       id: "sniper",
-      label: "オペレーター／マーシャル",
+      label: "遠距離から一撃",
       scores: scoresFor("sniper"),
-      reason_phrase: "オペレーターやマーシャルのような遠距離の一撃が得意",
+      reason_phrase: "遠距離からの一撃が好み",
     },
     {
       id: "precision",
-      label: "シェリフ／ガーディアン",
+      label: "ワンタップでHS",
       scores: scoresFor("precision"),
-      reason_phrase: "シェリフやガーディアンのような精密な単発撃ちが得意",
+      reason_phrase: "ワンタップでHSを決める撃ち合いが好み",
     },
     {
       id: "close",
-      label: "ジャッジ／バッキー／スペクター",
+      label: "近距離で詰めて倒す",
       scores: scoresFor("close"),
-      reason_phrase: "ジャッジやバッキー、スペクターのような近距離戦が得意",
+      reason_phrase: "近距離で詰めて倒す撃ち合いが好み",
     },
   ],
 };
