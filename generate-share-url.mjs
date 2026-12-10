@@ -5,7 +5,7 @@ const answers = [
     choiceId: "duelist_mobility",
     choiceLabel: "高速移動：ジェット・ネオン・ウェイレイ",
   },
-  { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
+  { questionId: "q12", choiceId: "rifle", choiceLabel: "スプレーで押し切る" },
   { questionId: "q4", choiceId: "high", choiceLabel: "高い" },
   { questionId: "q5", choiceId: "flank", choiceLabel: "裏取り" },
   { questionId: "q6", choiceId: "kill", choiceLabel: "キル" },
