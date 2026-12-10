@@ -1,6 +1,4 @@
 import { ScoredHero } from "../lib/types";
-import HeroImage from "./HeroImage";
-import Link from "next/link";
 
 interface HeroCardProps {
   hero: ScoredHero;
@@ -9,9 +7,9 @@ interface HeroCardProps {
 }
 
 const roleColors = {
-  tank: "border-blue-500 bg-blue-500/10",
-  damage: "border-red-500 bg-red-500/10",
-  support: "border-green-500 bg-green-500/10",
+  tank: "border-blue-400 bg-blue-500/10",
+  damage: "border-red-400 bg-red-500/10",
+  support: "border-green-400 bg-green-500/10",
 };
 
 const roleTextColors = {
@@ -20,9 +18,16 @@ const roleTextColors = {
   support: "text-green-400",
 };
 
+const roleBgColors = {
+  tank: "bg-blue-500/20",
+  damage: "bg-red-500/20",
+  support: "bg-green-500/20",
+};
+
 export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
   const roleColor = roleColors[hero.role as keyof typeof roleColors] || roleColors.damage;
   const roleTextColor = roleTextColors[hero.role as keyof typeof roleTextColors] || roleTextColors.damage;
+  const roleBgColor = roleBgColors[hero.role as keyof typeof roleBgColors] || roleBgColors.damage;
 
   return (
     <div
@@ -38,19 +43,23 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
           </span>
         </div>
 
-        {/* Hero image */}
-        <HeroImage heroId={hero.id} heroName={hero.name_ja} role={hero.role} size={isTop ? "large" : "medium"} />
-
-        {/* Hero name and role */}
-        <div className="text-center space-y-1">
-          <Link href={`/hero/${hero.id}`} className="hover:opacity-80 transition-opacity">
-            <h2 className={`${isTop ? "text-3xl" : "text-2xl"} font-bold`}>{hero.name_ja}</h2>
-          </Link>
-          <p className={`${roleTextColor} font-semibold`}>{hero.role_ja}</p>
+        {/* Hero name card */}
+        <div className={`w-full max-w-md rounded-lg ${roleBgColor} border-2 ${roleColor} p-6 text-center space-y-3`}>
+          <h2 className={`${isTop ? "text-4xl" : "text-3xl"} font-bold`}>{hero.name_ja}</h2>
+          <p className={`${roleTextColor} font-semibold text-lg`}>{hero.role_ja}</p>
+          
+          {/* Official link */}
+          {hero.officialUrl && (
+            <a
+              href={hero.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block mt-3 px-6 py-2 rounded-lg border-2 ${roleColor} ${roleTextColor} hover:${roleBgColor} transition-all font-semibold`}
+            >
+              公式ページで見る →
+            </a>
+          )}
         </div>
-
-        {/* Score (for debugging, can be removed) */}
-        {/* <p className="text-sm text-gray-500">スコア: {hero.score}点</p> */}
 
         {/* Blurb */}
         <p className="text-gray-300 text-sm md:text-base text-center leading-relaxed">{hero.blurb}</p>

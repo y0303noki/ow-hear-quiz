@@ -213,7 +213,8 @@
    "q2_levels": {
     "recon_sniper": 2,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/ana/"
   },
   {
    "id": "anran",
@@ -240,7 +241,8 @@
    "q2_levels": {
     "mobility": 3,
     "disrupt": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/anran/"
   },
   {
    "id": "ashe",
@@ -267,7 +269,8 @@
    "q2_levels": {
     "recon_sniper": 2,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/ashe/"
   },
   {
    "id": "baptiste",
@@ -293,7 +296,8 @@
    "blurb": "回復と射撃を両立するバーストライフルと、味方を無敵化するイモータリティ・フィールド。攻守のバランスが取れた多機能サポート。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/baptiste/"
   },
   {
    "id": "bastion",
@@ -320,7 +324,8 @@
    "q2_levels": {
     "skirmish": 2,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/bastion/"
   },
   {
    "id": "brigitte",
@@ -347,7 +352,8 @@
    "q2_levels": {
     "area_support": 3,
     "skirmish": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/brigitte/"
   },
   {
    "id": "cassidy",
@@ -374,7 +380,8 @@
    "q2_levels": {
     "skirmish": 2,
     "recon_sniper": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/cassidy/"
   },
   {
    "id": "dmon",
@@ -400,7 +407,8 @@
    "blurb": "プラズマ・セイバーの近接攻撃と腕のバリア、推進装置で機動力を発揮。前線で切り込みながら味方を守る。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/dmon/"
   },
   {
    "id": "doctrine",
@@ -427,7 +435,8 @@
    "q2_levels": {
     "disrupt": 2,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/doctrine/"
   },
   {
    "id": "domina",
@@ -454,7 +463,8 @@
    "q2_levels": {
     "disrupt": 3,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/domina/"
   },
   {
    "id": "doomfist",
@@ -481,7 +491,8 @@
    "q2_levels": {
     "skirmish": 2,
     "disrupt": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/doomfist/"
   },
   {
    "id": "dva",
@@ -509,7 +520,8 @@
     "mobility": 1,
     "disrupt": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/dva/"
   },
   {
    "id": "echo",
@@ -536,7 +548,8 @@
    "q2_levels": {
     "mobility": 3,
     "explosive": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/echo/"
   },
   {
    "id": "emre",
@@ -562,7 +575,8 @@
    "blurb": "3点バーストのライフルで近〜中距離を走り撃ち。テンポよく前に出て撃ち合う。",
    "q2_levels": {
     "skirmish": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/emre/"
   },
   {
    "id": "freja",
@@ -588,7 +602,8 @@
    "blurb": "高精度のクロスボウで狙撃し、素早いダッシュと上昇で機動力を発揮。正確さと動きを両立。",
    "q2_levels": {
     "recon_sniper": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/freja/"
   },
   {
    "id": "genji",
@@ -615,7 +630,8 @@
    "q2_levels": {
     "mobility": 2,
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/genji/"
   },
   {
    "id": "hanzo",
@@ -641,7 +657,8 @@
    "blurb": "弓で遠距離から狙い撃ち、音響の矢で索敵。精密なエイムと情報収集が可能。",
    "q2_levels": {
     "recon_sniper": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/hanzo/"
   },
   {
    "id": "hazard",
@@ -668,7 +685,8 @@
    "q2_levels": {
     "mobility": 1,
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/hazard/"
   },
   {
    "id": "illari",
@@ -695,7 +713,8 @@
    "q2_levels": {
     "recon_sniper": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/illari/"
   },
   {
    "id": "jetpackcat",
@@ -722,7 +741,8 @@
    "q2_levels": {
     "mobility": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/jetpack-cat/"
   },
   {
    "id": "junkerqueen",
@@ -749,7 +769,8 @@
    "q2_levels": {
     "skirmish": 2,
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/junker-queen/"
   },
   {
    "id": "junkrat",
@@ -776,7 +797,8 @@
    "q2_levels": {
     "explosive": 3,
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/junkrat/"
   },
   {
    "id": "juno",
@@ -803,7 +825,8 @@
    "q2_levels": {
     "mobility": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/juno/"
   },
   {
    "id": "kiriko",
@@ -830,7 +853,8 @@
    "q2_levels": {
     "disrupt": 2,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/kiriko/"
   },
   {
    "id": "lifeweaver",
@@ -856,7 +880,8 @@
    "blurb": "味方を引き寄せて救い、プラットフォームで持ち上げる。味方の位置を操作して守る。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/lifeweaver/"
   },
   {
    "id": "lucio",
@@ -883,7 +908,8 @@
    "q2_levels": {
     "mobility": 1,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/lucio/"
   },
   {
    "id": "mauga",
@@ -909,7 +935,8 @@
    "blurb": "二丁のチェーンガンで撃ち続け、撃つほど回復。前に出て撃ち合いで押し切る。",
    "q2_levels": {
     "skirmish": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/mauga/"
   },
   {
    "id": "mei",
@@ -936,7 +963,8 @@
    "q2_levels": {
     "disrupt": 3,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/mei/"
   },
   {
    "id": "mercy",
@@ -962,7 +990,8 @@
    "blurb": "味方にくっついて回復やダメージブースト、復活も可能。後方から味方を継続支援。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/mercy/"
   },
   {
    "id": "mizuki",
@@ -989,7 +1018,8 @@
    "q2_levels": {
     "disrupt": 3,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/mizuki/"
   },
   {
    "id": "moira",
@@ -1015,7 +1045,8 @@
    "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
    "q2_levels": {
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/moira/"
   },
   {
    "id": "orisa",
@@ -1042,7 +1073,8 @@
    "q2_levels": {
     "disrupt": 2,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/orisa/"
   },
   {
    "id": "pharah",
@@ -1069,7 +1101,8 @@
    "q2_levels": {
     "mobility": 3,
     "explosive": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/pharah/"
   },
   {
    "id": "ramattra",
@@ -1096,7 +1129,8 @@
    "q2_levels": {
     "skirmish": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/ramattra/"
   },
   {
    "id": "reaper",
@@ -1122,7 +1156,8 @@
    "blurb": "二丁のショットガンで近距離を制圧、レイス・フォームで離脱。近距離の撃ち合いで倒し切る。",
    "q2_levels": {
     "skirmish": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/reaper/"
   },
   {
    "id": "reinhardt",
@@ -1149,7 +1184,8 @@
    "q2_levels": {
     "skirmish": 1,
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/reinhardt/"
   },
   {
    "id": "roadhog",
@@ -1175,7 +1211,8 @@
    "blurb": "チェーン・フックで敵を引き寄せ、至近距離で仕留める。側面から単独でキルを狙う。",
    "q2_levels": {
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/roadhog/"
   },
   {
    "id": "shion",
@@ -1201,7 +1238,8 @@
    "blurb": "二丁のセミオート・ピストルと全方向ダッシュ、投げ飛ばせるバイクで暴れ回る。高機動で危険な場所に突入。",
    "q2_levels": {
     "mobility": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/shion/"
   },
   {
    "id": "sierra",
@@ -1227,7 +1265,8 @@
    "blurb": "狙いを定めた敵を自動追尾するライフルとドローンを使った移動。情報を取って味方のキルを作る。",
    "q2_levels": {
     "recon_sniper": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/sierra/"
   },
   {
    "id": "sigma",
@@ -1255,7 +1294,8 @@
     "explosive": 2,
     "disrupt": 3,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/sigma/"
   },
   {
    "id": "sojourn",
@@ -1282,7 +1322,8 @@
    "q2_levels": {
     "mobility": 3,
     "skirmish": 1
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/sojourn/"
   },
   {
    "id": "soldier76",
@@ -1308,7 +1349,8 @@
    "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
    "q2_levels": {
     "skirmish": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/soldier-76/"
   },
   {
    "id": "sombra",
@@ -1334,7 +1376,8 @@
    "blurb": "ステルスやテレポートで潜入し、ハッキングで敵の行動を封じる。裏をかいて相手の動きを止める。",
    "q2_levels": {
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/sombra/"
   },
   {
    "id": "symmetra",
@@ -1360,7 +1403,8 @@
    "blurb": "テレポーターやタレットを設置し、ビームで削る。設置物でエリアをコントロール。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/symmetra/"
   },
   {
    "id": "torbjorn",
@@ -1386,7 +1430,8 @@
    "blurb": "タレットを設置して守りを固める。ディフェンスで拠点を守る。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/torbjorn/"
   },
   {
    "id": "tracer",
@@ -1412,7 +1457,8 @@
    "blurb": "ブリンクで縦横無尽に動き回り、リコールで仕切り直せる。超高速で先に仕掛ける。",
    "q2_levels": {
     "mobility": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/tracer/"
   },
   {
    "id": "vendetta",
@@ -1440,7 +1486,8 @@
     "mobility": 2,
     "skirmish": 1,
     "disrupt": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/vendetta/"
   },
   {
    "id": "venture",
@@ -1467,7 +1514,8 @@
    "q2_levels": {
     "explosive": 3,
     "disrupt": 1
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/venture/"
   },
   {
    "id": "widowmaker",
@@ -1493,7 +1541,8 @@
    "blurb": "遠距離からヘッドショットを狙うスナイパー。離れた位置から正確な一発で仕留める。",
    "q2_levels": {
     "recon_sniper": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/widowmaker/"
   },
   {
    "id": "winston",
@@ -1520,7 +1569,8 @@
    "q2_levels": {
     "mobility": 2,
     "disrupt": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/winston/"
   },
   {
    "id": "wreckingball",
@@ -1546,7 +1596,8 @@
    "blurb": "ボール状になって転がり回り、グラップルで敵陣をかく乱。裏取りや撹乱で相手を振り回す。",
    "q2_levels": {
     "disrupt": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/wrecking-ball/"
   },
   {
    "id": "wuyang",
@@ -1572,7 +1623,8 @@
    "blurb": "水の力で回復と妨害を行い、波で敵を押し返す。流れを読んでエリアをコントロール。",
    "q2_levels": {
     "area_support": 3
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/wuyang/"
   },
   {
    "id": "zarya",
@@ -1599,7 +1651,8 @@
    "q2_levels": {
     "disrupt": 3,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/zarya/"
   },
   {
    "id": "zenyatta",
@@ -1626,7 +1679,8 @@
    "q2_levels": {
     "recon_sniper": 2,
     "area_support": 2
-   }
+   },
+   "officialUrl": "https://overwatch.blizzard.com/ja-jp/heroes/zenyatta/"
   }
  ],
  "questions": [
