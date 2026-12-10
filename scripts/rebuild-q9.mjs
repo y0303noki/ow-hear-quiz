@@ -6,7 +6,7 @@ const data = JSON.parse(readFileSync(path, "utf8"));
 const Q9_CHOICES = [
   {
     id: "aoe",
-    label: "範囲ダメージ：ペイント弾、ショックボルト、フラグ/メント、アフターショック",
+    label: "範囲ダメージ：ペイントシェル・ショックダート・フラグ/メント・アフターショック",
     reason_phrase: "範囲ダメージのアビリティが好み",
     heroes: [
       "anran",
@@ -25,7 +25,7 @@ const Q9_CHOICES = [
   },
   {
     id: "cc",
-    label: "足止め・視界を奪う：フラッシュポイント、フォールトライン、スロウオーブ、リレーボルト",
+    label: "足止め・視界を奪う：フラッシュポイント・フォールトライン・スロウオーブ・リレーボルト",
     reason_phrase: "足止めや視界を奪うアビリティが好み",
     heroes: [
       "ana",
@@ -41,13 +41,13 @@ const Q9_CHOICES = [
   },
   {
     id: "recon",
-    label: "索敵・情報：リコンボルト、プラウラー、スパイカメラ、オウルドローン",
+    label: "索敵・情報：リコンボルト・プラウラー・スパイカメラ・オウルドローン",
     reason_phrase: "索敵や情報を取るアビリティが好み",
     heroes: ["ashe", "freja", "hanzo", "sierra", "sojourn", "widowmaker"],
   },
   {
     id: "heal",
-    label: "回復・蘇生：ヒーリングオーブ、リザレクション、リグロウス、ピック・ミー・アップ",
+    label: "回復・蘇生：ヒーリングオーブ・リザレクション・リグロウス・ピック・ミー・アップ",
     reason_phrase: "回復や蘇生のアビリティが好み",
     heroes: [
       "baptiste",
@@ -65,7 +65,7 @@ const Q9_CHOICES = [
   },
   {
     id: "hold",
-    label: "壁・スモークで場所を守る：バリアオーブ、スカイスモーク、タレット、バリアメッシュ",
+    label: "壁・スモークで場所を守る：バリアオーブ・スカイスモーク・タレット・バリアメッシュ",
     reason_phrase: "壁やスモークで場所を守るアビリティが好み",
     heroes: [
       "mei",
@@ -80,7 +80,7 @@ const Q9_CHOICES = [
   },
   {
     id: "mobility",
-    label: "素早く動く：テイルウィンド、アップドラフト、ハイギア、ゲートクラッシュ",
+    label: "素早く動く：テイルウィンド・アップドラフト・ハイギア・ゲートクラッシュ",
     reason_phrase: "素早く動くアビリティが好み",
     heroes: [
       "dva",
