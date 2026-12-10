@@ -18,7 +18,9 @@ async function main() {
     await page.waitForTimeout(1000);
 
     // Combined Q1: first duelist option
-    await page.click('button:has-text("デュエリスト（高速移動）")');
+    await page.click('button:has-text("デュエリスト")');
+    await page.waitForTimeout(300);
+    await page.click('button:has-text("高速移動：ジェット・ネオン・ウェイレイ")');
     await page.waitForTimeout(500);
 
     // Remaining 8 questions

@@ -1744,7 +1744,7 @@
    "choices": [
     {
      "id": "duelist_mobility",
-     "label": "デュエリスト（高速移動）ジェット・ネオン・ウェイレイ",
+     "label": "高速移動：ジェット・ネオン・ウェイレイ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "mobility",
@@ -1784,7 +1784,7 @@
     },
     {
      "id": "duelist_skirmish",
-     "label": "デュエリスト（撃ち合い）レイナ・フェニックス・アイソ",
+     "label": "撃ち合い：レイナ・フェニックス・アイソ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "skirmish",
@@ -1824,7 +1824,7 @@
     },
     {
      "id": "duelist_explosive",
-     "label": "デュエリスト（爆発）レイズ",
+     "label": "爆発：レイズ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "explosive",
@@ -1860,7 +1860,7 @@
     },
     {
      "id": "duelist_disrupt",
-     "label": "デュエリスト（妨害）ヨル・ハッシュ",
+     "label": "妨害：ヨル・ハッシュ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "disrupt",
@@ -1907,7 +1907,7 @@
     },
     {
      "id": "initiator_recon_sniper",
-     "label": "イニシエーター（索敵・精密）ソーヴァ・フェイド",
+     "label": "索敵・精密：ソーヴァ・フェイド",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "recon_sniper",
@@ -1936,7 +1936,7 @@
     },
     {
      "id": "initiator_disrupt",
-     "label": "イニシエーター（妨害）ブリーチ・KAY/O",
+     "label": "妨害：ブリーチ・KAY/O",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "disrupt",
@@ -1980,7 +1980,7 @@
     },
     {
      "id": "initiator_area_support",
-     "label": "イニシエーター（エリア支援）スカイ・ゲッコー",
+     "label": "エリア支援：スカイ・ゲッコー",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "area_support",
@@ -2025,7 +2025,7 @@
     },
     {
      "id": "initiator_explosive",
-     "label": "イニシエーター（爆発）テホ",
+     "label": "爆発：テホ",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "explosive",
@@ -2053,7 +2053,7 @@
     },
     {
      "id": "controller_area_support",
-     "label": "コントローラー（エリア支援）ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
+     "label": "エリア支援：ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "area_support",
@@ -2099,7 +2099,7 @@
     },
     {
      "id": "controller_disrupt",
-     "label": "コントローラー（妨害）オーメン",
+     "label": "妨害：オーメン",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "disrupt",
@@ -2141,7 +2141,7 @@
     },
     {
      "id": "controller_skirmish",
-     "label": "コントローラー（撃ち合い）クローヴ",
+     "label": "撃ち合い：クローヴ",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "skirmish",
@@ -2180,7 +2180,7 @@
     },
     {
      "id": "sentinel_area_support",
-     "label": "センチネル（エリア支援）セージ・キルジョイ・デッドロック・ヴァイス",
+     "label": "エリア支援：セージ・キルジョイ・デッドロック・ヴァイス",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "area_support",
@@ -2227,7 +2227,7 @@
     },
     {
      "id": "sentinel_recon_sniper",
-     "label": "センチネル（索敵・精密）サイファー・チェンバー",
+     "label": "索敵・精密：サイファー・チェンバー",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "recon_sniper",
@@ -2258,7 +2258,7 @@
     },
     {
      "id": "sentinel_disrupt",
-     "label": "センチネル（妨害）ヴィトー",
+     "label": "妨害：ヴィトー",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "disrupt",

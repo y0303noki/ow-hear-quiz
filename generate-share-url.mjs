@@ -3,7 +3,7 @@ const answers = [
   {
     questionId: "q1",
     choiceId: "duelist_mobility",
-    choiceLabel: "デュエリスト（高速移動）ジェット・ネオン・ウェイレイ",
+    choiceLabel: "高速移動：ジェット・ネオン・ウェイレイ",
   },
   { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
   { questionId: "q4", choiceId: "high", choiceLabel: "高い" },

@@ -52,8 +52,9 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     (c) => c.role === hero.profile.q1 && c.archetype === hero.profile.q2
   );
   if (q1Choice?.label) {
+    const roleJa = q1Choice.role_ja || getValorantRoleLabel(hero);
     recommendations.push({
-      text: `VALORANTでは「${q1Choice.label}」寄りの人`,
+      text: `VALORANTでは${roleJa}の「${q1Choice.label}」寄りの人`,
       weight: 22,
     });
   }

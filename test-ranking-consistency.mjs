@@ -9,7 +9,7 @@ const testCases = [
       {
         questionId: "q1",
         choiceId: "duelist_mobility",
-        choiceLabel: "デュエリスト（高速移動）ジェット・ネオン・ウェイレイ",
+        choiceLabel: "高速移動：ジェット・ネオン・ウェイレイ",
       },
       { questionId: "q12", choiceId: "rifle", choiceLabel: "ヴァンダル／ファントム" },
       { questionId: "q4", choiceId: "high", choiceLabel: "高い" },
@@ -28,7 +28,7 @@ const testCases = [
         questionId: "q1",
         choiceId: "controller_area_support",
         choiceLabel:
-          "コントローラー（エリア支援）ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
+          "エリア支援：ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
       },
       { questionId: "q12", choiceId: "any", choiceLabel: "特にこだわりない" },
       { questionId: "q4", choiceId: "normal", choiceLabel: "普通" },
