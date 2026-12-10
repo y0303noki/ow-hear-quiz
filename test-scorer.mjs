@@ -14,7 +14,7 @@ const testAnswers = [
   { questionId: "q6", choiceId: "kill", choiceLabel: "自分でキルを取る" },
   { questionId: "q11", choiceId: "solo", choiceLabel: "報告はするけど、基本は黙々と自分の仕事をする" },
   { questionId: "q7", choiceId: "mobile", choiceLabel: "ダッシュや飛行など、素早く動き回りたい" },
-  { questionId: "q9", choiceId: "precise", choiceLabel: "一発の精密なショット" },
+  { questionId: "q9", choiceId: "recon", choiceLabel: "索敵・情報" },
   { questionId: "q10", choiceId: "skill", choiceLabel: "個人の技術でねじ伏せる" },
 ];
 

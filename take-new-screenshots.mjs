@@ -39,7 +39,7 @@ async function takeScreenshots() {
     await page.waitForTimeout(300);
     await page.click('text=アタック（攻め）');
     await page.waitForTimeout(300);
-    await page.click('text=一発の精密なショット');
+    await page.click('text=索敵・情報');
     await page.waitForTimeout(300);
     await page.click('text=個人の技術でねじ伏せる');
     await page.waitForTimeout(1500);
@@ -78,13 +78,13 @@ async function takeScreenshots() {
     await page.waitForTimeout(300);
     await page.click('text=後ろから味方を見る');
     await page.waitForTimeout(300);
-    await page.click('text=味方を守り、立て直す');
+    await page.click('text=サイトを守ったり、回復・蘇生で立て直す');
     await page.waitForTimeout(300);
     await page.click('text=あまり動かず、場所を取って戦いたい');
     await page.waitForTimeout(300);
     await page.click('text=ディフェンス（守り）');
     await page.waitForTimeout(300);
-    await page.click('text=回復やバフで味方を生かす');
+    await page.click('text=回復・蘇生');
     await page.waitForTimeout(300);
     await page.click('text=粘って生き残る');
     await page.waitForTimeout(1500);
