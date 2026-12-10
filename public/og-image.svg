@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .text-main { fill: #e2e8f0; font-family: sans-serif; font-weight: bold; font-size: 56px; }
+      .text-sub { fill: #94a3b8; font-family: sans-serif; font-weight: 600; font-size: 32px; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="630"/>
+  <text class="text-main" x="600" y="280" text-anchor="middle">VALORANTプレイヤー向け</text>
+  <text class="text-main" x="600" y="350" text-anchor="middle">OWヒーロー診断</text>
+  <text class="text-sub" x="600" y="420" text-anchor="middle">あなたに合うヒーローを診断</text>
+</svg>
