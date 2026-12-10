@@ -64,10 +64,23 @@ function resolveRoleFromLegacy(
   return null;
 }
 
+/** Old q9 combat-feel ids → new ability-feel ids (null = drop gracefully). */
+const Q9_LEGACY_MAP: Record<string, string | null> = {
+  aoe: "aoe",
+  support: "heal",
+  melee: "cc",
+  precise: null,
+  spray: null,
+};
+
+const q9 = data.questions.find((q: any) => q.id === "q9");
+const validQ9Ids = new Set((q9?.choices || []).map((c: any) => c.id as string));
+
 /**
  * Normalize answers for scoring.
  * - New format: q1=<role>_<archetype>, no q2
  * - Legacy: q1=<role>, q2=<agent|group> → q1=<role>_<archetype>
+ * - Legacy q9 combat-feel ids → ability-feel ids (or dropped)
  * Drops q2 after migration. q2/q3/q8 remain intentional ID gaps.
  */
 export function normalizeAnswers(answers: Answer[]): Answer[] {
@@ -96,7 +109,28 @@ export function normalizeAnswers(answers: Answer[]): Answer[] {
   }
 
   // Already combined, or migration done — drop legacy q2
-  return migrated.filter((a) => a.questionId !== "q2");
+  migrated = migrated.filter((a) => a.questionId !== "q2");
+
+  // Migrate or drop legacy q9 choice ids from old share URLs
+  migrated = migrated.flatMap((a) => {
+    if (a.questionId !== "q9") return [a];
+    if (validQ9Ids.has(a.choiceId)) return [a];
+    if (Object.prototype.hasOwnProperty.call(Q9_LEGACY_MAP, a.choiceId)) {
+      const mapped = Q9_LEGACY_MAP[a.choiceId];
+      if (!mapped) return [];
+      return [
+        {
+          ...a,
+          choiceId: mapped,
+          choiceLabel: a.choiceLabel || mapped,
+        },
+      ];
+    }
+    // Unknown q9 id — drop gracefully
+    return [];
+  });
+
+  return migrated;
 }
 
 // Encode answers to a compact URL-safe string

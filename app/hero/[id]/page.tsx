@@ -63,7 +63,7 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
   const q4Label = getChoiceLabel("q4", hero.profile.q4);
   if (q4Label === "かなりある。ヘッドショットを狙う") {
     recommendations.push({
-      text: "精密なエイムでヘッドショットを狙うのが得意な人",
+      text: "精密なエイムでヘッドショットを狙うのが好みの人",
       weight: 8,
     });
   } else if (q4Label === "エイムより立ち回りやアビリティで勝ちたい") {
@@ -96,17 +96,17 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
   const q6Label = getChoiceLabel("q6", hero.profile.q6);
   if (q6Label === "自分でキルを取る") {
     recommendations.push({
-      text: "自分でキルを取ることを重視する人",
+      text: "自分でキルを取るのが好みの人",
       weight: 7,
     });
   } else if (q6Label === "味方のキルを作り出す") {
     recommendations.push({
-      text: "味方のキルを作り出すのが得意な人",
+      text: "味方のキルを作り出すのが好みの人",
       weight: 7,
     });
-  } else if (q6Label === "味方を守り、立て直す") {
+  } else if (q6Label === "サイトを守ったり、回復・蘇生で立て直す") {
     recommendations.push({
-      text: "味方を守り、立て直すのが好きな人",
+      text: "サイトを守ったり、回復・蘇生で立て直すのが好みの人",
       weight: 7,
     });
   }
@@ -125,31 +125,36 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
     });
   }
 
-  // Q9: Combat feel
+  // Q9: Ability feel
   const q9Label = getChoiceLabel("q9", hero.profile.q9);
-  if (q9Label === "一発の精密なショット") {
+  if (q9Label.startsWith("範囲ダメージ")) {
     recommendations.push({
-      text: "一発の精密なショットで仕留めるのが好きな人",
+      text: "範囲ダメージのアビリティが好みの人",
       weight: 12,
     });
-  } else if (q9Label === "撃ち続けて削る") {
+  } else if (q9Label.startsWith("足止め・視界を奪う")) {
     recommendations.push({
-      text: "撃ち続けて削るのが好きな人",
+      text: "足止めや視界を奪うアビリティが好みの人",
       weight: 12,
     });
-  } else if (q9Label === "爆発や範囲でまとめて当てる") {
+  } else if (q9Label.startsWith("索敵・情報")) {
     recommendations.push({
-      text: "爆発や範囲攻撃でまとめて当てるのが好きな人",
+      text: "索敵や情報を取るアビリティが好みの人",
       weight: 12,
     });
-  } else if (q9Label === "殴る・体当たり・近接") {
+  } else if (q9Label.startsWith("回復・蘇生")) {
     recommendations.push({
-      text: "近接攻撃や体当たりで戦うのが好きな人",
+      text: "回復や蘇生のアビリティが好みの人",
       weight: 12,
     });
-  } else if (q9Label === "回復やバフで味方を生かす") {
+  } else if (q9Label.startsWith("壁・スモークで場所を守る")) {
     recommendations.push({
-      text: "回復やバフで味方を生かすのが好きな人",
+      text: "壁やスモークで場所を守るアビリティが好みの人",
+      weight: 12,
+    });
+  } else if (q9Label.startsWith("素早く動く")) {
+    recommendations.push({
+      text: "素早く動くアビリティが好みの人",
       weight: 12,
     });
   }
@@ -158,22 +163,22 @@ function generateRecommendations(hero: Hero): Array<{ text: string; weight: numb
   const q10Label = getChoiceLabel("q10", hero.profile.q10);
   if (q10Label === "個人の技術でねじ伏せる") {
     recommendations.push({
-      text: "個人の技術でねじ伏せたい人",
+      text: "個人の技術でねじ伏せる勝ち方が好みの人",
       weight: 9,
     });
   } else if (q10Label === "連携して仕掛ける") {
     recommendations.push({
-      text: "連携して仕掛けるのが好きな人",
+      text: "連携して仕掛ける勝ち方が好みの人",
       weight: 9,
     });
-  } else if (q10Label === "相手の動きを封じる") {
+  } else if (q10Label === "頭脳戦（読み・駆け引き）で勝つ") {
     recommendations.push({
-      text: "相手の動きを封じて勝ちたい人",
+      text: "頭脳戦（読み・駆け引き）の勝ち方が好みの人",
       weight: 9,
     });
   } else if (q10Label === "粘って生き残る") {
     recommendations.push({
-      text: "粘って生き残る戦い方が好きな人",
+      text: "粘って生き残る勝ち方が好みの人",
       weight: 9,
     });
   }

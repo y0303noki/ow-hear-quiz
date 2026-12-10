@@ -117,9 +117,10 @@ const legacyDecoded = decodeAnswers(legacyEncoded);
 if (
   !legacyDecoded ||
   !legacyDecoded.find((a) => a.questionId === "q1" && a.choiceId === "duelist_mobility") ||
-  legacyDecoded.some((a) => a.questionId === "q2")
+  legacyDecoded.some((a) => a.questionId === "q2") ||
+  legacyDecoded.some((a) => a.questionId === "q9")
 ) {
-  console.error("FAIL - Legacy q1+q2 migration");
+  console.error("FAIL - Legacy q1+q2 migration / q9-precise drop");
   console.error(legacyDecoded);
   failed++;
 } else {
@@ -129,8 +130,33 @@ if (
     failed++;
   } else {
     console.log(
-      `✓ Legacy share URL migrates to duelist_mobility → ${legacyResult.top3[0].name_ja}`
+      `✓ Legacy share URL migrates to duelist_mobility (q9-precise dropped) → ${legacyResult.top3[0].name_ja}`
     );
+    passed++;
+  }
+}
+
+// Legacy q9 id remaps
+const q9Cases: Array<{ raw: string; expect: string | null }> = [
+  { raw: "q9-aoe", expect: "aoe" },
+  { raw: "q9-support", expect: "heal" },
+  { raw: "q9-melee", expect: "cc" },
+  { raw: "q9-spray", expect: null },
+  { raw: "q9-heal", expect: "heal" },
+];
+for (const c of q9Cases) {
+  const decoded = decodeAnswers(
+    encodeURIComponent(`q1-duelist_mobility,${c.raw}`)
+  );
+  const q9Ans = decoded?.find((a) => a.questionId === "q9");
+  const got = q9Ans?.choiceId ?? null;
+  if (got !== c.expect) {
+    console.error(
+      `FAIL - Legacy q9 map ${c.raw}: got ${got}, expect ${c.expect}`
+    );
+    failed++;
+  } else {
+    console.log(`✓ Legacy ${c.raw} → ${c.expect ?? "(dropped)"}`);
     passed++;
   }
 }
@@ -146,4 +172,5 @@ if (failed > 0) {
   console.log("  - Top 3 rankings are consistent");
   console.log("  - Bottom 3 rankings are consistent");
   console.log("  - Legacy q1+q2 share URLs migrate");
+  console.log("  - Legacy q9 choice ids remap or drop");
 }
