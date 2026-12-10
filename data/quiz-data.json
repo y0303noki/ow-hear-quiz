@@ -1,6 +1,6 @@
 {
  "title": "VALORANTプレイヤー向け オーバーウォッチ ヒーロー診断",
- "version": "1.1.0-10q (q3/q8 removed, q12 absorbs distance)",
+ "version": "1.2.0-9q (q1+q2 merged to role×type, flex removed, q2/q3/q8 gaps)",
  "sources": {
   "ow_roster_official_ja": "https://overwatch.blizzard.com/ja-jp/heroes/",
   "ow_roster_wiki": "https://overwatch.weirdgloop.org/w/Heroes",
@@ -150,7 +150,7 @@
   }
  },
  "scoring": {
-  "rule": "各質問には配点（weight）がある。Q1・Q4〜Q7・Q9〜Q12は、選んだ選択肢を『得意な選択肢（profile）』とするヒーロー全員に、その質問の配点を加算する（Q3・Q8は欠番）。Q2はQ1で選んだロールによって選択肢が変わる（分岐）。各エージェントは6つのプレイスタイル（archetype）のどれか1つに属し、そのプレイスタイルごとにヒーローへの加点レベル（0〜3）が決まっている。レベル3=Q2の配点12、レベル2=8、レベル1=4、レベル0=0。Q11はチーム立ち位置、Q12はVALORANT武器（距離感もここで表現）。全10問の合計点がいちばん高いヒーローが結果。2位・3位も同じ並び順で決める。",
+  "rule": "各質問には配点（weight）がある。Q1はロール×タイプの統合質問で、選んだ組み合わせについて「ロール点（そのロールのヒーローに10）＋タイプのレベル点（0/4/8/12）」を加算する（旧Q1+Q2の合算）。Q4〜Q7・Q9〜Q12は、選んだ選択肢を得意とするヒーロー全員にその質問の配点を加算する。Q2・Q3・Q8は欠番（既存共有URL互換のためIDは振り直さない。旧URLのq1+q2は可能な範囲でQ1の統合選択肢へ変換する）。Q11はチーム立ち位置、Q12はVALORANT武器（距離感もここで表現）。全9問の合計点がいちばん高いヒーローが結果。2位・3位も同じ並び順で決める。フレックス選択肢は削除済み。",
   "question_weights": {
    "q1": 10,
    "q2": 12,
@@ -163,17 +163,29 @@
    "q11": 6,
    "q12": 7
   },
+  "combined_q1_max": 22,
+  "display_order": [
+   "q1",
+   "q12",
+   "q4",
+   "q5",
+   "q6",
+   "q11",
+   "q7",
+   "q9",
+   "q10"
+  ],
   "tie_break": [
    "1. 合計点が高いヒーロー",
    "2. 同点なら、回答の組み合わせとヒーローから決まる決定的な擬似乱数（splitmix64）が大きい方。同じ回答なら毎回同じ結果になり、古い/新しいヒーローに偏らない。実装は balance.py の splitmix を参照。"
   ],
   "tie_break_hash": {
    "algorithm": "splitmix64",
-   "seed": "seed = 0; for each question in display order q1,q2,q12,q4,q5,q6,q11,q7,q9,q10: seed = seed*31 + (choice_index + 1)  (uint64 wrap). Q2の choice_index は、そのQ1分岐で実際に表示したリスト（presented_web または presented_chat）の中での位置（0始まり）。同じエージェントでも、エージェント単位のリストとグループ単位のリストでは位置が違うことがあるので、同点時の結果がWebとチャットで変わることはある（同点でない場合は同じ）。Q3・Q8は欠番（既存共有URL互換のためIDは振り直さない）。",
+   "seed": "seed = 0; for each question in display order q1,q12,q4,q5,q6,q11,q7,q9,q10: seed = seed*31 + (choice_index + 1)  (uint64 wrap). Q2・Q3・Q8は欠番。旧共有URLにq2が含まれる場合は、エージェント／グループからarchetypeを特定し q1 を role_archetype に正規化してから採点する。",
    "hero_salt": "hero_salt[i] = splitmix64(i*7919 + 12345)  (i = hero index in heroes array)",
    "value": "splitmix64(seed + hero_salt[i]); largest value among tied heroes wins"
   },
-  "q2_branching": "Q2の選択肢は questions[q2].branches[Q1の選択肢id] にある。Webでは branches[role].presented_web、チャットでは presented_chat のリストを表示する（フレックスはどちらも chat_options = 6グループ）。"
+  "legacy_share_url": "旧形式 q1=<role>,q2=<agent|group> は、エージェントの公式ロールとarchetypeから q1=<role>_<archetype> へ変換する。フレックス（q1=flex）はエージェントの公式ロールで置換。変換できない場合はロール点のみ／タイプ点のみになり得る。新形式は q1=<role>_<archetype> のみ（q2なし）。"
  },
  "heroes": [
   {
@@ -266,7 +278,7 @@
    "subrole": "tactician",
    "release_no": 30,
    "profile": {
-    "q1": "flex",
+    "q1": "initiator",
     "q2": "area_support",
     "q4": "normal",
     "q5": "back",
@@ -480,7 +492,7 @@
    "subrole": "initiator",
    "release_no": 19,
    "profile": {
-    "q1": "flex",
+    "q1": "controller",
     "q2": "area_support",
     "q4": "normal",
     "q5": "front",
@@ -508,7 +520,7 @@
    "subrole": "recon",
    "release_no": 32,
    "profile": {
-    "q1": "flex",
+    "q1": "duelist",
     "q2": "mobility",
     "q4": "high",
     "q5": "flank",
@@ -775,7 +787,7 @@
    "subrole": "survivor",
    "release_no": 41,
    "profile": {
-    "q1": "flex",
+    "q1": "initiator",
     "q2": "area_support",
     "q4": "normal",
     "q5": "back",
@@ -1281,21 +1293,21 @@
    "subrole": "specialist",
    "release_no": 15,
    "profile": {
-    "q1": "flex",
+    "q1": "duelist",
     "q2": "skirmish",
-    "q4": "normal",
+    "q4": "high",
     "q5": "front",
     "q6": "kill",
-    "q7": "normal",
+    "q7": "mobile",
     "q9": "spray",
-    "q10": "survive",
-    "q11": "igl",
+    "q10": "skill",
+    "q11": "follow",
     "q2_old": "speed",
     "q12": "rifle"
    },
    "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
    "q2_levels": {
-    "skirmish": 2
+    "skirmish": 3
    }
   },
   {
@@ -1620,105 +1632,8 @@
  "questions": [
   {
    "id": "q1",
-   "text": "VALORANTでメインで使うロールは？",
-   "weight": 10,
-   "choices": [
-    {
-     "id": "duelist",
-     "label": "デュエリスト",
-     "scores": {
-      "anran": 10,
-      "cassidy": 10,
-      "doomfist": 10,
-      "emre": 10,
-      "genji": 10,
-      "hazard": 10,
-      "junkerqueen": 10,
-      "mauga": 10,
-      "moira": 10,
-      "pharah": 10,
-      "reaper": 10,
-      "shion": 10,
-      "sojourn": 10,
-      "tracer": 10,
-      "vendetta": 10,
-      "venture": 10,
-      "winston": 10,
-      "wreckingball": 10
-     },
-     "reason_phrase": "デュエリストとして先頭で撃ち合う"
-    },
-    {
-     "id": "initiator",
-     "label": "イニシエーター",
-     "scores": {
-      "ana": 10,
-      "freja": 10,
-      "jetpackcat": 10,
-      "mizuki": 10,
-      "sierra": 10,
-      "sombra": 10,
-      "zenyatta": 10
-     },
-     "reason_phrase": "イニシエーターとして索敵や妨害で仕掛ける"
-    },
-    {
-     "id": "controller",
-     "label": "コントローラー",
-     "scores": {
-      "dmon": 10,
-      "doctrine": 10,
-      "domina": 10,
-      "junkrat": 10,
-      "lucio": 10,
-      "mei": 10,
-      "orisa": 10,
-      "ramattra": 10,
-      "reinhardt": 10,
-      "sigma": 10,
-      "symmetra": 10,
-      "wuyang": 10,
-      "zarya": 10
-     },
-     "reason_phrase": "コントローラーとしてエリアを管理する"
-    },
-    {
-     "id": "sentinel",
-     "label": "センチネル",
-     "scores": {
-      "ashe": 10,
-      "bastion": 10,
-      "brigitte": 10,
-      "hanzo": 10,
-      "illari": 10,
-      "kiriko": 10,
-      "lifeweaver": 10,
-      "mercy": 10,
-      "roadhog": 10,
-      "torbjorn": 10,
-      "widowmaker": 10
-     },
-     "reason_phrase": "センチネルとして守りを固める"
-    },
-    {
-     "id": "flex",
-     "label": "特に決まっていない（フレックス）",
-     "scores": {
-      "baptiste": 10,
-      "dva": 10,
-      "echo": 10,
-      "juno": 10,
-      "soldier76": 10
-     },
-     "reason_phrase": "フレックスとして柔軟に立ち回る"
-    }
-   ]
-  },
-  {
-   "id": "q2",
-   "text": "そのロールでいちばん使うエージェントは？",
-   "weight": 12,
-   "branch_on": "q1",
+   "text": "VALORANTでよく使うのは？",
+   "weight": 22,
    "level_points": {
     "0": 0,
     "1": 4,
@@ -1726,6 +1641,14 @@
     "3": 12
    },
    "archetypes": {
+    "mobility": "高速移動",
+    "skirmish": "撃ち合い",
+    "explosive": "爆発",
+    "disrupt": "妨害",
+    "recon_sniper": "索敵・精密",
+    "area_support": "エリア支援"
+   },
+   "archetypes_long": {
     "mobility": "高速移動で先に仕掛ける",
     "skirmish": "撃ち合いで押し切り、倒して立て直す",
     "explosive": "爆発・範囲攻撃で崩す",
@@ -1765,2452 +1688,620 @@
     "chamber": "recon_sniper",
     "veto": "disrupt"
    },
-   "branches": {
-    "duelist": {
-     "q1_choice": "duelist",
-     "q1_label": "デュエリスト",
-     "agent_options": [
-      {
-       "id": "jett",
-       "label": "ジェット",
-       "agents": [
-        "jett"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "reyna",
-       "label": "レイナ",
-       "agents": [
-        "reyna"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "raze",
-       "label": "レイズ",
-       "agents": [
-        "raze"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      },
-      {
-       "id": "phoenix",
-       "label": "フェニックス",
-       "agents": [
-        "phoenix"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "yoru",
-       "label": "ヨル",
-       "agents": [
-        "yoru"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "neon",
-       "label": "ネオン",
-       "agents": [
-        "neon"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "iso",
-       "label": "アイソ",
-       "agents": [
-        "iso"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "waylay",
-       "label": "ウェイレイ",
-       "agents": [
-        "waylay"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "hush",
-       "label": "ハッシュ",
-       "agents": [
-        "hush"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      }
-     ],
-     "chat_options": [
-      {
-       "id": "duelist_mobility",
-       "label": "ジェット／ネオン／ウェイレイ",
-       "agents": [
-        "jett",
-        "neon",
-        "waylay"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "duelist_skirmish",
-       "label": "レイナ／フェニックス／アイソ",
-       "agents": [
-        "reyna",
-        "phoenix",
-        "iso"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "duelist_explosive",
-       "label": "レイズ",
-       "agents": [
-        "raze"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      },
-      {
-       "id": "duelist_disrupt",
-       "label": "ヨル／ハッシュ",
-       "agents": [
-        "yoru",
-        "hush"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      }
-     ],
-     "presented_web": "agent_options",
-     "presented_chat": "chat_options"
-    },
-    "initiator": {
-     "q1_choice": "initiator",
-     "q1_label": "イニシエーター",
-     "agent_options": [
-      {
-       "id": "sova",
-       "label": "ソーヴァ",
-       "agents": [
-        "sova"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "breach",
-       "label": "ブリーチ",
-       "agents": [
-        "breach"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "skye",
-       "label": "スカイ",
-       "agents": [
-        "skye"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "kayo",
-       "label": "KAY/O",
-       "agents": [
-        "kayo"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "fade",
-       "label": "フェイド",
-       "agents": [
-        "fade"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "gekko",
-       "label": "ゲッコー",
-       "agents": [
-        "gekko"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "tejo",
-       "label": "テホ",
-       "agents": [
-        "tejo"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      }
-     ],
-     "chat_options": [
-      {
-       "id": "initiator_recon_sniper",
-       "label": "ソーヴァ／フェイド",
-       "agents": [
-        "sova",
-        "fade"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "initiator_disrupt",
-       "label": "ブリーチ／KAY/O",
-       "agents": [
-        "breach",
-        "kayo"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "initiator_area_support",
-       "label": "スカイ／ゲッコー",
-       "agents": [
-        "skye",
-        "gekko"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "initiator_explosive",
-       "label": "テホ",
-       "agents": [
-        "tejo"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      }
-     ],
-     "presented_web": "agent_options",
-     "presented_chat": "chat_options"
-    },
-    "controller": {
-     "q1_choice": "controller",
-     "q1_label": "コントローラー",
-     "agent_options": [
-      {
-       "id": "brimstone",
-       "label": "ブリムストーン",
-       "agents": [
-        "brimstone"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "omen",
-       "label": "オーメン",
-       "agents": [
-        "omen"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "viper",
-       "label": "ヴァイパー",
-       "agents": [
-        "viper"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "astra",
-       "label": "アストラ",
-       "agents": [
-        "astra"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "harbor",
-       "label": "ハーバー",
-       "agents": [
-        "harbor"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "clove",
-       "label": "クローヴ",
-       "agents": [
-        "clove"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "miks",
-       "label": "ミクス",
-       "agents": [
-        "miks"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      }
-     ],
-     "chat_options": [
-      {
-       "id": "controller_area_support",
-       "label": "ブリムストーン／ヴァイパー／アストラ／ハーバー／ミクス",
-       "agents": [
-        "brimstone",
-        "viper",
-        "astra",
-        "harbor",
-        "miks"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "controller_disrupt",
-       "label": "オーメン",
-       "agents": [
-        "omen"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "controller_skirmish",
-       "label": "クローヴ",
-       "agents": [
-        "clove"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      }
-     ],
-     "presented_web": "agent_options",
-     "presented_chat": "chat_options"
-    },
-    "sentinel": {
-     "q1_choice": "sentinel",
-     "q1_label": "センチネル",
-     "agent_options": [
-      {
-       "id": "sage",
-       "label": "セージ",
-       "agents": [
-        "sage"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "cypher",
-       "label": "サイファー",
-       "agents": [
-        "cypher"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "killjoy",
-       "label": "キルジョイ",
-       "agents": [
-        "killjoy"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "chamber",
-       "label": "チェンバー",
-       "agents": [
-        "chamber"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "deadlock",
-       "label": "デッドロック",
-       "agents": [
-        "deadlock"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "vyse",
-       "label": "ヴァイス",
-       "agents": [
-        "vyse"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "veto",
-       "label": "ヴィトー",
-       "agents": [
-        "veto"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      }
-     ],
-     "chat_options": [
-      {
-       "id": "sentinel_area_support",
-       "label": "セージ／キルジョイ／デッドロック／ヴァイス",
-       "agents": [
-        "sage",
-        "killjoy",
-        "deadlock",
-        "vyse"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "sentinel_recon_sniper",
-       "label": "サイファー／チェンバー",
-       "agents": [
-        "cypher",
-        "chamber"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "sentinel_disrupt",
-       "label": "ヴィトー",
-       "agents": [
-        "veto"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      }
-     ],
-     "presented_web": "agent_options",
-     "presented_chat": "chat_options"
-    },
-    "flex": {
-     "q1_choice": "flex",
-     "q1_label": "特に決まっていない（フレックス）",
-     "agent_options": [
-      {
-       "id": "jett",
-       "label": "ジェット",
-       "agents": [
-        "jett"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "reyna",
-       "label": "レイナ",
-       "agents": [
-        "reyna"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "raze",
-       "label": "レイズ",
-       "agents": [
-        "raze"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      },
-      {
-       "id": "phoenix",
-       "label": "フェニックス",
-       "agents": [
-        "phoenix"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "yoru",
-       "label": "ヨル",
-       "agents": [
-        "yoru"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "neon",
-       "label": "ネオン",
-       "agents": [
-        "neon"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "iso",
-       "label": "アイソ",
-       "agents": [
-        "iso"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "waylay",
-       "label": "ウェイレイ",
-       "agents": [
-        "waylay"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "hush",
-       "label": "ハッシュ",
-       "agents": [
-        "hush"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "sova",
-       "label": "ソーヴァ",
-       "agents": [
-        "sova"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "breach",
-       "label": "ブリーチ",
-       "agents": [
-        "breach"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "skye",
-       "label": "スカイ",
-       "agents": [
-        "skye"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "kayo",
-       "label": "KAY/O",
-       "agents": [
-        "kayo"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "fade",
-       "label": "フェイド",
-       "agents": [
-        "fade"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "gekko",
-       "label": "ゲッコー",
-       "agents": [
-        "gekko"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "tejo",
-       "label": "テホ",
-       "agents": [
-        "tejo"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      },
-      {
-       "id": "brimstone",
-       "label": "ブリムストーン",
-       "agents": [
-        "brimstone"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "omen",
-       "label": "オーメン",
-       "agents": [
-        "omen"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "viper",
-       "label": "ヴァイパー",
-       "agents": [
-        "viper"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "astra",
-       "label": "アストラ",
-       "agents": [
-        "astra"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "harbor",
-       "label": "ハーバー",
-       "agents": [
-        "harbor"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "clove",
-       "label": "クローヴ",
-       "agents": [
-        "clove"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "miks",
-       "label": "ミクス",
-       "agents": [
-        "miks"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "sage",
-       "label": "セージ",
-       "agents": [
-        "sage"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "cypher",
-       "label": "サイファー",
-       "agents": [
-        "cypher"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "killjoy",
-       "label": "キルジョイ",
-       "agents": [
-        "killjoy"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "chamber",
-       "label": "チェンバー",
-       "agents": [
-        "chamber"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "deadlock",
-       "label": "デッドロック",
-       "agents": [
-        "deadlock"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "vyse",
-       "label": "ヴァイス",
-       "agents": [
-        "vyse"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "veto",
-       "label": "ヴィトー",
-       "agents": [
-        "veto"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      }
-     ],
-     "chat_options": [
-      {
-       "id": "flex_mobility",
-       "label": "ジェット／ネオン／ウェイレイ",
-       "agents": [
-        "jett",
-        "neon",
-        "waylay"
-       ],
-       "archetype": "mobility",
-       "archetype_ja": "高速移動で先に仕掛ける",
-       "scores": {
-        "anran": 12,
-        "dva": 4,
-        "echo": 12,
-        "genji": 8,
-        "hazard": 4,
-        "jetpackcat": 4,
-        "juno": 4,
-        "lucio": 4,
-        "pharah": 12,
-        "shion": 12,
-        "sojourn": 12,
-        "tracer": 12,
-        "vendetta": 8,
-        "winston": 8
-       }
-      },
-      {
-       "id": "flex_skirmish",
-       "label": "レイナ／フェニックス／アイソ／クローヴ",
-       "agents": [
-        "reyna",
-        "phoenix",
-        "iso",
-        "clove"
-       ],
-       "archetype": "skirmish",
-       "archetype_ja": "撃ち合いで押し切り、倒して立て直す",
-       "scores": {
-        "bastion": 8,
-        "brigitte": 8,
-        "cassidy": 8,
-        "doomfist": 8,
-        "emre": 12,
-        "junkerqueen": 8,
-        "mauga": 12,
-        "ramattra": 4,
-        "reaper": 12,
-        "reinhardt": 4,
-        "sojourn": 4,
-        "soldier76": 8,
-        "vendetta": 4
-       }
-      },
-      {
-       "id": "flex_explosive",
-       "label": "レイズ／テホ",
-       "agents": [
-        "raze",
-        "tejo"
-       ],
-       "archetype": "explosive",
-       "archetype_ja": "爆発・範囲攻撃で崩す",
-       "scores": {
-        "echo": 8,
-        "junkrat": 12,
-        "pharah": 8,
-        "sigma": 8,
-        "venture": 12
-       }
-      },
-      {
-       "id": "flex_disrupt",
-       "label": "ヨル／ハッシュ／ブリーチ／KAY/O／オーメン／ヴィトー",
-       "agents": [
-        "yoru",
-        "hush",
-        "breach",
-        "kayo",
-        "omen",
-        "veto"
-       ],
-       "archetype": "disrupt",
-       "archetype_ja": "裏をかく・妨害する・位置をずらして前線を崩す",
-       "scores": {
-        "anran": 8,
-        "doctrine": 8,
-        "domina": 12,
-        "doomfist": 8,
-        "dva": 4,
-        "genji": 12,
-        "hazard": 12,
-        "junkerqueen": 12,
-        "junkrat": 12,
-        "kiriko": 8,
-        "mei": 12,
-        "mizuki": 12,
-        "moira": 12,
-        "orisa": 8,
-        "roadhog": 12,
-        "sigma": 12,
-        "sombra": 12,
-        "vendetta": 8,
-        "venture": 4,
-        "winston": 8,
-        "wreckingball": 12,
-        "zarya": 12
-       }
-      },
-      {
-       "id": "flex_recon_sniper",
-       "label": "ソーヴァ／フェイド／サイファー／チェンバー",
-       "agents": [
-        "sova",
-        "fade",
-        "cypher",
-        "chamber"
-       ],
-       "archetype": "recon_sniper",
-       "archetype_ja": "索敵で居場所をつかみ、正確に仕留める",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "cassidy": 8,
-        "freja": 8,
-        "hanzo": 12,
-        "illari": 4,
-        "sierra": 8,
-        "widowmaker": 12,
-        "zenyatta": 8
-       }
-      },
-      {
-       "id": "flex_area_support",
-       "label": "スカイ／ゲッコー／ブリムストーン／ヴァイパー／アストラ／ハーバー／ミクス／セージ／キルジョイ／デッドロック／ヴァイス",
-       "agents": [
-        "skye",
-        "gekko",
-        "brimstone",
-        "viper",
-        "astra",
-        "harbor",
-        "miks",
-        "sage",
-        "killjoy",
-        "deadlock",
-        "vyse"
-       ],
-       "archetype": "area_support",
-       "archetype_ja": "エリアを管理し、設置物や回復で味方を支える",
-       "scores": {
-        "ana": 8,
-        "ashe": 8,
-        "baptiste": 12,
-        "bastion": 12,
-        "brigitte": 12,
-        "dmon": 12,
-        "doctrine": 8,
-        "domina": 12,
-        "dva": 12,
-        "illari": 12,
-        "jetpackcat": 12,
-        "juno": 12,
-        "kiriko": 8,
-        "lifeweaver": 12,
-        "lucio": 8,
-        "mei": 12,
-        "mercy": 12,
-        "mizuki": 8,
-        "orisa": 12,
-        "ramattra": 12,
-        "reinhardt": 12,
-        "sigma": 8,
-        "symmetra": 12,
-        "torbjorn": 12,
-        "wuyang": 12,
-        "zarya": 8,
-        "zenyatta": 8
-       }
-      }
-     ],
-     "presented_web": "chat_options",
-     "presented_chat": "chat_options"
-    }
+   "agent_role": {
+    "jett": "duelist",
+    "reyna": "duelist",
+    "raze": "duelist",
+    "phoenix": "duelist",
+    "yoru": "duelist",
+    "neon": "duelist",
+    "iso": "duelist",
+    "waylay": "duelist",
+    "hush": "duelist",
+    "sova": "initiator",
+    "breach": "initiator",
+    "skye": "initiator",
+    "kayo": "initiator",
+    "fade": "initiator",
+    "gekko": "initiator",
+    "tejo": "initiator",
+    "brimstone": "controller",
+    "omen": "controller",
+    "viper": "controller",
+    "astra": "controller",
+    "harbor": "controller",
+    "clove": "controller",
+    "miks": "controller",
+    "sage": "sentinel",
+    "cypher": "sentinel",
+    "killjoy": "sentinel",
+    "chamber": "sentinel",
+    "deadlock": "sentinel",
+    "vyse": "sentinel",
+    "veto": "sentinel"
    },
-   "flex_note": "フレックスは30体すべてを1問に並べると多すぎる（チャットのカードは6つまで）ので、Web・チャットとも6つのプレイスタイル別グループ（chat_options）を出す。各グループは同じプレイスタイルのエージェントをまとめ、点数も同じ。30体のエージェント単位の選択肢は agent_options に保存（グループと同じ点数）。",
    "reason_archetypes": {
-    "mobility": "高速移動で先に仕掛けるタイプ。機動力を活かした立ち回りが得意",
-    "skirmish": "撃ち合いで押し切るタイプ。正面からの撃ち合いで勝負",
-    "explosive": "爆発・範囲攻撃で崩すタイプ。範囲ダメージでまとめて倒す",
-    "disrupt": "裏をかいたり妨害したりするタイプ。相手を惑わせて前線を崩す",
-    "recon_sniper": "索敵して正確に仕留めるタイプ。情報収集と精密射撃を組み合わせる",
-    "area_support": "エリアを管理して味方を支えるタイプ。設置物や回復で空間をコントロール"
-   }
+    "mobility": "高速移動で先に仕掛けるプレイをよく選ぶ",
+    "skirmish": "撃ち合いで押し切るプレイをよく選ぶ",
+    "explosive": "爆発・範囲攻撃で崩すプレイをよく選ぶ",
+    "disrupt": "裏をかいたり妨害したりするプレイをよく選ぶ",
+    "recon_sniper": "索敵して正確に仕留めるプレイをよく選ぶ",
+    "area_support": "エリアを管理して味方を支えるプレイをよく選ぶ"
+   },
+   "role_order": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "role_ja": {
+    "duelist": "デュエリスト",
+    "initiator": "イニシエーター",
+    "controller": "コントローラー",
+    "sentinel": "センチネル"
+   },
+   "scoring_note": "各選択肢はロール点（そのロールのヒーローに10）＋archetypeのレベル点（0/4/8/12）の合計。旧Q1+Q2を1問に統合。",
+   "choices": [
+    {
+     "id": "duelist_mobility",
+     "label": "高速移動：ジェット・ネオン・ウェイレイ",
+     "role": "duelist",
+     "role_ja": "デュエリスト",
+     "archetype": "mobility",
+     "archetype_ja": "高速移動",
+     "agents": [
+      "jett",
+      "neon",
+      "waylay"
+     ],
+     "scores": {
+      "anran": 22,
+      "cassidy": 10,
+      "doomfist": 10,
+      "dva": 4,
+      "echo": 22,
+      "emre": 10,
+      "genji": 18,
+      "hazard": 14,
+      "jetpackcat": 4,
+      "junkerqueen": 10,
+      "juno": 4,
+      "lucio": 4,
+      "mauga": 10,
+      "moira": 10,
+      "pharah": 22,
+      "reaper": 10,
+      "shion": 22,
+      "sojourn": 22,
+      "soldier76": 10,
+      "tracer": 22,
+      "vendetta": 18,
+      "venture": 10,
+      "winston": 18,
+      "wreckingball": 10
+     },
+     "reason_phrase": "VALORANTではデュエリストの高速移動寄り（例: ジェット・ネオン・ウェイレイ）をよく使う"
+    },
+    {
+     "id": "duelist_skirmish",
+     "label": "撃ち合い：レイナ・フェニックス・アイソ",
+     "role": "duelist",
+     "role_ja": "デュエリスト",
+     "archetype": "skirmish",
+     "archetype_ja": "撃ち合い",
+     "agents": [
+      "reyna",
+      "phoenix",
+      "iso"
+     ],
+     "scores": {
+      "anran": 10,
+      "bastion": 8,
+      "brigitte": 8,
+      "cassidy": 18,
+      "doomfist": 18,
+      "echo": 10,
+      "emre": 22,
+      "genji": 10,
+      "hazard": 10,
+      "junkerqueen": 18,
+      "mauga": 22,
+      "moira": 10,
+      "pharah": 10,
+      "ramattra": 4,
+      "reaper": 22,
+      "reinhardt": 4,
+      "shion": 10,
+      "sojourn": 14,
+      "soldier76": 22,
+      "tracer": 10,
+      "vendetta": 14,
+      "venture": 10,
+      "winston": 10,
+      "wreckingball": 10
+     },
+     "reason_phrase": "VALORANTではデュエリストの撃ち合い寄り（例: レイナ・フェニックス・アイソ）をよく使う"
+    },
+    {
+     "id": "duelist_explosive",
+     "label": "爆発：レイズ",
+     "role": "duelist",
+     "role_ja": "デュエリスト",
+     "archetype": "explosive",
+     "archetype_ja": "爆発",
+     "agents": [
+      "raze"
+     ],
+     "scores": {
+      "anran": 10,
+      "cassidy": 10,
+      "doomfist": 10,
+      "echo": 18,
+      "emre": 10,
+      "genji": 10,
+      "hazard": 10,
+      "junkerqueen": 10,
+      "junkrat": 12,
+      "mauga": 10,
+      "moira": 10,
+      "pharah": 18,
+      "reaper": 10,
+      "shion": 10,
+      "sigma": 8,
+      "sojourn": 10,
+      "soldier76": 10,
+      "tracer": 10,
+      "vendetta": 10,
+      "venture": 22,
+      "winston": 10,
+      "wreckingball": 10
+     },
+     "reason_phrase": "VALORANTではデュエリストの爆発寄り（例: レイズ）をよく使う"
+    },
+    {
+     "id": "duelist_disrupt",
+     "label": "妨害：ヨル・ハッシュ",
+     "role": "duelist",
+     "role_ja": "デュエリスト",
+     "archetype": "disrupt",
+     "archetype_ja": "妨害",
+     "agents": [
+      "yoru",
+      "hush"
+     ],
+     "scores": {
+      "anran": 18,
+      "cassidy": 10,
+      "doctrine": 8,
+      "domina": 12,
+      "doomfist": 18,
+      "dva": 4,
+      "echo": 10,
+      "emre": 10,
+      "genji": 22,
+      "hazard": 22,
+      "junkerqueen": 22,
+      "junkrat": 12,
+      "kiriko": 8,
+      "mauga": 10,
+      "mei": 12,
+      "mizuki": 12,
+      "moira": 22,
+      "orisa": 8,
+      "pharah": 10,
+      "reaper": 10,
+      "roadhog": 12,
+      "shion": 10,
+      "sigma": 12,
+      "sojourn": 10,
+      "soldier76": 10,
+      "sombra": 12,
+      "tracer": 10,
+      "vendetta": 18,
+      "venture": 14,
+      "winston": 18,
+      "wreckingball": 22,
+      "zarya": 12
+     },
+     "reason_phrase": "VALORANTではデュエリストの妨害寄り（例: ヨル・ハッシュ）をよく使う"
+    },
+    {
+     "id": "initiator_recon_sniper",
+     "label": "索敵・精密：ソーヴァ・フェイド",
+     "role": "initiator",
+     "role_ja": "イニシエーター",
+     "archetype": "recon_sniper",
+     "archetype_ja": "索敵・精密",
+     "agents": [
+      "sova",
+      "fade"
+     ],
+     "scores": {
+      "ana": 18,
+      "ashe": 8,
+      "baptiste": 10,
+      "cassidy": 8,
+      "freja": 18,
+      "hanzo": 12,
+      "illari": 4,
+      "jetpackcat": 10,
+      "juno": 10,
+      "mizuki": 10,
+      "sierra": 18,
+      "sombra": 10,
+      "widowmaker": 12,
+      "zenyatta": 18
+     },
+     "reason_phrase": "VALORANTではイニシエーターの索敵・精密寄り（例: ソーヴァ・フェイド）をよく使う"
+    },
+    {
+     "id": "initiator_disrupt",
+     "label": "妨害：ブリーチ・KAY/O",
+     "role": "initiator",
+     "role_ja": "イニシエーター",
+     "archetype": "disrupt",
+     "archetype_ja": "妨害",
+     "agents": [
+      "breach",
+      "kayo"
+     ],
+     "scores": {
+      "ana": 10,
+      "anran": 8,
+      "baptiste": 10,
+      "doctrine": 8,
+      "domina": 12,
+      "doomfist": 8,
+      "dva": 4,
+      "freja": 10,
+      "genji": 12,
+      "hazard": 12,
+      "jetpackcat": 10,
+      "junkerqueen": 12,
+      "junkrat": 12,
+      "juno": 10,
+      "kiriko": 8,
+      "mei": 12,
+      "mizuki": 22,
+      "moira": 12,
+      "orisa": 8,
+      "roadhog": 12,
+      "sierra": 10,
+      "sigma": 12,
+      "sombra": 22,
+      "vendetta": 8,
+      "venture": 4,
+      "winston": 8,
+      "wreckingball": 12,
+      "zarya": 12,
+      "zenyatta": 10
+     },
+     "reason_phrase": "VALORANTではイニシエーターの妨害寄り（例: ブリーチ・KAY/O）をよく使う"
+    },
+    {
+     "id": "initiator_area_support",
+     "label": "エリア支援：スカイ・ゲッコー",
+     "role": "initiator",
+     "role_ja": "イニシエーター",
+     "archetype": "area_support",
+     "archetype_ja": "エリア支援",
+     "agents": [
+      "skye",
+      "gekko"
+     ],
+     "scores": {
+      "ana": 18,
+      "ashe": 8,
+      "baptiste": 22,
+      "bastion": 12,
+      "brigitte": 12,
+      "dmon": 12,
+      "doctrine": 8,
+      "domina": 12,
+      "dva": 12,
+      "freja": 10,
+      "illari": 12,
+      "jetpackcat": 22,
+      "juno": 22,
+      "kiriko": 8,
+      "lifeweaver": 12,
+      "lucio": 8,
+      "mei": 12,
+      "mercy": 12,
+      "mizuki": 18,
+      "orisa": 12,
+      "ramattra": 12,
+      "reinhardt": 12,
+      "sierra": 10,
+      "sigma": 8,
+      "sombra": 10,
+      "symmetra": 12,
+      "torbjorn": 12,
+      "wuyang": 12,
+      "zarya": 8,
+      "zenyatta": 18
+     },
+     "reason_phrase": "VALORANTではイニシエーターのエリア支援寄り（例: スカイ・ゲッコー）をよく使う"
+    },
+    {
+     "id": "initiator_explosive",
+     "label": "爆発：テホ",
+     "role": "initiator",
+     "role_ja": "イニシエーター",
+     "archetype": "explosive",
+     "archetype_ja": "爆発",
+     "agents": [
+      "tejo"
+     ],
+     "scores": {
+      "ana": 10,
+      "baptiste": 10,
+      "echo": 8,
+      "freja": 10,
+      "jetpackcat": 10,
+      "junkrat": 12,
+      "juno": 10,
+      "mizuki": 10,
+      "pharah": 8,
+      "sierra": 10,
+      "sigma": 8,
+      "sombra": 10,
+      "venture": 12,
+      "zenyatta": 10
+     },
+     "reason_phrase": "VALORANTではイニシエーターの爆発寄り（例: テホ）をよく使う"
+    },
+    {
+     "id": "controller_area_support",
+     "label": "エリア支援：ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
+     "role": "controller",
+     "role_ja": "コントローラー",
+     "archetype": "area_support",
+     "archetype_ja": "エリア支援",
+     "agents": [
+      "brimstone",
+      "viper",
+      "astra",
+      "harbor",
+      "miks"
+     ],
+     "scores": {
+      "ana": 8,
+      "ashe": 8,
+      "baptiste": 12,
+      "bastion": 12,
+      "brigitte": 12,
+      "dmon": 22,
+      "doctrine": 18,
+      "domina": 22,
+      "dva": 22,
+      "illari": 12,
+      "jetpackcat": 12,
+      "junkrat": 10,
+      "juno": 12,
+      "kiriko": 8,
+      "lifeweaver": 12,
+      "lucio": 18,
+      "mei": 22,
+      "mercy": 12,
+      "mizuki": 8,
+      "orisa": 22,
+      "ramattra": 22,
+      "reinhardt": 22,
+      "sigma": 18,
+      "symmetra": 22,
+      "torbjorn": 12,
+      "wuyang": 22,
+      "zarya": 18,
+      "zenyatta": 8
+     },
+     "reason_phrase": "VALORANTではコントローラーのエリア支援寄り（例: ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス）をよく使う"
+    },
+    {
+     "id": "controller_disrupt",
+     "label": "妨害：オーメン",
+     "role": "controller",
+     "role_ja": "コントローラー",
+     "archetype": "disrupt",
+     "archetype_ja": "妨害",
+     "agents": [
+      "omen"
+     ],
+     "scores": {
+      "anran": 8,
+      "dmon": 10,
+      "doctrine": 18,
+      "domina": 22,
+      "doomfist": 8,
+      "dva": 14,
+      "genji": 12,
+      "hazard": 12,
+      "junkerqueen": 12,
+      "junkrat": 22,
+      "kiriko": 8,
+      "lucio": 10,
+      "mei": 22,
+      "mizuki": 12,
+      "moira": 12,
+      "orisa": 18,
+      "ramattra": 10,
+      "reinhardt": 10,
+      "roadhog": 12,
+      "sigma": 22,
+      "sombra": 12,
+      "symmetra": 10,
+      "vendetta": 8,
+      "venture": 4,
+      "winston": 8,
+      "wreckingball": 12,
+      "wuyang": 10,
+      "zarya": 22
+     },
+     "reason_phrase": "VALORANTではコントローラーの妨害寄り（例: オーメン）をよく使う"
+    },
+    {
+     "id": "controller_skirmish",
+     "label": "撃ち合い：クローヴ",
+     "role": "controller",
+     "role_ja": "コントローラー",
+     "archetype": "skirmish",
+     "archetype_ja": "撃ち合い",
+     "agents": [
+      "clove"
+     ],
+     "scores": {
+      "bastion": 8,
+      "brigitte": 8,
+      "cassidy": 8,
+      "dmon": 10,
+      "doctrine": 10,
+      "domina": 10,
+      "doomfist": 8,
+      "dva": 10,
+      "emre": 12,
+      "junkerqueen": 8,
+      "junkrat": 10,
+      "lucio": 10,
+      "mauga": 12,
+      "mei": 10,
+      "orisa": 10,
+      "ramattra": 14,
+      "reaper": 12,
+      "reinhardt": 14,
+      "sigma": 10,
+      "sojourn": 4,
+      "soldier76": 12,
+      "symmetra": 10,
+      "vendetta": 4,
+      "wuyang": 10,
+      "zarya": 10
+     },
+     "reason_phrase": "VALORANTではコントローラーの撃ち合い寄り（例: クローヴ）をよく使う"
+    },
+    {
+     "id": "sentinel_area_support",
+     "label": "エリア支援：セージ・キルジョイ・デッドロック・ヴァイス",
+     "role": "sentinel",
+     "role_ja": "センチネル",
+     "archetype": "area_support",
+     "archetype_ja": "エリア支援",
+     "agents": [
+      "sage",
+      "killjoy",
+      "deadlock",
+      "vyse"
+     ],
+     "scores": {
+      "ana": 8,
+      "ashe": 18,
+      "baptiste": 12,
+      "bastion": 22,
+      "brigitte": 22,
+      "dmon": 12,
+      "doctrine": 8,
+      "domina": 12,
+      "dva": 12,
+      "hanzo": 10,
+      "illari": 22,
+      "jetpackcat": 12,
+      "juno": 12,
+      "kiriko": 18,
+      "lifeweaver": 22,
+      "lucio": 8,
+      "mei": 12,
+      "mercy": 22,
+      "mizuki": 8,
+      "orisa": 12,
+      "ramattra": 12,
+      "reinhardt": 12,
+      "roadhog": 10,
+      "sigma": 8,
+      "symmetra": 12,
+      "torbjorn": 22,
+      "widowmaker": 10,
+      "wuyang": 12,
+      "zarya": 8,
+      "zenyatta": 8
+     },
+     "reason_phrase": "VALORANTではセンチネルのエリア支援寄り（例: セージ・キルジョイ・デッドロック・ヴァイス）をよく使う"
+    },
+    {
+     "id": "sentinel_recon_sniper",
+     "label": "索敵・精密：サイファー・チェンバー",
+     "role": "sentinel",
+     "role_ja": "センチネル",
+     "archetype": "recon_sniper",
+     "archetype_ja": "索敵・精密",
+     "agents": [
+      "cypher",
+      "chamber"
+     ],
+     "scores": {
+      "ana": 8,
+      "ashe": 18,
+      "bastion": 10,
+      "brigitte": 10,
+      "cassidy": 8,
+      "freja": 8,
+      "hanzo": 22,
+      "illari": 14,
+      "kiriko": 10,
+      "lifeweaver": 10,
+      "mercy": 10,
+      "roadhog": 10,
+      "sierra": 8,
+      "torbjorn": 10,
+      "widowmaker": 22,
+      "zenyatta": 8
+     },
+     "reason_phrase": "VALORANTではセンチネルの索敵・精密寄り（例: サイファー・チェンバー）をよく使う"
+    },
+    {
+     "id": "sentinel_disrupt",
+     "label": "妨害：ヴィトー",
+     "role": "sentinel",
+     "role_ja": "センチネル",
+     "archetype": "disrupt",
+     "archetype_ja": "妨害",
+     "agents": [
+      "veto"
+     ],
+     "scores": {
+      "anran": 8,
+      "ashe": 10,
+      "bastion": 10,
+      "brigitte": 10,
+      "doctrine": 8,
+      "domina": 12,
+      "doomfist": 8,
+      "dva": 4,
+      "genji": 12,
+      "hanzo": 10,
+      "hazard": 12,
+      "illari": 10,
+      "junkerqueen": 12,
+      "junkrat": 12,
+      "kiriko": 18,
+      "lifeweaver": 10,
+      "mei": 12,
+      "mercy": 10,
+      "mizuki": 12,
+      "moira": 12,
+      "orisa": 8,
+      "roadhog": 22,
+      "sigma": 12,
+      "sombra": 12,
+      "torbjorn": 10,
+      "vendetta": 8,
+      "venture": 4,
+      "widowmaker": 10,
+      "winston": 8,
+      "wreckingball": 12,
+      "zarya": 12
+     },
+     "reason_phrase": "VALORANTではセンチネルの妨害寄り（例: ヴィトー）をよく使う"
+    }
+   ]
   },
   {
    "id": "q4",
@@ -4232,6 +2323,7 @@
       "kiriko": 8,
       "shion": 8,
       "sojourn": 8,
+      "soldier76": 8,
       "vendetta": 8,
       "widowmaker": 8
      },
@@ -4259,7 +2351,6 @@
       "roadhog": 8,
       "sierra": 8,
       "sigma": 8,
-      "soldier76": 8,
       "tracer": 8,
       "wuyang": 8,
       "zarya": 8,
@@ -4488,6 +2579,7 @@
       "shion": 5,
       "sierra": 5,
       "sojourn": 5,
+      "soldier76": 5,
       "sombra": 5,
       "tracer": 5,
       "vendetta": 5,
@@ -4510,7 +2602,6 @@
       "junkerqueen": 5,
       "mauga": 5,
       "reaper": 5,
-      "soldier76": 5,
       "zarya": 5
      },
      "reason_phrase": "標準的な移動速度"
@@ -4653,6 +2744,7 @@
       "hanzo": 9,
       "pharah": 9,
       "sojourn": 9,
+      "soldier76": 9,
       "tracer": 9,
       "vendetta": 9,
       "widowmaker": 9
@@ -4717,7 +2809,6 @@
       "reaper": 9,
       "roadhog": 9,
       "shion": 9,
-      "soldier76": 9,
       "venture": 9,
       "wreckingball": 9
      },
@@ -4750,7 +2841,6 @@
       "reinhardt": 6,
       "roadhog": 6,
       "sigma": 6,
-      "soldier76": 6,
       "winston": 6,
       "wreckingball": 6,
       "zenyatta": 6
@@ -4776,6 +2866,7 @@
       "mizuki": 6,
       "moira": 6,
       "sierra": 6,
+      "soldier76": 6,
       "symmetra": 6,
       "torbjorn": 6,
       "wuyang": 6,

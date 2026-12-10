@@ -7,8 +7,8 @@ export interface Hero {
   subrole: string;
   release_no: number;
   profile: {
-    q1: string;
-    q2: string;
+    q1: string; // VALORANT role (duelist / initiator / controller / sentinel)
+    q2: string; // primary archetype
     q4: string;
     q5: string;
     q6: string;
@@ -25,40 +25,32 @@ export interface Hero {
   };
 }
 
+export interface QuestionChoice {
+  id: string;
+  label: string;
+  scores: { [heroId: string]: number };
+  reason_phrase?: string;
+  role?: string;
+  role_ja?: string;
+  archetype?: string;
+  archetype_ja?: string;
+  agents?: string[];
+}
+
 export interface Question {
   id: string;
   text: string;
   weight: number;
-  choices?: Array<{
-    id: string;
-    label: string;
-    scores: { [heroId: string]: number };
-    reason_phrase?: string;
-  }>;
-  branch_on?: string;
+  choices?: QuestionChoice[];
   level_points?: { [level: string]: number };
   archetypes?: { [key: string]: string };
+  archetypes_long?: { [key: string]: string };
   agent_archetype?: { [agent: string]: string };
+  agent_role?: { [agent: string]: string };
   reason_archetypes?: { [key: string]: string };
-  branches?: {
-    [roleId: string]: {
-      q1_choice: string;
-      q1_label: string;
-      agent_options: AgentOption[];
-      chat_options: AgentOption[];
-      presented_web: string;
-      presented_chat: string;
-    };
-  };
-}
-
-export interface AgentOption {
-  id: string;
-  label: string;
-  agents: string[];
-  archetype: string;
-  archetype_ja: string;
-  scores: { [heroId: string]: number };
+  role_order?: string[];
+  role_ja?: { [key: string]: string };
+  scoring_note?: string;
 }
 
 export interface QuizData {

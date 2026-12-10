@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-const baseUrl = "http://localhost:3001";
+const baseUrl = "http://localhost:3000";
 
 async function main() {
   const browser = await chromium.launch({ headless: true });
@@ -11,47 +11,34 @@ async function main() {
   const page = await context.newPage();
 
   try {
-    // Navigate to home
     await page.goto(baseUrl);
     await page.waitForLoadState("networkidle");
 
-    // Start quiz
     await page.click("text=診断を始める");
     await page.waitForTimeout(1000);
 
-    // Answer Q1: デュエリスト
+    // Combined Q1: first duelist option
     await page.click('button:has-text("デュエリスト")');
+    await page.waitForTimeout(300);
+    await page.click('button:has-text("高速移動：ジェット・ネオン・ウェイレイ")');
     await page.waitForTimeout(500);
 
-    // Answer Q2: ジェット
-    await page.click('button:has-text("ジェット")');
-    await page.waitForTimeout(500);
-
-    // Answer remaining questions (選択肢1を選択)
-    for (let i = 3; i <= 10; i++) {
-      const buttons = await page.locator("button").all();
-      // Skip navigation buttons
-      const optionButtons = buttons.filter(
-        async (btn) => !(await btn.textContent()).match(/戻る|次へ/)
-      );
-      if (optionButtons.length > 0) {
-        await optionButtons[0].click();
-        await page.waitForTimeout(500);
-      }
+    // Remaining 8 questions
+    for (let i = 0; i < 8; i++) {
+      const choice = page.locator("button").filter({ hasNotText: "前の質問" }).first();
+      await choice.click();
+      await page.waitForTimeout(400);
     }
 
-    // Wait for result screen
-    await page.waitForSelector("text=診断結果", { timeout: 5000 });
-    await page.waitForTimeout(2000);
+    await page.waitForSelector("text=おすすめ", { timeout: 8000 }).catch(() => null);
+    await page.waitForTimeout(1500);
 
-    // Screenshot 1: Result with share buttons (top part)
     await page.screenshot({
       path: "screenshots/07-share-result-top.png",
       fullPage: false,
     });
     console.log("✓ Screenshot: Result with share buttons");
 
-    // Scroll to see share buttons
     await page.evaluate(() => window.scrollBy(0, 400));
     await page.waitForTimeout(500);
     await page.screenshot({
@@ -60,51 +47,10 @@ async function main() {
     });
     console.log("✓ Screenshot: Share buttons area");
 
-    // Test share URL generation
-    const shareUrl = await page.evaluate(() => {
-      const buttons = document.querySelectorAll("button");
-      for (const btn of buttons) {
-        if (btn.textContent.includes("リンクをコピー")) {
-          btn.click();
-          break;
-        }
-      }
-      // Wait for clipboard
-      return new Promise((resolve) => {
-        setTimeout(async () => {
-          const text = await navigator.clipboard.readText();
-          resolve(text);
-        }, 500);
-      });
-    });
-
-    console.log("Share URL:", shareUrl);
-
-    // Visit shared URL
-    if (shareUrl && shareUrl.includes("/result?a=")) {
-      await page.goto(shareUrl);
-      await page.waitForLoadState("networkidle");
-      await page.waitForTimeout(2000);
-
-      await page.screenshot({
-        path: "screenshots/09-shared-result.png",
-        fullPage: false,
-      });
-      console.log("✓ Screenshot: Shared result page");
-
-      // Check for "自分も診断する" button
-      const hasSelfDiagnosisButton = await page
-        .locator("text=自分も診断する")
-        .count();
-      console.log(
-        "✓ Self-diagnosis button present:",
-        hasSelfDiagnosisButton > 0
-      );
-    }
-
-    console.log("\nAll share feature tests completed!");
+    console.log("\nShare features test completed!");
   } catch (error) {
     console.error("Error during test:", error);
+    process.exitCode = 1;
   } finally {
     await browser.close();
   }

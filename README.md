@@ -7,7 +7,7 @@ VALORANTでのプレイスタイルから、あなたにぴったりのオーバ
 - 📱 **モバイル対応**: iPhone幅でも快適に使えるレスポンシブデザイン
 - 🎮 **ゲームライクなUI**: ダークテーマとロール別アクセントカラー
 - 🎯 **診断結果の理由表示**: なぜそのヒーローが選ばれたのかを具体的に説明
-- 🔄 **Q2の分岐**: Q1で選んだロールに応じてQ2の選択肢が変化
+- 🎯 **ロール×タイプの統合質問**: VALORANTのロールとプレイタイプを1問で選択
 - 🎲 **決定的なタイブレーク**: 同点時も同じ回答なら毎回同じ結果
 
 ## セットアップ
@@ -167,14 +167,14 @@ vercel
 スコアリングは `app/lib/scorer.ts` で実装されています：
 
 1. 各質問の回答に応じてヒーローに点数を加算
-2. Q2はQ1の回答に基づいて分岐
+2. Q1はロール点（10）＋タイプのレベル点（0/4/8/12）の合計
 3. 同点の場合はsplitmix64アルゴリズムによる決定的なタイブレーク
+4. 表示順は q1 → q12 → q4 → q5 → q6 → q11 → q7 → q9 → q10（全9問）。q2/q3/q8は欠番
 
 ### テスト
 
-Pythonの参照実装 `uploads/score.py` とスコアリング結果を比較してテストできます。
-
 ```bash
-# Pythonスクリプトでの採点例
-python3 uploads/score_3ad9.py duelist jett mid high flank kill mobile attack spray skill --view web
+npm run check
+npx tsx test-ranking-consistency.mjs
+node balance-check-simple.mjs
 ```

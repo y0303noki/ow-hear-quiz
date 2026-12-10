@@ -22,7 +22,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
             あなたにぴったりのオーバーウォッチヒーローを診断します。
           </p>
           <p className="text-sm text-gray-400">
-            10問の質問に答えると、あなたに合うヒーローとロールが分かります。
+            9問の質問に答えると、あなたに合うヒーローとロールが分かります。
           </p>
         </div>
 
