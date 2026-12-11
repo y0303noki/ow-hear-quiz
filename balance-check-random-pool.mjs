@@ -83,7 +83,7 @@ for (const qid of ORDER) {
 }
 
 console.log('=== Random Pool Balance Check (Monte Carlo) ===\n');
-console.log('Pool: 1 fixed (q1) + 9 random from 17 questions');
+console.log('Pool: 1 fixed (q1) + 9 random from 18 questions');
 console.log('Total questions in pool:', POOL_QUESTIONS.length);
 
 const MONTE_CARLO_RUNS = 200000;

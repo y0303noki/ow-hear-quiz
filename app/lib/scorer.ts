@@ -7,8 +7,8 @@ const heroes = data.heroes;
 const questions = data.questions;
 const questionMap = Object.fromEntries(questions.map((q: any) => [q.id, q]));
 
-// Display order: q1 always first, then 9 random from pool of 17 questions.
-// All 18 question IDs (q1 + 17 pool) are included in ORDER for deterministic tie-breaking.
+// Display order: q1 always first, then 9 random from pool of 18 questions.
+// All 19 question IDs (q1 + 18 pool) are included in ORDER for deterministic tie-breaking.
 // q2 / q3 / q8 are intentional gaps (share URL / result-code compatibility)
 export const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22"];
 export const POOL_QUESTIONS = ["q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22"];
@@ -184,7 +184,6 @@ function generateOppositeReason(
     mei: {
       q9: "索敵や機動より、氷壁で場所を分断して守るタイプ",
       q7: "高速移動より、氷壁で場所を固めてエリア管理",
-      q10: "個人技より、壁と凍結の読み合いで仕留める頭脳戦寄り",
     },
     reinhardt: {
       q5: "裏取りより、先頭に立ってシールドで味方を守る",
@@ -210,37 +209,36 @@ function generateOppositeReason(
     symmetra: {
       q5: "側面攻撃より、設置物で後方から空間を支配",
       q9: "機動より、タレットや壁で場所を守るアビリティが好み",
-      q10: "個人技より、設置と読み合いの頭脳戦寄り",
     },
     torbjorn: {
       q5: "側面攻撃より、拠点に構えて守り抜く",
       q9: "機動や索敵より、タレットで場所を守るアビリティが好み",
-      q10: "個人技より、設置位置の読み合いで勝つ頭脳戦寄り",
     },
   };
 
   const questionsToCheck = [
-    { id: "q9", weight: 12 },
     { id: "q1", weight: 22 },
-    { id: "q10", weight: 9 },
+    { id: "q9", weight: 12 },
+    { id: "q6", weight: 11 },
+    { id: "q10", weight: 11 },
+    { id: "q11", weight: 9 },
     { id: "q4", weight: 8 },
+    { id: "q13", weight: 8 },
+    { id: "q19", weight: 8 },
     { id: "q12", weight: 7 },
-    { id: "q6", weight: 7 },
-    { id: "q11", weight: 6 },
+    { id: "q14", weight: 7 },
+    { id: "q16", weight: 7 },
     { id: "q5", weight: 6 },
+    { id: "q15", weight: 6 },
+    { id: "q17", weight: 6 },
+    { id: "q18", weight: 6 },
+    { id: "q20", weight: 6 },
     { id: "q7", weight: 5 },
+    { id: "q22", weight: 5 },
+    { id: "q21", weight: 4 },
   ];
 
   const profileMismatch = (qid: string, ans: Answer): boolean => {
-    if (qid === "q1") {
-      const q = questionMap["q1"];
-      const choice = q?.choices?.find((c: any) => c.id === ans.choiceId);
-      if (!choice) return true;
-      return (
-        choice.role !== hero.profile.q1 ||
-        choice.archetype !== hero.profile.q2
-      );
-    }
     return hero.profile[qid as keyof typeof hero.profile] !== ans.choiceId;
   };
 
@@ -255,16 +253,7 @@ function generateOppositeReason(
       }
 
       const q = questionMap[wq.id];
-      if (wq.id === "q1" && q?.choices) {
-        const heroChoice = q.choices.find(
-          (c: any) =>
-            c.role === hero.profile.q1 && c.archetype === hero.profile.q2
-        );
-        if (heroChoice?.reason_phrase) {
-          usedQuestions.add(wq.id);
-          return [`${heroChoice.reason_phrase}（あなたとは違う組み合わせ）`];
-        }
-      } else if (q?.choices) {
+      if (q?.choices) {
         const heroChoice = q.choices.find(
           (c: any) => c.id === hero.profile[wq.id as keyof typeof hero.profile]
         );
@@ -284,15 +273,7 @@ function generateOppositeReason(
       }
 
       const q = questionMap[wq.id];
-      if (wq.id === "q1" && q?.choices) {
-        const heroChoice = q.choices.find(
-          (c: any) =>
-            c.role === hero.profile.q1 && c.archetype === hero.profile.q2
-        );
-        if (heroChoice?.reason_phrase) {
-          return [`${heroChoice.reason_phrase}寄りの立ち回り`];
-        }
-      } else if (q?.choices) {
+      if (q?.choices) {
         const heroChoice = q.choices.find(
           (c: any) => c.id === hero.profile[wq.id as keyof typeof hero.profile]
         );
