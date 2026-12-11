@@ -9,7 +9,7 @@ const questionMap = Object.fromEntries(questions.map((q: any) => [q.id, q]));
 
 // Display order: combined Q1, then Q12, ... Internal IDs kept for share-code compatibility.
 // q2 / q3 / q8 are intentional gaps (share URL / result-code compatibility)
-export const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
+export const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10"];
 
 const M64 = BigInt(2) ** BigInt(64) - BigInt(1);
 

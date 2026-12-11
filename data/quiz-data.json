@@ -161,7 +161,8 @@
    "q9": 12,
    "q10": 11,
    "q11": 9,
-   "q12": 7
+   "q12": 7,
+   "q13": 8
   },
   "combined_q1_max": 22,
   "display_order": [
@@ -173,6 +174,7 @@
    "q11",
    "q7",
    "q9",
+   "q13",
    "q10"
   ],
   "tie_break": [
@@ -207,7 +209,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "coordinated"
    },
    "blurb": "スリープダーツで敵を無力化し、バイオティック・グレネードで回復を増幅または阻害する遠距離サポート。狙撃による回復と妨害で戦況を動かす。",
    "q2_levels": {
@@ -234,7 +237,8 @@
     "q10": "survive",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "aggro"
    },
    "blurb": "炎の扇で持続ダメージを与え、前方突進で敵陣を崩す機動型ダメージ。継続ダメージと奇襲で敵の後衛を脅かす。",
    "q2_levels": {
@@ -261,7 +265,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "aggro"
    },
    "blurb": "スコープ付きライフルで遠距離から精密射撃を行い、ダイナマイトで範囲ダメージ。アルティメットのボブが独立して戦う。",
    "q2_levels": {
@@ -288,7 +293,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "coordinated"
    },
    "blurb": "回復と射撃を両立するバーストライフルと、味方を無敵化するイモータリティ・フィールド。攻守のバランスが取れた多機能サポート。",
    "q2_levels": {
@@ -314,7 +320,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "強力な射撃モードに変形して高火力を発揮し、自己修復で耐久力を維持。動かずに場所を取って撃ち続ける。",
    "q2_levels": {
@@ -341,7 +348,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "any"
+    "q12": "any",
+    "q13": "coordinated"
    },
    "blurb": "メイスと盾で近接戦闘を行い、攻撃で周囲の味方を回復。前線付近で戦いながら味方を守る。",
    "q2_levels": {
@@ -368,7 +376,8 @@
     "q10": "skill",
     "q11": "igl",
     "q2_old": "speed",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "aggro"
    },
    "blurb": "リボルバーの重い一撃とフラッシュバン。中距離での撃ち合いでヘッドショットを狙う精密射撃が武器。",
    "q2_levels": {
@@ -395,7 +404,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "coordinated"
    },
    "blurb": "プラズマ・セイバーの近接攻撃と腕のバリア、推進装置で機動力を発揮。前線で切り込みながら味方を守る。",
    "q2_levels": {
@@ -421,7 +431,8 @@
     "q10": "deny",
     "q11": "solo",
     "q2_old": "smoke",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "reposition"
    },
    "blurb": "生命力を吸い取るドローンの群れで味方を強化し敵を弱らせる。相手の動きを封じながら後方から支援。",
    "q2_levels": {
@@ -448,7 +459,8 @@
     "q10": "deny",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "coordinated"
    },
    "blurb": "ハードライトの分割バリアと爆発するクリスタルでエリアを制圧。空間管理と範囲攻撃で相手を寄せつけない。",
    "q2_levels": {
@@ -475,7 +487,8 @@
     "q10": "skill",
     "q11": "igl",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "aggro"
    },
    "blurb": "ロケット・パンチで距離を詰め、コンボで大ダメージ。近接戦闘特化で突進して暴れる。",
    "q2_levels": {
@@ -502,7 +515,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "speed",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "coordinated"
    },
    "blurb": "ブースターで飛び回り、ディフェンス・マトリックスで飛び道具を消去。機動力と防御で攻守を切り替える。",
    "q2_levels": {
@@ -530,7 +544,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "aggro"
    },
    "blurb": "飛行しながら粘着爆弾などで攻撃し、敵に変身できる。状況に応じて立ち回りを変えられる。",
    "q2_levels": {
@@ -557,7 +572,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "aggro"
    },
    "blurb": "3点バーストのライフルで近〜中距離を走り撃ち。テンポよく前に出て撃ち合う。",
    "q2_levels": {
@@ -583,7 +599,8 @@
     "q10": "skill",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "aggro"
    },
    "blurb": "高精度のクロスボウで狙撃し、素早いダッシュと上昇で機動力を発揮。正確さと動きを両立。",
    "q2_levels": {
@@ -609,7 +626,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "disrupt",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "aggro"
    },
    "blurb": "手裏剣と風斬り、木の葉返しで切り込む。近距離での機動力と反射が武器。",
    "q2_levels": {
@@ -636,7 +654,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "aggro"
    },
    "blurb": "弓で遠距離から狙い撃ち、音響の矢で索敵。精密なエイムと情報収集が可能。",
    "q2_levels": {
@@ -662,7 +681,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "coordinated"
    },
    "blurb": "ショットガンと高いジャンプ力で飛び込んでは離脱。機動力を活かした立ち回り。",
    "q2_levels": {
@@ -689,7 +709,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "stall"
    },
    "blurb": "ソーラー・ライフルで精密射撃し、ヒーリング・パイロンを設置して味方を回復。設置回復と狙撃を組み合わせる。",
    "q2_levels": {
@@ -716,7 +737,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "coordinated"
    },
    "blurb": "常に空を飛びながら味方を運んだり範囲回復で支える。空中機動と味方支援。",
    "q2_levels": {
@@ -743,7 +765,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "aggro"
    },
    "blurb": "斧やナイフで傷を負わせ、雄叫びで味方を鼓舞。近接武器と持続ダメージで前線を制圧。",
    "q2_levels": {
@@ -770,7 +793,8 @@
     "q10": "deny",
     "q11": "solo",
     "q2_old": "smoke",
-    "q12": "any"
+    "q12": "any",
+    "q13": "reposition"
    },
    "blurb": "跳ねるグレネードを撃ち、トラップで通路を封じる。範囲攻撃と設置で動きを止める。",
    "q2_levels": {
@@ -797,7 +821,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "coordinated"
    },
    "blurb": "空中を滑空しながら味方を回復し、魚雷で味方の強化と敵へのダメージ。動きながら後方支援。",
    "q2_levels": {
@@ -824,7 +849,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "reposition"
    },
    "blurb": "クナイのヘッドショットと味方へのテレポート、すずで無敵化。狙撃とサポートを両立。",
    "q2_levels": {
@@ -851,7 +877,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "味方を引き寄せて救い、プラットフォームで持ち上げる。味方の位置を操作して守る。",
    "q2_levels": {
@@ -877,7 +904,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "close"
+    "q12": "close",
+    "q13": "coordinated"
    },
    "blurb": "周囲の味方を回復またはスピードアップ、壁走りで自由に動く。移動速度と範囲バフでチームを加速。",
    "q2_levels": {
@@ -904,7 +932,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "disrupt",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "aggro"
    },
    "blurb": "二丁のチェーンガンで撃ち続け、撃つほど回復。前に出て撃ち合いで押し切る。",
    "q2_levels": {
@@ -930,7 +959,8 @@
     "q10": "deny",
     "q11": "follow",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "氷の壁で通路を分断し、敵の動きを鈍らせる。エリアを区切って相手を妨害。",
    "q2_levels": {
@@ -957,7 +987,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "any"
+    "q12": "any",
+    "q13": "coordinated"
    },
    "blurb": "味方にくっついて回復やダメージブースト、復活も可能。後方から味方を継続支援。",
    "q2_levels": {
@@ -983,7 +1014,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "coordinated"
    },
    "blurb": "ダメージを与えるほど回復力が増すオーラと、投げて回復するかさ、鎖での足止め。攻めと守りを両立。",
    "q2_levels": {
@@ -1010,7 +1042,8 @@
     "q10": "survive",
     "q11": "follow",
     "q2_old": "disrupt",
-    "q12": "any"
+    "q12": "any",
+    "q13": "reposition"
    },
    "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
    "q2_levels": {
@@ -1036,7 +1069,8 @@
     "q10": "deny",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "ジャベリンで敵を止め、フォーティファイで耐える。前線を維持して防御を固める。",
    "q2_levels": {
@@ -1063,7 +1097,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "any"
+    "q12": "any",
+    "q13": "aggro"
    },
    "blurb": "ジェットパックで飛び、ロケット弾で範囲攻撃。上空から撃ち下ろす。",
    "q2_levels": {
@@ -1090,7 +1125,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "ネメシス・フォームに変身して近接で押し込む。前線で粘り強く戦う。",
    "q2_levels": {
@@ -1117,7 +1153,8 @@
     "q10": "survive",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "close"
+    "q12": "close",
+    "q13": "aggro"
    },
    "blurb": "二丁のショットガンで近距離を制圧、レイス・フォームで離脱。近距離の撃ち合いで倒し切る。",
    "q2_levels": {
@@ -1143,7 +1180,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "any"
+    "q12": "any",
+    "q13": "coordinated"
    },
    "blurb": "大きなバリア・シールドとロケット・ハンマーで味方を率いて前進。先頭に立ってチームを引っ張る。",
    "q2_levels": {
@@ -1170,7 +1208,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "setup",
-    "q12": "close"
+    "q12": "close",
+    "q13": "reposition"
    },
    "blurb": "チェーン・フックで敵を引き寄せ、至近距離で仕留める。側面から単独でキルを狙う。",
    "q2_levels": {
@@ -1196,7 +1235,8 @@
     "q10": "survive",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "aggro"
    },
    "blurb": "二丁のセミオート・ピストルと全方向ダッシュ、投げ飛ばせるバイクで暴れ回る。高機動で危険な場所に突入。",
    "q2_levels": {
@@ -1222,7 +1262,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "reposition"
    },
    "blurb": "狙いを定めた敵を自動追尾するライフルとドローンを使った移動。情報を取って味方のキルを作る。",
    "q2_levels": {
@@ -1248,7 +1289,8 @@
     "q10": "deny",
     "q11": "igl",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "stall"
    },
    "blurb": "浮遊しながらバリアや重力の力で戦線をコントロール。前線を守りつつ範囲で制圧。",
    "q2_levels": {
@@ -1276,7 +1318,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "aggro"
    },
    "blurb": "スライディングで素早く動き、レールガンの精密射撃で仕留める。動きながら当てる。",
    "q2_levels": {
@@ -1303,7 +1346,8 @@
     "q10": "skill",
     "q11": "follow",
     "q2_old": "speed",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "aggro"
    },
    "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
    "q2_levels": {
@@ -1329,7 +1373,8 @@
     "q10": "deny",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "reposition"
    },
    "blurb": "ステルスやテレポートで潜入し、ハッキングで敵の行動を封じる。裏をかいて相手の動きを止める。",
    "q2_levels": {
@@ -1355,7 +1400,8 @@
     "q10": "deny",
     "q11": "follow",
     "q2_old": "smoke",
-    "q12": "any"
+    "q12": "any",
+    "q13": "reposition"
    },
    "blurb": "テレポーターやタレットを設置し、ビームで削る。設置物でエリアをコントロール。",
    "q2_levels": {
@@ -1381,7 +1427,8 @@
     "q10": "deny",
     "q11": "follow",
     "q2_old": "setup",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "reposition"
    },
    "blurb": "タレットを設置して守りを固める。ディフェンスで拠点を守る。",
    "q2_levels": {
@@ -1407,7 +1454,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "speed",
-    "q12": "close"
+    "q12": "close",
+    "q13": "aggro"
    },
    "blurb": "ブリンクで縦横無尽に動き回り、リコールで仕切り直せる。超高速で先に仕掛ける。",
    "q2_levels": {
@@ -1433,7 +1481,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "aggro"
    },
    "blurb": "大剣で切り込み、防御の構えから反撃できる。リスクを取るぶん見返りも大きい。",
    "q2_levels": {
@@ -1461,7 +1510,8 @@
     "q10": "survive",
     "q11": "solo",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "reposition"
    },
    "blurb": "地面に潜って奇襲し、飛び出すドリル攻撃で仕掛ける。奇襲や立ち回りで当てる。",
    "q2_levels": {
@@ -1488,7 +1538,8 @@
     "q10": "skill",
     "q11": "solo",
     "q2_old": "info",
-    "q12": "sniper"
+    "q12": "sniper",
+    "q13": "aggro"
    },
    "blurb": "遠距離からヘッドショットを狙うスナイパー。離れた位置から正確な一発で仕留める。",
    "q2_levels": {
@@ -1514,7 +1565,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "speed",
-    "q12": "any"
+    "q12": "any",
+    "q13": "coordinated"
    },
    "blurb": "ジャンプ・パックで敵陣に飛び込み、バリアで味方の前線を作る。位置取りで勝負し、先頭で仕掛ける。",
    "q2_levels": {
@@ -1541,7 +1593,8 @@
     "q10": "survive",
     "q11": "igl",
     "q2_old": "disrupt",
-    "q12": "close"
+    "q12": "close",
+    "q13": "reposition"
    },
    "blurb": "ボール状になって転がり回り、グラップルで敵陣をかく乱。裏取りや撹乱で相手を振り回す。",
    "q2_levels": {
@@ -1567,7 +1620,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "smoke",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "coordinated"
    },
    "blurb": "水の力で回復と妨害を行い、波で敵を押し返す。流れを読んでエリアをコントロール。",
    "q2_levels": {
@@ -1593,7 +1647,8 @@
     "q10": "team",
     "q11": "follow",
     "q2_old": "smoke",
-    "q12": "rifle"
+    "q12": "rifle",
+    "q13": "coordinated"
    },
    "blurb": "バリアでダメージを吸収し、そのエネルギーを火力に変える。味方を守りながら撃ち合う。",
    "q2_levels": {
@@ -1620,7 +1675,8 @@
     "q10": "team",
     "q11": "igl",
     "q2_old": "info",
-    "q12": "precision"
+    "q12": "precision",
+    "q13": "coordinated"
    },
    "blurb": "調和のオーブで味方を回復し、不和のオーブで敵を狙いやすくする。後方から味方を支えつつ精密射撃。",
    "q2_levels": {
@@ -2991,6 +3047,95 @@
       "winston": 7
      },
      "reason_phrase": "撃ち合いよりスキルで勝つ戦い方が好み"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "text": "設置後の2vs2、まず自分がやろうとすることは？",
+   "weight": 8,
+   "choices": [
+    {
+     "id": "aggro",
+     "label": "見えている敵に撃ち合いを仕掛けてキルを取りにいく",
+     "scores": {
+      "anran": 8,
+      "ashe": 8,
+      "cassidy": 8,
+      "doomfist": 8,
+      "echo": 8,
+      "emre": 8,
+      "freja": 8,
+      "genji": 8,
+      "hanzo": 8,
+      "junkerqueen": 8,
+      "mauga": 8,
+      "pharah": 8,
+      "reaper": 8,
+      "shion": 8,
+      "sojourn": 8,
+      "soldier76": 8,
+      "tracer": 8,
+      "vendetta": 8,
+      "widowmaker": 8
+     },
+     "reason_phrase": "積極的にキルを取りにいくのが好み"
+    },
+    {
+     "id": "coordinated",
+     "label": "味方と合わせて同時に詰める",
+     "scores": {
+      "ana": 8,
+      "baptiste": 8,
+      "brigitte": 8,
+      "dmon": 8,
+      "domina": 8,
+      "dva": 8,
+      "hazard": 8,
+      "jetpackcat": 8,
+      "juno": 8,
+      "lucio": 8,
+      "mercy": 8,
+      "mizuki": 8,
+      "reinhardt": 8,
+      "winston": 8,
+      "wuyang": 8,
+      "zarya": 8,
+      "zenyatta": 8
+     },
+     "reason_phrase": "味方と連携して同時に仕掛けるのが好み"
+    },
+    {
+     "id": "reposition",
+     "label": "位置を変えて、相手の動きを読んで待ち構える",
+     "scores": {
+      "doctrine": 8,
+      "junkrat": 8,
+      "kiriko": 8,
+      "moira": 8,
+      "roadhog": 8,
+      "sierra": 8,
+      "sombra": 8,
+      "symmetra": 8,
+      "torbjorn": 8,
+      "venture": 8,
+      "wreckingball": 8
+     },
+     "reason_phrase": "位置を変えて相手の動きを読むのが好み"
+    },
+    {
+     "id": "stall",
+     "label": "隠れて時間を稼ぎ、解除を止める",
+     "scores": {
+      "bastion": 8,
+      "illari": 8,
+      "lifeweaver": 8,
+      "mei": 8,
+      "orisa": 8,
+      "ramattra": 8,
+      "sigma": 8
+     },
+     "reason_phrase": "時間を稼いで解除を阻止するのが好み"
     }
    ]
   }

@@ -18,6 +18,7 @@ function generateRandomAnswers(): Answer[] {
     "q11",
     "q7",
     "q9",
+    "q13",
     "q10",
   ]) {
     const question = questions.find((q) => q.id === qid)!;
