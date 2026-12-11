@@ -17,8 +17,8 @@ export function calculateSimilarity(hero1: Hero, hero2: Hero): number {
     matchedWeight += q1Weight;
   }
 
-  // All other profile questions
-  const questions = ["q4", "q5", "q6", "q7", "q9", "q10", "q11", "q12", "q13"] as const;
+  // All other profile questions (including new ones q14-q22)
+  const questions = ["q4", "q5", "q6", "q7", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22"] as const;
 
   for (const qid of questions) {
     const weight = questionWeights[qid] || 0;

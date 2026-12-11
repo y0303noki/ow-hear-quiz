@@ -1,6 +1,6 @@
 {
  "title": "VALORANTプレイヤー向け オーバーウォッチ ヒーロー診断",
- "version": "1.4.0-9q (q9 5-choice abilities: removed heal, adjusted weights q6/q10/q11)",
+ "version": "2.0.0 - Random Question Pool (q1 always + 9 random from 17)",
  "sources": {
   "ow_roster_official_ja": "https://overwatch.blizzard.com/ja-jp/heroes/",
   "ow_roster_wiki": "https://overwatch.weirdgloop.org/w/Heroes",
@@ -162,7 +162,16 @@
    "q10": 11,
    "q11": 9,
    "q12": 7,
-   "q13": 8
+   "q13": 8,
+   "q14": 7,
+   "q15": 6,
+   "q16": 7,
+   "q17": 6,
+   "q18": 6,
+   "q19": 8,
+   "q20": 6,
+   "q21": 4,
+   "q22": 5
   },
   "display_order": [
    "q1",
@@ -174,7 +183,16 @@
    "q7",
    "q9",
    "q13",
-   "q10"
+   "q10",
+   "q14",
+   "q15",
+   "q16",
+   "q17",
+   "q18",
+   "q19",
+   "q20",
+   "q21",
+   "q22"
   ],
   "tie_break": [
    "1. 合計点が高いヒーロー",
@@ -209,7 +227,16 @@
     "q11": "igl",
     "q2_old": "info",
     "q12": "sniper",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "sheriff",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "fallback",
+    "q18": "info",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "cyan"
    },
    "blurb": "スリープダーツで敵を無力化し、バイオティック・グレネードで回復を増幅または阻害する遠距離サポート。狙撃による回復と妨害で戦況を動かす。",
    "q2_levels": {
@@ -238,7 +265,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "precision",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "specter",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "炎の扇で持続ダメージを与え、前方突進で敵陣を崩す機動型ダメージ。継続ダメージと奇襲で敵の後衛を脅かす。",
    "q2_levels": {
@@ -267,7 +303,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "sniper",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "red"
    },
    "blurb": "スコープ付きライフルで遠距離から精密射撃を行い、ダイナマイトで範囲ダメージ。アルティメットのボブが独立して戦う。",
    "q2_levels": {
@@ -296,7 +341,16 @@
     "q11": "igl",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "sheriff",
+    "q15": "hide",
+    "q16": "regroup",
+    "q17": "fallback",
+    "q18": "setup",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "green"
    },
    "blurb": "回復と射撃を両立するバーストライフルと、味方を無敵化するイモータリティ・フィールド。攻守のバランスが取れた多機能サポート。",
    "q2_levels": {
@@ -324,7 +378,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "hold_ground",
+    "q18": "setup",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "green"
    },
    "blurb": "強力な射撃モードに変形して高火力を発揮し、自己修復で耐久力を維持。動かずに場所を取って撃ち続ける。",
    "q2_levels": {
@@ -353,7 +416,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "any",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "yellow"
    },
    "blurb": "メイスと盾で近接戦闘を行い、攻撃で周囲の味方を回復。前線付近で戦いながら味方を守る。",
    "q2_levels": {
@@ -382,7 +454,16 @@
     "q11": "igl",
     "q2_old": "speed",
     "q12": "precision",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "red"
    },
    "blurb": "リボルバーの重い一撃とフラッシュバン。中距離での撃ち合いでヘッドショットを狙う精密射撃が武器。",
    "q2_levels": {
@@ -411,7 +492,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "yellow"
    },
    "blurb": "プラズマ・セイバーの近接攻撃と腕のバリア、推進装置で機動力を発揮。前線で切り込みながら味方を守る。",
    "q2_levels": {
@@ -439,7 +529,16 @@
     "q11": "solo",
     "q2_old": "smoke",
     "q12": "sniper",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "setup",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "cyan"
    },
    "blurb": "生命力を吸い取るドローンの群れで味方を強化し敵を弱らせる。相手の動きを封じながら後方から支援。",
    "q2_levels": {
@@ -468,7 +567,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "ハードライトの分割バリアと爆発するクリスタルでエリアを制圧。空間管理と範囲攻撃で相手を寄せつけない。",
    "q2_levels": {
@@ -497,7 +605,16 @@
     "q11": "igl",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "ロケット・パンチで距離を詰め、コンボで大ダメージ。近接戦闘特化で突進して暴れる。",
    "q2_levels": {
@@ -526,7 +643,16 @@
     "q11": "igl",
     "q2_old": "speed",
     "q12": "rifle",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "ブースターで飛び回り、ディフェンス・マトリックスで飛び道具を消去。機動力と防御で攻守を切り替える。",
    "q2_levels": {
@@ -556,7 +682,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "rifle",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "specter",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "green"
    },
    "blurb": "飛行しながら粘着爆弾などで攻撃し、敵に変身できる。状況に応じて立ち回りを変えられる。",
    "q2_levels": {
@@ -585,7 +720,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "precision",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "3点バーストのライフルで近〜中距離を走り撃ち。テンポよく前に出て撃ち合う。",
    "q2_levels": {
@@ -613,7 +757,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "sniper",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "cyan"
    },
    "blurb": "高精度のクロスボウで狙撃し、素早いダッシュと上昇で機動力を発揮。正確さと動きを両立。",
    "q2_levels": {
@@ -641,7 +794,16 @@
     "q11": "solo",
     "q2_old": "disrupt",
     "q12": "precision",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "specter",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "green"
    },
    "blurb": "手裏剣と風斬り、木の葉返しで切り込む。近距離での機動力と反射が武器。",
    "q2_levels": {
@@ -670,7 +832,16 @@
     "q11": "solo",
     "q2_old": "info",
     "q12": "sniper",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "green"
    },
    "blurb": "弓で遠距離から狙い撃ち、音響の矢で索敵。精密なエイムと情報収集が可能。",
    "q2_levels": {
@@ -698,7 +869,16 @@
     "q11": "igl",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "ショットガンと高いジャンプ力で飛び込んでは離脱。機動力を活かした立ち回り。",
    "q2_levels": {
@@ -727,7 +907,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "sheriff",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "setup",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "cyan"
    },
    "blurb": "ソーラー・ライフルで精密射撃し、ヒーリング・パイロンを設置して味方を回復。設置回復と狙撃を組み合わせる。",
    "q2_levels": {
@@ -756,7 +945,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "rifle",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "cyan"
    },
    "blurb": "常に空を飛びながら味方を運んだり範囲回復で支える。空中機動と味方支援。",
    "q2_levels": {
@@ -785,7 +983,16 @@
     "q11": "igl",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "outfrag",
+    "q21": "casual",
+    "q22": "red"
    },
    "blurb": "斧やナイフで傷を負わせ、雄叫びで味方を鼓舞。近接武器と持続ダメージで前線を制圧。",
    "q2_levels": {
@@ -814,7 +1021,16 @@
     "q11": "solo",
     "q2_old": "smoke",
     "q12": "any",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "abilities",
+    "q15": "fake",
+    "q16": "rotate",
+    "q17": "hold_ground",
+    "q18": "setup",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "green"
    },
    "blurb": "跳ねるグレネードを撃ち、トラップで通路を封じる。範囲攻撃と設置で動きを止める。",
    "q2_levels": {
@@ -843,7 +1059,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "specter",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "yellow"
    },
    "blurb": "空中を滑空しながら味方を回復し、魚雷で味方の強化と敵へのダメージ。動きながら後方支援。",
    "q2_levels": {
@@ -872,7 +1097,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "precision",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "specter",
+    "q15": "fake",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "cyan"
    },
    "blurb": "クナイのヘッドショットと味方へのテレポート、すずで無敵化。狙撃とサポートを両立。",
    "q2_levels": {
@@ -901,7 +1135,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "setup",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "green"
    },
    "blurb": "味方を引き寄せて救い、プラットフォームで持ち上げる。味方の位置を操作して守る。",
    "q2_levels": {
@@ -929,7 +1172,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "close",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "specter",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "save",
+    "q20": "change_plan",
+    "q21": "unrated",
+    "q22": "green"
    },
    "blurb": "周囲の味方を回復またはスピードアップ、壁走りで自由に動く。移動速度と範囲バフでチームを加速。",
    "q2_levels": {
@@ -958,7 +1210,16 @@
     "q11": "igl",
     "q2_old": "disrupt",
     "q12": "rifle",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "outfrag",
+    "q21": "casual",
+    "q22": "red"
    },
    "blurb": "二丁のチェーンガンで撃ち続け、撃つほど回復。前に出て撃ち合いで押し切る。",
    "q2_levels": {
@@ -986,7 +1247,16 @@
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "setup",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "cyan"
    },
    "blurb": "氷の壁で通路を分断し、敵の動きを鈍らせる。エリアを区切って相手を妨害。",
    "q2_levels": {
@@ -1015,7 +1285,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "any",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "yellow"
    },
    "blurb": "味方にくっついて回復やダメージブースト、復活も可能。後方から味方を継続支援。",
    "q2_levels": {
@@ -1043,7 +1322,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "specter",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "yellow"
    },
    "blurb": "ダメージを与えるほど回復力が増すオーラと、投げて回復するかさ、鎖での足止め。攻めと守りを両立。",
    "q2_levels": {
@@ -1072,7 +1360,16 @@
     "q11": "follow",
     "q2_old": "disrupt",
     "q12": "any",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "specter",
+    "q15": "fake",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "回復とダメージの両方をこなすビーム、フェードで素早く離脱。近距離で攻めながら支える。",
    "q2_levels": {
@@ -1100,7 +1397,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "green"
    },
    "blurb": "ジャベリンで敵を止め、フォーティファイで耐える。前線を維持して防御を固める。",
    "q2_levels": {
@@ -1129,7 +1435,16 @@
     "q11": "solo",
     "q2_old": "info",
     "q12": "any",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "specter",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "ジェットパックで飛び、ロケット弾で範囲攻撃。上空から撃ち下ろす。",
    "q2_levels": {
@@ -1158,7 +1473,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "ネメシス・フォームに変身して近接で押し込む。前線で粘り強く戦う。",
    "q2_levels": {
@@ -1187,7 +1511,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "close",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "二丁のショットガンで近距離を制圧、レイス・フォームで離脱。近距離の撃ち合いで倒し切る。",
    "q2_levels": {
@@ -1215,7 +1548,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "any",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "white"
    },
    "blurb": "大きなバリア・シールドとロケット・ハンマーで味方を率いて前進。先頭に立ってチームを引っ張る。",
    "q2_levels": {
@@ -1244,7 +1586,16 @@
     "q11": "igl",
     "q2_old": "setup",
     "q12": "close",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "shotgun",
+    "q15": "fake",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "red"
    },
    "blurb": "チェーン・フックで敵を引き寄せ、至近距離で仕留める。側面から単独でキルを狙う。",
    "q2_levels": {
@@ -1272,7 +1623,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "precision",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "二丁のセミオート・ピストルと全方向ダッシュ、投げ飛ばせるバイクで暴れ回る。高機動で危険な場所に突入。",
    "q2_levels": {
@@ -1300,7 +1660,16 @@
     "q11": "follow",
     "q2_old": "info",
     "q12": "sniper",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "unrated",
+    "q22": "cyan"
    },
    "blurb": "狙いを定めた敵を自動追尾するライフルとドローンを使った移動。情報を取って味方のキルを作る。",
    "q2_levels": {
@@ -1328,7 +1697,16 @@
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "stall"
+    "q13": "stall",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "yellow"
    },
    "blurb": "浮遊しながらバリアや重力の力で戦線をコントロール。前線を守りつつ範囲で制圧。",
    "q2_levels": {
@@ -1358,7 +1736,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "sniper",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "white"
    },
    "blurb": "スライディングで素早く動き、レールガンの精密射撃で仕留める。動きながら当てる。",
    "q2_levels": {
@@ -1387,7 +1774,16 @@
     "q11": "follow",
     "q2_old": "speed",
     "q12": "rifle",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "yellow"
    },
    "blurb": "アサルトライフルにスプリント、自己回復まで備えた万能型。バランスの取れた立ち回り。",
    "q2_levels": {
@@ -1415,7 +1811,16 @@
     "q11": "solo",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "specter",
+    "q15": "fake",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "unrated",
+    "q22": "cyan"
    },
    "blurb": "ステルスやテレポートで潜入し、ハッキングで敵の行動を封じる。裏をかいて相手の動きを止める。",
    "q2_levels": {
@@ -1443,7 +1848,16 @@
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "any",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "setup",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "cyan"
    },
    "blurb": "テレポーターやタレットを設置し、ビームで削る。設置物でエリアをコントロール。",
    "q2_levels": {
@@ -1471,7 +1885,16 @@
     "q11": "follow",
     "q2_old": "setup",
     "q12": "precision",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "abilities",
+    "q15": "hide",
+    "q16": "rotate",
+    "q17": "hold_ground",
+    "q18": "setup",
+    "q19": "save",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "white"
    },
    "blurb": "タレットを設置して守りを固める。ディフェンスで拠点を守る。",
    "q2_levels": {
@@ -1499,7 +1922,16 @@
     "q11": "solo",
     "q2_old": "speed",
     "q12": "close",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "yellow"
    },
    "blurb": "ブリンクで縦横無尽に動き回り、リコールで仕切り直せる。超高速で先に仕掛ける。",
    "q2_levels": {
@@ -1527,7 +1959,16 @@
     "q11": "solo",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "outfrag",
+    "q21": "casual",
+    "q22": "red"
    },
    "blurb": "大剣で切り込み、防御の構えから反撃できる。リスクを取るぶん見返りも大きい。",
    "q2_levels": {
@@ -1557,7 +1998,16 @@
     "q11": "solo",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "use_now",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "green"
    },
    "blurb": "地面に潜って奇襲し、飛び出すドリル攻撃で仕掛ける。奇襲や立ち回りで当てる。",
    "q2_levels": {
@@ -1586,7 +2036,16 @@
     "q11": "solo",
     "q2_old": "info",
     "q12": "sniper",
-    "q13": "aggro"
+    "q13": "aggro",
+    "q14": "sheriff",
+    "q15": "fake",
+    "q16": "trade",
+    "q17": "zone_delay",
+    "q18": "info",
+    "q19": "save",
+    "q20": "outfrag",
+    "q21": "competitive",
+    "q22": "cyan"
    },
    "blurb": "遠距離からヘッドショットを狙うスナイパー。離れた位置から正確な一発で仕留める。",
    "q2_levels": {
@@ -1614,7 +2073,16 @@
     "q11": "igl",
     "q2_old": "speed",
     "q12": "any",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "push",
+    "q16": "regroup",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "white"
    },
    "blurb": "ジャンプ・パックで敵陣に飛び込み、バリアで味方の前線を作る。位置取りで勝負し、先頭で仕掛ける。",
    "q2_levels": {
@@ -1643,7 +2111,16 @@
     "q11": "igl",
     "q2_old": "disrupt",
     "q12": "close",
-    "q13": "reposition"
+    "q13": "reposition",
+    "q14": "shotgun",
+    "q15": "push",
+    "q16": "rotate",
+    "q17": "zone_delay",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "unrated",
+    "q22": "white"
    },
    "blurb": "ボール状になって転がり回り、グラップルで敵陣をかく乱。裏取りや撹乱で相手を振り回す。",
    "q2_levels": {
@@ -1671,7 +2148,16 @@
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "precision",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "rotate",
+    "q17": "fallback",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "casual",
+    "q22": "green"
    },
    "blurb": "水の力で回復と妨害を行い、波で敵を押し返す。流れを読んでエリアをコントロール。",
    "q2_levels": {
@@ -1699,7 +2185,16 @@
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "rifle",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "abilities",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "hold_ground",
+    "q18": "engage",
+    "q19": "combo",
+    "q20": "fortify",
+    "q21": "competitive",
+    "q22": "white"
    },
    "blurb": "バリアでダメージを吸収し、そのエネルギーを火力に変える。味方を守りながら撃ち合う。",
    "q2_levels": {
@@ -1728,7 +2223,16 @@
     "q11": "igl",
     "q2_old": "info",
     "q12": "precision",
-    "q13": "coordinated"
+    "q13": "coordinated",
+    "q14": "sheriff",
+    "q15": "save",
+    "q16": "regroup",
+    "q17": "fallback",
+    "q18": "info",
+    "q19": "combo",
+    "q20": "change_plan",
+    "q21": "competitive",
+    "q22": "yellow"
    },
    "blurb": "調和のオーブで味方を回復し、不和のオーブで敵を狙いやすくする。後方から味方を支えつつ精密射撃。",
    "q2_levels": {
@@ -2612,6 +3116,772 @@
       "sigma": 8
      },
      "reason_phrase": "時間を稼いで解除を阻止するのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "text": "エコラウンド、何を買う？",
+   "weight": 7,
+   "choices": [
+    {
+     "id": "sheriff",
+     "label": "シェリフ",
+     "scores": {
+      "cassidy": 7,
+      "ashe": 7,
+      "hanzo": 7,
+      "widowmaker": 7,
+      "ana": 7,
+      "freja": 7,
+      "sierra": 7,
+      "baptiste": 7,
+      "illari": 7,
+      "zenyatta": 7,
+      "sojourn": 7,
+      "soldier76": 7
+     },
+     "reason_phrase": "エコラウンドはシェリフで精密射撃が好み"
+    },
+    {
+     "id": "shotgun",
+     "label": "ショットガン",
+     "scores": {
+      "reaper": 7,
+      "roadhog": 7,
+      "tracer": 7,
+      "junkerqueen": 7,
+      "doomfist": 7,
+      "hazard": 7,
+      "vendetta": 7,
+      "venture": 7,
+      "wreckingball": 7,
+      "mauga": 7,
+      "emre": 7,
+      "shion": 7
+     },
+     "reason_phrase": "エコラウンドはショットガンで接近戦が好み"
+    },
+    {
+     "id": "specter",
+     "label": "スペクター",
+     "scores": {
+      "genji": 7,
+      "echo": 7,
+      "pharah": 7,
+      "anran": 7,
+      "lucio": 7,
+      "kiriko": 7,
+      "moira": 7,
+      "sombra": 7,
+      "mizuki": 7,
+      "juno": 7
+     },
+     "reason_phrase": "エコラウンドはスペクターで走り撃ちが好み"
+    },
+    {
+     "id": "abilities",
+     "label": "銃は買わずにアビリティを全部買う",
+     "scores": {
+      "symmetra": 7,
+      "mei": 7,
+      "junkrat": 7,
+      "mercy": 7,
+      "lifeweaver": 7,
+      "jetpackcat": 7,
+      "bastion": 7,
+      "torbjorn": 7,
+      "brigitte": 7,
+      "doctrine": 7,
+      "orisa": 7,
+      "reinhardt": 7,
+      "sigma": 7,
+      "ramattra": 7,
+      "dva": 7,
+      "dmon": 7,
+      "domina": 7,
+      "zarya": 7,
+      "winston": 7,
+      "wuyang": 7
+     },
+     "reason_phrase": "エコラウンドは銃よりアビリティ重視が好み"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "text": "1vs3で残された。まずどうする？",
+   "weight": 6,
+   "choices": [
+    {
+     "id": "hide",
+     "label": "隠れて時間を使う",
+     "scores": {
+      "mei": 6,
+      "sigma": 6,
+      "bastion": 6,
+      "orisa": 6,
+      "ramattra": 6,
+      "doctrine": 6,
+      "torbjorn": 6,
+      "symmetra": 6,
+      "illari": 6,
+      "baptiste": 6
+     },
+     "reason_phrase": "1vs3では隠れて時間を使うのが好み"
+    },
+    {
+     "id": "push",
+     "label": "自分から詰める",
+     "scores": {
+      "doomfist": 6,
+      "genji": 6,
+      "tracer": 6,
+      "reaper": 6,
+      "echo": 6,
+      "pharah": 6,
+      "winston": 6,
+      "hazard": 6,
+      "wreckingball": 6,
+      "vendetta": 6,
+      "venture": 6,
+      "anran": 6,
+      "shion": 6,
+      "emre": 6,
+      "mauga": 6,
+      "junkerqueen": 6
+     },
+     "reason_phrase": "1vs3では自分から詰めるのが好み"
+    },
+    {
+     "id": "fake",
+     "label": "解除フェイクで釣る",
+     "scores": {
+      "sombra": 6,
+      "moira": 6,
+      "kiriko": 6,
+      "junkrat": 6,
+      "roadhog": 6,
+      "cassidy": 6,
+      "hanzo": 6,
+      "widowmaker": 6,
+      "ashe": 6,
+      "freja": 6,
+      "sierra": 6,
+      "sojourn": 6,
+      "soldier76": 6
+     },
+     "reason_phrase": "1vs3では解除フェイクで釣るのが好み"
+    },
+    {
+     "id": "save",
+     "label": "次のラウンドのために武器を残す",
+     "scores": {
+      "mercy": 6,
+      "lifeweaver": 6,
+      "brigitte": 6,
+      "ana": 6,
+      "lucio": 6,
+      "juno": 6,
+      "jetpackcat": 6,
+      "mizuki": 6,
+      "wuyang": 6,
+      "reinhardt": 6,
+      "dmon": 6,
+      "domina": 6,
+      "zarya": 6,
+      "zenyatta": 6,
+      "dva": 6
+     },
+     "reason_phrase": "1vs3では武器を残して次に備えるのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "text": "味方がやられた直後、どうする？",
+   "weight": 7,
+   "choices": [
+    {
+     "id": "trade",
+     "label": "すぐトレードしに行く",
+     "scores": {
+      "cassidy": 7,
+      "sojourn": 7,
+      "genji": 7,
+      "tracer": 7,
+      "reaper": 7,
+      "ashe": 7,
+      "hanzo": 7,
+      "widowmaker": 7,
+      "freja": 7,
+      "sierra": 7,
+      "soldier76": 7,
+      "pharah": 7,
+      "echo": 7,
+      "anran": 7,
+      "shion": 7,
+      "emre": 7,
+      "doomfist": 7,
+      "hazard": 7,
+      "mauga": 7
+     },
+     "reason_phrase": "味方がやられたらすぐトレードしに行くのが好み"
+    },
+    {
+     "id": "regroup",
+     "label": "一旦引いて立て直す",
+     "scores": {
+      "reinhardt": 7,
+      "sigma": 7,
+      "zarya": 7,
+      "orisa": 7,
+      "ramattra": 7,
+      "dmon": 7,
+      "domina": 7,
+      "winston": 7,
+      "roadhog": 7,
+      "brigitte": 7,
+      "baptiste": 7,
+      "ana": 7,
+      "zenyatta": 7
+     },
+     "reason_phrase": "味方がやられたら一旦引いて立て直すのが好み"
+    },
+    {
+     "id": "rotate",
+     "label": "報告して別の場所を守る",
+     "scores": {
+      "torbjorn": 7,
+      "symmetra": 7,
+      "bastion": 7,
+      "junkrat": 7,
+      "mei": 7,
+      "mercy": 7,
+      "lifeweaver": 7,
+      "kiriko": 7,
+      "sombra": 7,
+      "moira": 7,
+      "illari": 7,
+      "doctrine": 7,
+      "jetpackcat": 7,
+      "juno": 7,
+      "mizuki": 7,
+      "wuyang": 7,
+      "lucio": 7,
+      "dva": 7,
+      "wreckingball": 7,
+      "vendetta": 7,
+      "venture": 7,
+      "junkerqueen": 7
+     },
+     "reason_phrase": "味方がやられたら別の場所を守るのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "text": "防衛でサイトに1人。敵が来たら？",
+   "weight": 6,
+   "choices": [
+    {
+     "id": "hold_ground",
+     "label": "ギリギリまで粘る",
+     "scores": {
+      "orisa": 6,
+      "reinhardt": 6,
+      "roadhog": 6,
+      "sigma": 6,
+      "ramattra": 6,
+      "dmon": 6,
+      "domina": 6,
+      "zarya": 6,
+      "mauga": 6,
+      "brigitte": 6,
+      "bastion": 6,
+      "torbjorn": 6,
+      "junkrat": 6
+     },
+     "reason_phrase": "防衛では1人でもギリギリまで粘るのが好み"
+    },
+    {
+     "id": "fallback",
+     "label": "すぐ下がって味方を待つ",
+     "scores": {
+      "mercy": 6,
+      "lucio": 6,
+      "juno": 6,
+      "jetpackcat": 6,
+      "ana": 6,
+      "baptiste": 6,
+      "zenyatta": 6,
+      "lifeweaver": 6,
+      "moira": 6,
+      "mizuki": 6,
+      "wuyang": 6,
+      "kiriko": 6,
+      "doctrine": 6,
+      "illari": 6
+     },
+     "reason_phrase": "防衛では1人ならすぐ下がるのが好み"
+    },
+    {
+     "id": "zone_delay",
+     "label": "アビリティで遅らせる",
+     "scores": {
+      "mei": 6,
+      "symmetra": 6,
+      "sombra": 6,
+      "hanzo": 6,
+      "widowmaker": 6,
+      "ashe": 6,
+      "freja": 6,
+      "sierra": 6,
+      "cassidy": 6,
+      "soldier76": 6,
+      "sojourn": 6,
+      "genji": 6,
+      "tracer": 6,
+      "echo": 6,
+      "pharah": 6,
+      "reaper": 6,
+      "anran": 6,
+      "shion": 6,
+      "emre": 6,
+      "doomfist": 6,
+      "hazard": 6,
+      "winston": 6,
+      "dva": 6,
+      "wreckingball": 6,
+      "vendetta": 6,
+      "venture": 6,
+      "junkerqueen": 6
+     },
+     "reason_phrase": "防衛ではアビリティで遅らせるのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "text": "ラウンド開始、最初の20秒は？",
+   "weight": 6,
+   "choices": [
+    {
+     "id": "info",
+     "label": "情報を取りに行く",
+     "scores": {
+      "hanzo": 6,
+      "widowmaker": 6,
+      "sombra": 6,
+      "ashe": 6,
+      "freja": 6,
+      "sierra": 6,
+      "ana": 6,
+      "zenyatta": 6,
+      "cassidy": 6,
+      "soldier76": 6
+     },
+     "reason_phrase": "ラウンド開始は情報を取りに行くのが好み"
+    },
+    {
+     "id": "setup",
+     "label": "アビリティを準備する",
+     "scores": {
+      "symmetra": 6,
+      "torbjorn": 6,
+      "lifeweaver": 6,
+      "junkrat": 6,
+      "bastion": 6,
+      "mei": 6,
+      "illari": 6,
+      "baptiste": 6,
+      "doctrine": 6
+     },
+     "reason_phrase": "ラウンド開始はアビリティを準備するのが好み"
+    },
+    {
+     "id": "engage",
+     "label": "決めた位置へ一直線に向かう",
+     "scores": {
+      "winston": 6,
+      "dva": 6,
+      "doomfist": 6,
+      "hazard": 6,
+      "wreckingball": 6,
+      "reinhardt": 6,
+      "orisa": 6,
+      "sigma": 6,
+      "ramattra": 6,
+      "dmon": 6,
+      "domina": 6,
+      "zarya": 6,
+      "roadhog": 6,
+      "brigitte": 6,
+      "mauga": 6,
+      "junkerqueen": 6,
+      "genji": 6,
+      "tracer": 6,
+      "echo": 6,
+      "pharah": 6,
+      "reaper": 6,
+      "sojourn": 6,
+      "anran": 6,
+      "shion": 6,
+      "emre": 6,
+      "vendetta": 6,
+      "venture": 6,
+      "lucio": 6,
+      "mercy": 6,
+      "kiriko": 6,
+      "moira": 6,
+      "juno": 6,
+      "jetpackcat": 6,
+      "mizuki": 6,
+      "wuyang": 6
+     },
+     "reason_phrase": "ラウンド開始は決めた位置へ一直線が好み"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "text": "アルティメットが溜まったら？",
+   "weight": 8,
+   "choices": [
+    {
+     "id": "use_now",
+     "label": "すぐ使う",
+     "scores": {
+      "tracer": 8,
+      "genji": 8,
+      "doomfist": 8,
+      "reaper": 8,
+      "pharah": 8,
+      "echo": 8,
+      "anran": 8,
+      "shion": 8,
+      "emre": 8,
+      "vendetta": 8,
+      "venture": 8,
+      "moira": 8,
+      "sojourn": 8
+     },
+     "reason_phrase": "アルティメットが溜まったらすぐ使うのが好み"
+    },
+    {
+     "id": "save",
+     "label": "大事なラウンドまで取っておく",
+     "scores": {
+      "mei": 8,
+      "widowmaker": 8,
+      "hanzo": 8,
+      "ashe": 8,
+      "cassidy": 8,
+      "roadhog": 8,
+      "bastion": 8,
+      "junkrat": 8,
+      "torbjorn": 8,
+      "symmetra": 8,
+      "freja": 8,
+      "sierra": 8,
+      "soldier76": 8,
+      "lucio": 8
+     },
+     "reason_phrase": "アルティメットは大事なラウンドまで取っておくのが好み"
+    },
+    {
+     "id": "combo",
+     "label": "味方と合わせて使う",
+     "scores": {
+      "ana": 8,
+      "zarya": 8,
+      "reinhardt": 8,
+      "winston": 8,
+      "orisa": 8,
+      "ramattra": 8,
+      "sigma": 8,
+      "dmon": 8,
+      "domina": 8,
+      "baptiste": 8,
+      "mercy": 8,
+      "brigitte": 8,
+      "lifeweaver": 8,
+      "zenyatta": 8,
+      "kiriko": 8,
+      "sombra": 8,
+      "juno": 8,
+      "jetpackcat": 8,
+      "mizuki": 8,
+      "wuyang": 8,
+      "illari": 8,
+      "doctrine": 8,
+      "dva": 8,
+      "hazard": 8,
+      "wreckingball": 8,
+      "mauga": 8,
+      "junkerqueen": 8
+     },
+     "reason_phrase": "アルティメットは味方と合わせて使うのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "text": "負けているハーフ、どう立て直す？",
+   "weight": 6,
+   "choices": [
+    {
+     "id": "change_plan",
+     "label": "作戦を変える",
+     "scores": {
+      "ana": 6,
+      "lucio": 6,
+      "sigma": 6,
+      "baptiste": 6,
+      "zenyatta": 6,
+      "winston": 6,
+      "reinhardt": 6,
+      "sombra": 6
+     },
+     "reason_phrase": "負けているハーフは作戦を変えるのが好み"
+    },
+    {
+     "id": "outfrag",
+     "label": "撃ち合いで取り返す",
+     "scores": {
+      "soldier76": 6,
+      "ashe": 6,
+      "sojourn": 6,
+      "cassidy": 6,
+      "hanzo": 6,
+      "widowmaker": 6,
+      "genji": 6,
+      "tracer": 6,
+      "reaper": 6,
+      "pharah": 6,
+      "echo": 6,
+      "freja": 6,
+      "sierra": 6,
+      "anran": 6,
+      "shion": 6,
+      "emre": 6,
+      "mauga": 6,
+      "junkerqueen": 6,
+      "doomfist": 6,
+      "hazard": 6,
+      "vendetta": 6
+     },
+     "reason_phrase": "負けているハーフは撃ち合いで取り返すのが好み"
+    },
+    {
+     "id": "fortify",
+     "label": "エコで溜めて一気に買う",
+     "scores": {
+      "orisa": 6,
+      "mei": 6,
+      "bastion": 6,
+      "ramattra": 6,
+      "dmon": 6,
+      "domina": 6,
+      "zarya": 6,
+      "roadhog": 6,
+      "brigitte": 6,
+      "torbjorn": 6,
+      "junkrat": 6,
+      "symmetra": 6,
+      "mercy": 6,
+      "lifeweaver": 6,
+      "kiriko": 6,
+      "moira": 6,
+      "illari": 6,
+      "doctrine": 6,
+      "jetpackcat": 6,
+      "juno": 6,
+      "mizuki": 6,
+      "wuyang": 6,
+      "dva": 6,
+      "wreckingball": 6,
+      "venture": 6
+     },
+     "reason_phrase": "負けているハーフはエコで溜めて一気に買うのが好み"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "text": "よく遊ぶモードは？",
+   "weight": 4,
+   "choices": [
+    {
+     "id": "competitive",
+     "label": "コンペティティブ",
+     "scores": {
+      "cassidy": 4,
+      "ashe": 4,
+      "hanzo": 4,
+      "widowmaker": 4,
+      "genji": 4,
+      "tracer": 4,
+      "sojourn": 4,
+      "soldier76": 4,
+      "ana": 4,
+      "baptiste": 4,
+      "zenyatta": 4,
+      "reinhardt": 4,
+      "winston": 4,
+      "sigma": 4,
+      "zarya": 4
+     },
+     "reason_phrase": "コンペティティブをよく遊ぶ"
+    },
+    {
+     "id": "unrated",
+     "label": "アンレート",
+     "scores": {
+      "reaper": 4,
+      "pharah": 4,
+      "echo": 4,
+      "junkrat": 4,
+      "mei": 4,
+      "doomfist": 4,
+      "roadhog": 4,
+      "dva": 4,
+      "hazard": 4,
+      "wreckingball": 4,
+      "brigitte": 4,
+      "lucio": 4,
+      "moira": 4,
+      "kiriko": 4,
+      "sombra": 4,
+      "freja": 4,
+      "sierra": 4,
+      "anran": 4,
+      "shion": 4,
+      "emre": 4,
+      "orisa": 4,
+      "ramattra": 4,
+      "dmon": 4,
+      "domina": 4
+     },
+     "reason_phrase": "アンレートをよく遊ぶ"
+    },
+    {
+     "id": "casual",
+     "label": "スパイクラッシュなどのカジュアル",
+     "scores": {
+      "bastion": 4,
+      "torbjorn": 4,
+      "symmetra": 4,
+      "venture": 4,
+      "vendetta": 4,
+      "mercy": 4,
+      "lifeweaver": 4,
+      "jetpackcat": 4,
+      "juno": 4,
+      "mizuki": 4,
+      "wuyang": 4,
+      "illari": 4,
+      "doctrine": 4,
+      "mauga": 4,
+      "junkerqueen": 4
+     },
+     "reason_phrase": "スパイクラッシュなどカジュアルをよく遊ぶ"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "text": "クロスヘアの色は？",
+   "weight": 5,
+   "choices": [
+    {
+     "id": "green",
+     "label": "緑",
+     "scores": {
+      "genji": 5,
+      "lucio": 5,
+      "hanzo": 5,
+      "orisa": 5,
+      "bastion": 5,
+      "junkrat": 5,
+      "venture": 5,
+      "lifeweaver": 5,
+      "wuyang": 5,
+      "baptiste": 5,
+      "echo": 5
+     },
+     "reason_phrase": "クロスヘアの色は緑が好み"
+    },
+    {
+     "id": "cyan",
+     "label": "シアン",
+     "scores": {
+      "mei": 5,
+      "symmetra": 5,
+      "illari": 5,
+      "jetpackcat": 5,
+      "doctrine": 5,
+      "freja": 5,
+      "sierra": 5,
+      "sombra": 5,
+      "kiriko": 5,
+      "widowmaker": 5,
+      "ana": 5
+     },
+     "reason_phrase": "クロスヘアの色はシアンが好み"
+    },
+    {
+     "id": "yellow",
+     "label": "黄",
+     "scores": {
+      "mercy": 5,
+      "tracer": 5,
+      "juno": 5,
+      "brigitte": 5,
+      "zenyatta": 5,
+      "soldier76": 5,
+      "dmon": 5,
+      "mizuki": 5,
+      "sigma": 5
+     },
+     "reason_phrase": "クロスヘアの色は黄が好み"
+    },
+    {
+     "id": "red",
+     "label": "赤",
+     "scores": {
+      "reaper": 5,
+      "mauga": 5,
+      "moira": 5,
+      "doomfist": 5,
+      "junkerqueen": 5,
+      "hazard": 5,
+      "roadhog": 5,
+      "ashe": 5,
+      "cassidy": 5,
+      "vendetta": 5,
+      "emre": 5,
+      "pharah": 5
+     },
+     "reason_phrase": "クロスヘアの色は赤が好み"
+    },
+    {
+     "id": "white",
+     "label": "白",
+     "scores": {
+      "reinhardt": 5,
+      "zarya": 5,
+      "ramattra": 5,
+      "winston": 5,
+      "wreckingball": 5,
+      "domina": 5,
+      "torbjorn": 5,
+      "anran": 5,
+      "shion": 5,
+      "sojourn": 5,
+      "dva": 5
+     },
+     "reason_phrase": "クロスヘアの色は白が好み"
     }
    ]
   }
