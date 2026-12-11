@@ -139,10 +139,10 @@ if (
 // Legacy q9 id remaps
 const q9Cases: Array<{ raw: string; expect: string | null }> = [
   { raw: "q9-aoe", expect: "aoe" },
-  { raw: "q9-support", expect: "heal" },
+  { raw: "q9-support", expect: null }, // heal removed in 5-choice update
   { raw: "q9-melee", expect: "cc" },
   { raw: "q9-spray", expect: null },
-  { raw: "q9-heal", expect: "heal" },
+  { raw: "q9-heal", expect: null }, // heal removed in 5-choice update
 ];
 for (const c of q9Cases) {
   const decoded = decodeAnswers(

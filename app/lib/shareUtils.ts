@@ -64,13 +64,16 @@ function resolveRoleFromLegacy(
   return null;
 }
 
-/** Old q9 combat-feel ids → new ability-feel ids (null = drop gracefully). */
+/** Old q9 ids → current q9 ids (null = drop gracefully). */
 const Q9_LEGACY_MAP: Record<string, string | null> = {
+  // Legacy combat-feel ids (pre-1.3.0)
   aoe: "aoe",
-  support: "heal",
+  support: null, // heal was removed in ability update
   melee: "cc",
   precise: null,
   spray: null,
+  // Legacy ability-feel ids (1.3.0, pre-5-choice update)
+  heal: null, // removed in 5-choice ability update
 };
 
 const q9 = data.questions.find((q: any) => q.id === "q9");
