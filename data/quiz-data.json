@@ -1744,7 +1744,7 @@
    "choices": [
     {
      "id": "duelist_mobility",
-     "label": "高速移動：ジェット・ネオン・ウェイレイ",
+     "label": "ジェット・ネオン・ウェイレイ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "mobility",
@@ -1784,7 +1784,7 @@
     },
     {
      "id": "duelist_skirmish",
-     "label": "撃ち合い：レイナ・フェニックス・アイソ",
+     "label": "レイナ・フェニックス・アイソ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "skirmish",
@@ -1824,7 +1824,7 @@
     },
     {
      "id": "duelist_explosive",
-     "label": "爆発：レイズ",
+     "label": "レイズ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "explosive",
@@ -1860,7 +1860,7 @@
     },
     {
      "id": "duelist_disrupt",
-     "label": "妨害：ヨル・ハッシュ",
+     "label": "ヨル・ハッシュ",
      "role": "duelist",
      "role_ja": "デュエリスト",
      "archetype": "disrupt",
@@ -1907,7 +1907,7 @@
     },
     {
      "id": "initiator_recon_sniper",
-     "label": "索敵・精密：ソーヴァ・フェイド",
+     "label": "ソーヴァ・フェイド",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "recon_sniper",
@@ -1936,7 +1936,7 @@
     },
     {
      "id": "initiator_disrupt",
-     "label": "妨害：ブリーチ・KAY/O",
+     "label": "ブリーチ・KAY/O",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "disrupt",
@@ -1980,7 +1980,7 @@
     },
     {
      "id": "initiator_area_support",
-     "label": "エリア支援：スカイ・ゲッコー",
+     "label": "スカイ・ゲッコー",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "area_support",
@@ -2025,7 +2025,7 @@
     },
     {
      "id": "initiator_explosive",
-     "label": "爆発：テホ",
+     "label": "テホ",
      "role": "initiator",
      "role_ja": "イニシエーター",
      "archetype": "explosive",
@@ -2053,7 +2053,7 @@
     },
     {
      "id": "controller_area_support",
-     "label": "エリア支援：ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
+     "label": "ブリムストーン・ヴァイパー・アストラ・ハーバー・ミクス",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "area_support",
@@ -2099,7 +2099,7 @@
     },
     {
      "id": "controller_disrupt",
-     "label": "妨害：オーメン",
+     "label": "オーメン",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "disrupt",
@@ -2141,7 +2141,7 @@
     },
     {
      "id": "controller_skirmish",
-     "label": "撃ち合い：クローヴ",
+     "label": "クローヴ",
      "role": "controller",
      "role_ja": "コントローラー",
      "archetype": "skirmish",
@@ -2180,7 +2180,7 @@
     },
     {
      "id": "sentinel_area_support",
-     "label": "エリア支援：セージ・キルジョイ・デッドロック・ヴァイス",
+     "label": "セージ・キルジョイ・デッドロック・ヴァイス",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "area_support",
@@ -2227,7 +2227,7 @@
     },
     {
      "id": "sentinel_recon_sniper",
-     "label": "索敵・精密：サイファー・チェンバー",
+     "label": "サイファー・チェンバー",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "recon_sniper",
@@ -2258,7 +2258,7 @@
     },
     {
      "id": "sentinel_disrupt",
-     "label": "妨害：ヴィトー",
+     "label": "ヴィトー",
      "role": "sentinel",
      "role_ja": "センチネル",
      "archetype": "disrupt",
@@ -2305,12 +2305,12 @@
   },
   {
    "id": "q4",
-   "text": "エイムにはどれくらい自信がある？",
+   "text": "デスマッチはよくやる？",
    "weight": 8,
    "choices": [
     {
      "id": "high",
-     "label": "かなりある。ヘッドショットを狙う",
+     "label": "よく回す",
      "scores": {
       "ana": 8,
       "ashe": 8,
@@ -2327,11 +2327,11 @@
       "vendetta": 8,
       "widowmaker": 8
      },
-     "reason_phrase": "精密なエイムでヘッドショットを狙う"
+     "reason_phrase": "デスマッチで精密なエイムを磨くのが好み"
     },
     {
      "id": "normal",
-     "label": "普通",
+     "label": "たまにやる",
      "scores": {
       "anran": 8,
       "baptiste": 8,
@@ -2356,11 +2356,11 @@
       "zarya": 8,
       "zenyatta": 8
      },
-     "reason_phrase": "標準的なエイムで立ち回る"
+     "reason_phrase": "デスマッチより実戦での立ち回りが好み"
     },
     {
      "id": "low",
-     "label": "エイムより立ち回りやアビリティで勝ちたい",
+     "label": "ほぼやらない",
      "scores": {
       "brigitte": 8,
       "doctrine": 8,
@@ -2381,7 +2381,7 @@
       "winston": 8,
       "wreckingball": 8
      },
-     "reason_phrase": "エイムよりアビリティや立ち回りで勝負"
+     "reason_phrase": "デスマッチよりアビリティや立ち回りで勝負するのが好み"
     }
    ]
   },
@@ -2469,12 +2469,12 @@
   },
   {
    "id": "q6",
-   "text": "チームの中で自分がやりたいことは？",
+   "text": "試合後のスコアボードで一番うれしいのは？",
    "weight": 11,
    "choices": [
     {
      "id": "kill",
-     "label": "自分でキルを取る",
+     "label": "キル数がトップ",
      "scores": {
       "anran": 11,
       "ashe": 11,
@@ -2502,11 +2502,11 @@
       "venture": 11,
       "widowmaker": 11
      },
-     "reason_phrase": "自分でキルを取ることを重視"
+     "reason_phrase": "自分でキルを取ることが好み"
     },
     {
      "id": "assist",
-     "label": "味方のキルを作り出す",
+     "label": "アシスト数がトップ",
      "scores": {
       "ana": 11,
       "domina": 11,
@@ -2525,11 +2525,11 @@
       "zarya": 11,
       "zenyatta": 11
      },
-     "reason_phrase": "味方のキルを作り出すことを重視"
+     "reason_phrase": "味方のキルを作り出すことが好み"
     },
     {
      "id": "protect",
-     "label": "サイトを守ったり、回復・蘇生で立て直す",
+     "label": "プラント・解除数がトップ",
      "scores": {
       "baptiste": 11,
       "brigitte": 11,
@@ -2545,7 +2545,7 @@
       "sigma": 11,
       "wuyang": 11
      },
-     "reason_phrase": "サイトを守ったり、回復・蘇生で立て直すのが好み"
+     "reason_phrase": "サイトを守ったり立て直すのが好み"
     }
    ]
   },
