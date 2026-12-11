@@ -7,9 +7,11 @@ const heroes = data.heroes;
 const questions = data.questions;
 const questionMap = Object.fromEntries(questions.map((q: any) => [q.id, q]));
 
-// Display order: combined Q1, then Q12, ... Internal IDs kept for share-code compatibility.
+// Display order: q1 always first, then 9 random from pool of 17 questions.
+// All 18 question IDs (q1 + 17 pool) are included in ORDER for deterministic tie-breaking.
 // q2 / q3 / q8 are intentional gaps (share URL / result-code compatibility)
-export const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10"];
+export const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22"];
+export const POOL_QUESTIONS = ["q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22"];
 
 const M64 = BigInt(2) ** BigInt(64) - BigInt(1);
 
