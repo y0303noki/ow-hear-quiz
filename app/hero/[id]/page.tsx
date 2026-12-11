@@ -2,7 +2,6 @@ import quizData from "@/data/quiz-data.json";
 import { Hero, Question } from "../../lib/types";
 import { findSimilarHeroes } from "../../lib/similarity";
 import Link from "next/link";
-import HeroImage from "../../components/HeroImage";
 import { notFound } from "next/navigation";
 
 const data = quizData as any;
@@ -295,25 +294,45 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
   const valorantAgentGroups = getValorantAgents(hero);
   const similarHeroes = findSimilarHeroes(hero.id, 3);
 
+  const roleColors: { [key: string]: string } = {
+    tank: "border-blue-400 bg-blue-500/20",
+    damage: "border-red-400 bg-red-500/20",
+    support: "border-green-400 bg-green-500/20",
+  };
+
+  const roleTextColors: { [key: string]: string } = {
+    tank: "text-blue-400",
+    damage: "text-red-400",
+    support: "text-green-400",
+  };
+
   return (
     <div className="min-h-screen px-4 py-8">
       <div className="max-w-4xl w-full mx-auto space-y-8">
         {/* Hero header */}
         <div className="flex flex-col items-center space-y-4">
-          <HeroImage
-            heroId={hero.id}
-            heroName={hero.name_ja}
-            role={hero.role}
-            size="large"
-          />
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl md:text-4xl font-bold">{hero.name_ja}</h1>
-            <p className="text-xl text-gray-400">{hero.name_en}</p>
-            <div className="inline-block px-4 py-1 rounded-full bg-gray-800 text-sm">
-              {hero.role_ja}
+          <div className={`rounded-lg border-2 p-8 ${roleColors[hero.role]}`}>
+            <div className="text-center space-y-3">
+              <h1 className="text-4xl md:text-5xl font-bold">{hero.name_ja}</h1>
+              <p className="text-xl text-gray-400">{hero.name_en}</p>
+              <div className={`inline-block px-4 py-1 rounded-full text-sm font-semibold ${roleTextColors[hero.role]}`}>
+                {hero.role_ja}
+              </div>
             </div>
           </div>
           <p className="text-center text-gray-300 max-w-2xl">{hero.blurb}</p>
+          
+          {/* Official link */}
+          {hero.officialUrl && (
+            <a
+              href={hero.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block px-6 py-2 rounded-lg border-2 ${roleColors[hero.role]} ${roleTextColors[hero.role]} hover:bg-opacity-30 transition-all font-semibold`}
+            >
+              公式ページで見る →
+            </a>
+          )}
         </div>
 
         {/* Recommendations */}
@@ -368,15 +387,10 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
                 <Link
                   key={simHero.id}
                   href={`/hero/${simHero.id}`}
-                  className="flex flex-col items-center space-y-2 p-3 rounded-lg hover:bg-gray-700 transition-colors"
+                  className={`flex flex-col items-center space-y-2 p-4 rounded-lg border-2 ${roleColors[simHero.role]} hover:border-opacity-80 transition-all`}
                 >
-                  <HeroImage
-                    heroId={simHero.id}
-                    heroName={simHero.name_ja}
-                    role={simHero.role}
-                    size="medium"
-                  />
                   <p className="text-sm font-bold text-center">{simHero.name_ja}</p>
+                  <p className={`text-xs ${roleTextColors[simHero.role]}`}>{simHero.role_ja}</p>
                 </Link>
               ))}
             </div>
@@ -403,7 +417,7 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
 
         {/* Footer */}
         <footer className="text-xs text-gray-500 text-center pt-8">
-          非公式ファンメイド診断です。イラストは非公式のファンアートです。
+          非公式ファンメイド診断です。
         </footer>
       </div>
     </div>

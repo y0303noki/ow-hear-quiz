@@ -50,20 +50,7 @@ export async function GET(
     );
     const fontData = fs.readFileSync(fontPath);
 
-    // Load hero image (PNG for Satori compatibility)
-    const heroImagePath = path.join(
-      process.cwd(),
-      `public/heroes-og/${topHero.id}.png`
-    );
-    let heroImageBase64 = "";
-    try {
-      const imgBuffer = fs.readFileSync(heroImagePath);
-      heroImageBase64 = `data:image/png;base64,${imgBuffer.toString("base64")}`;
-    } catch (e) {
-      console.error("Failed to load hero image:", e);
-    }
-
-    // Wrap ImageResponse in try/catch to handle Satori errors
+    // Text-only OG image - no hero artwork
     return new ImageResponse(
       (
         <div
@@ -73,104 +60,91 @@ export async function GET(
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "flex-start",
+            justifyContent: "center",
             backgroundColor: "#0f172a",
-            padding: "50px 60px",
+            padding: "60px",
           }}
         >
+          {/* Site Title */}
+          <div
+            style={{
+              display: "flex",
+              fontSize: 32,
+              fontWeight: 700,
+              color: "#94a3b8",
+              marginBottom: "40px",
+            }}
+          >
+            VALORANTプレイヤー向け OWヒーロー診断
+          </div>
+
+          {/* TOP1 Hero Card */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: "20px",
-              width: "100%",
+              justifyContent: "center",
+              backgroundColor: `${roleColor}20`,
+              border: `5px solid ${roleColor}`,
+              borderRadius: "24px",
+              padding: "60px 100px",
+              marginBottom: "30px",
             }}
           >
-            {/* Title */}
             <div
               style={{
                 display: "flex",
-                fontSize: 36,
-                fontWeight: 700,
-                color: "#e2e8f0",
-                marginTop: "0px",
-                marginBottom: "10px",
-              }}
-            >
-              VALORANTプレイヤー向け OWヒーロー診断
-            </div>
-
-            {/* Hero Image */}
-            {heroImageBase64 && (
-              <img
-                src={heroImageBase64}
-                width={220}
-                height={220}
-                style={{
-                  borderRadius: "16px",
-                  border: `4px solid ${roleColor}`,
-                }}
-                alt={topHero.name_ja}
-              />
-            )}
-
-            {/* Hero Name */}
-            <div
-              style={{
-                display: "flex",
-                fontSize: 56,
+                fontSize: 80,
                 fontWeight: 700,
                 color: "#ffffff",
-                marginTop: "10px",
+                marginBottom: "15px",
               }}
             >
               {topHero.name_ja}
             </div>
-
-            {/* Role */}
             <div
               style={{
                 display: "flex",
-                fontSize: 32,
+                fontSize: 40,
                 fontWeight: 600,
                 color: roleColor,
               }}
             >
               {topHero.role_ja}
             </div>
+          </div>
 
-            {/* 2nd and 3rd place */}
-            {secondHero && thirdHero && (
+          {/* 2nd and 3rd place */}
+          {secondHero && thirdHero && (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                gap: "30px",
+                marginTop: "10px",
+              }}
+            >
               <div
                 style={{
                   display: "flex",
-                  flexDirection: "row",
-                  gap: "24px",
-                  marginTop: "12px",
+                  fontSize: 24,
+                  color: "#cbd5e1",
                 }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 24,
-                    color: "#94a3b8",
-                  }}
-                >
-                  2位: {secondHero.name_ja}
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 24,
-                    color: "#94a3b8",
-                  }}
-                >
-                  3位: {thirdHero.name_ja}
-                </div>
+                2位: {secondHero.name_ja}
               </div>
-            )}
-          </div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 24,
+                  color: "#cbd5e1",
+                }}
+              >
+                3位: {thirdHero.name_ja}
+              </div>
+            </div>
+          )}
         </div>
       ),
       {

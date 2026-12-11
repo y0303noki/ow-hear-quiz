@@ -128,6 +128,7 @@ export function scoreQuiz(
       score: scores[h.id],
       blurb: fixBlurb(h, answerMap),
       reasons,
+      officialUrl: h.officialUrl,
     };
   });
 }
@@ -159,6 +160,7 @@ export function scoreQuizWithBottom(
       score: scores[h.id],
       blurb: fixBlurb(h, answerMap),
       reasons: Array.isArray(reasons) ? reasons : [reasons],
+      officialUrl: h.officialUrl,
     };
   };
 
