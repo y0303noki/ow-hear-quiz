@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: "OWヒーロー診断",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
       },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "VALORANTプレイヤー向け OWヒーロー診断",
     description:
       "VALORANTのプレイスタイルから、あなたにぴったりのオーバーウォッチヒーローを診断します。",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
 };
 
