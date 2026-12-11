@@ -5,7 +5,7 @@ const questions = quizData.questions;
 const heroes = quizData.heroes;
 const questionMap = Object.fromEntries(questions.map((q) => [q.id, q]));
 
-const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q10"];
+const ORDER = ["q1", "q12", "q4", "q5", "q6", "q11", "q7", "q9", "q13", "q10"];
 const M64 = BigInt(2) ** BigInt(64) - BigInt(1);
 const SAMPLE = 50000;
 

@@ -18,6 +18,7 @@ function generateRandomAnswers(): Answer[] {
     "q11",
     "q7",
     "q9",
+    "q13",
     "q10",
   ]) {
     const question = questions.find((q) => q.id === qid)!;
@@ -116,7 +117,7 @@ const legacyEncoded = encodeURIComponent(
 const legacyDecoded = decodeAnswers(legacyEncoded);
 if (
   !legacyDecoded ||
-  !legacyDecoded.find((a) => a.questionId === "q1" && a.choiceId === "duelist_mobility") ||
+  !legacyDecoded.find((a) => a.questionId === "q1" && a.choiceId === "duelist") ||
   legacyDecoded.some((a) => a.questionId === "q2") ||
   legacyDecoded.some((a) => a.questionId === "q9")
 ) {
@@ -130,7 +131,7 @@ if (
     failed++;
   } else {
     console.log(
-      `✓ Legacy share URL migrates to duelist_mobility (q9-precise dropped) → ${legacyResult.top3[0].name_ja}`
+      `✓ Legacy share URL migrates to duelist (q9-precise dropped) → ${legacyResult.top3[0].name_ja}`
     );
     passed++;
   }
@@ -139,14 +140,14 @@ if (
 // Legacy q9 id remaps
 const q9Cases: Array<{ raw: string; expect: string | null }> = [
   { raw: "q9-aoe", expect: "aoe" },
-  { raw: "q9-support", expect: "heal" },
+  { raw: "q9-support", expect: null }, // heal removed in 5-choice update
   { raw: "q9-melee", expect: "cc" },
   { raw: "q9-spray", expect: null },
-  { raw: "q9-heal", expect: "heal" },
+  { raw: "q9-heal", expect: null }, // heal removed in 5-choice update
 ];
 for (const c of q9Cases) {
   const decoded = decodeAnswers(
-    encodeURIComponent(`q1-duelist_mobility,${c.raw}`)
+    encodeURIComponent(`q1-duelist,${c.raw}`)
   );
   const q9Ans = decoded?.find((a) => a.questionId === "q9");
   const got = q9Ans?.choiceId ?? null;
