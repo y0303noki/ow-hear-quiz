@@ -5,7 +5,6 @@ import SharedResultClient from "./SharedResultClient";
 
 type Props = {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const topHero = result.top3[0];
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ow-hear-quiz.vercel.app";
 
-    // Server-rendered OG image with hero art
+    // Server-rendered text-only OG image
     const ogImageUrl = `${baseUrl}/api/og/${encodeURIComponent(code)}`;
 
     return {

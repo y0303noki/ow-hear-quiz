@@ -13,12 +13,20 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     url: "https://ow-hear-quiz.vercel.app",
     siteName: "OWヒーロー診断",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "VALORANTプレイヤー向け OWヒーロー診断",
     description:
       "VALORANTのプレイスタイルから、あなたにぴったりのオーバーウォッチヒーローを診断します。",
+    images: ["/og-image.png"],
   },
 };
 

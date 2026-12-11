@@ -6,6 +6,7 @@ export interface Hero {
   role_ja: string;
   subrole: string;
   release_no: number;
+  officialUrl?: string;
   profile: {
     q1: string; // VALORANT role (duelist / initiator / controller / sentinel)
     q2: string; // primary archetype
@@ -78,6 +79,7 @@ export interface ScoredHero {
   score: number;
   blurb: string;
   reasons: string[];
+  officialUrl?: string;
 }
 
 export interface QuizResult {
