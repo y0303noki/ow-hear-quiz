@@ -3,9 +3,7 @@ import { Answer } from "./types";
 
 const data = quizData as any;
 const q1 = data.questions.find((q: any) => q.id === "q1");
-const agentArchetype: Record<string, string> = q1?.agent_archetype || {};
-const agentRole: Record<string, string> = q1?.agent_role || {};
-const validCombinedIds = new Set(
+const validRoleIds = new Set(
   (q1?.choices || []).map((c: any) => c.id as string)
 );
 
@@ -17,52 +15,76 @@ const OLD_ROLES = new Set([
   "flex",
 ]);
 
-function resolveArchetypeFromChoice(choiceId: string): string | null {
-  if (agentArchetype[choiceId]) return agentArchetype[choiceId];
+const OLD_ARCHETYPES = [
+  "mobility",
+  "skirmish",
+  "explosive",
+  "disrupt",
+  "recon_sniper",
+  "area_support",
+];
 
-  // Group ids like duelist_mobility / flex_skirmish / initiator_disrupt
+/**
+ * Extract role from legacy combined ID (e.g. "duelist_mobility" → "duelist")
+ * or return the ID as-is if it's already a simple role.
+ */
+function extractRoleFromCombinedId(choiceId: string): string | null {
+  // If it's already a valid simple role, return it
+  if (validRoleIds.has(choiceId)) return choiceId;
+  
+  // Check if it's a combined ID like "duelist_mobility"
   const parts = choiceId.split("_");
   if (parts.length >= 2) {
+    const maybeRole = parts[0];
     const maybeArch = parts.slice(1).join("_");
-    if (
-      [
-        "mobility",
-        "skirmish",
-        "explosive",
-        "disrupt",
-        "recon_sniper",
-        "area_support",
-      ].includes(maybeArch)
-    ) {
-      return maybeArch;
+    if (OLD_ROLES.has(maybeRole) && OLD_ARCHETYPES.includes(maybeArch)) {
+      // It's a legacy combined ID, return just the role part
+      if (maybeRole === "flex") {
+        // flex_* → map to a default role (duelist as fallback)
+        return "duelist";
+      }
+      return maybeRole;
     }
   }
+  
+  // Unknown format
   return null;
 }
 
-function resolveRoleFromLegacy(
+/**
+ * Resolve role from legacy q1+q2 format.
+ * q1 = old role (duelist/initiator/controller/sentinel/flex)
+ * q2 = agent name or group id
+ */
+function resolveRoleFromLegacyQ1Q2(
   roleChoice: string,
   agentOrGroupId: string
 ): string | null {
+  // If q1 is a non-flex role, use it
   if (roleChoice && roleChoice !== "flex" && OLD_ROLES.has(roleChoice)) {
     return roleChoice;
   }
-  // Flex (or unknown): prefer the agent's official role
-  if (agentRole[agentOrGroupId]) return agentRole[agentOrGroupId];
-
-  // Group id may already start with a role
-  const parts = agentOrGroupId.split("_");
-  if (parts.length >= 2 && OLD_ROLES.has(parts[0]) && parts[0] !== "flex") {
-    return parts[0];
-  }
-  // flex_<archetype> group — pick first role that has that archetype combo
-  const arch = resolveArchetypeFromChoice(agentOrGroupId);
-  if (arch) {
-    const match = (q1?.choices || []).find((c: any) => c.archetype === arch);
-    return match?.role || null;
-  }
+  
+  // For flex, try to extract from q2
+  // q2 could be an agent name or a group ID like "duelist_mobility"
+  const extracted = extractRoleFromCombinedId(agentOrGroupId);
+  if (extracted) return extracted;
+  
+  // Default fallback for flex
+  if (roleChoice === "flex") return "duelist";
+  
   return null;
 }
+
+/** Old q6 ids → current q6 ids (assist redesign). */
+const Q6_LEGACY_MAP: Record<string, string> = {
+  kill: "low",
+  assist: "high",
+  protect: "normal"
+};
+
+const q6 = data.questions.find((q: any) => q.id === "q6");
+const validQ6Ids = new Set((q6?.choices || []).map((c: any) => c.id as string));
 
 /** Old q9 ids → current q9 ids (null = drop gracefully). */
 const Q9_LEGACY_MAP: Record<string, string | null> = {
@@ -81,8 +103,9 @@ const validQ9Ids = new Set((q9?.choices || []).map((c: any) => c.id as string));
 
 /**
  * Normalize answers for scoring.
- * - New format: q1=<role>_<archetype>, no q2
- * - Legacy: q1=<role>, q2=<agent|group> → q1=<role>_<archetype>
+ * - New format: q1=<role> (simple 4-choice)
+ * - Legacy combined IDs: q1=<role>_<archetype> → q1=<role>
+ * - Legacy q1+q2: q1=<role>, q2=<agent|group> → q1=<role>
  * - Legacy q9 combat-feel ids → ability-feel ids (or dropped)
  * Drops q2 after migration. q2/q3/q8 remain intentional ID gaps.
  */
@@ -92,27 +115,54 @@ export function normalizeAnswers(answers: Answer[]): Answer[] {
 
   let migrated = answers;
 
+  // Handle legacy q1+q2 format (old share URLs with separate q1 and q2)
   if (q1Ans && OLD_ROLES.has(q1Ans.choiceId) && q2Ans) {
-    const arch = resolveArchetypeFromChoice(q2Ans.choiceId);
-    const role = resolveRoleFromLegacy(q1Ans.choiceId, q2Ans.choiceId);
-    if (arch && role) {
-      const combined = `${role}_${arch}`;
-      if (validCombinedIds.has(combined)) {
-        migrated = answers.map((a) =>
-          a.questionId === "q1"
-            ? {
-                ...a,
-                choiceId: combined,
-                choiceLabel: a.choiceLabel || combined,
-              }
-            : a
-        );
-      }
+    const role = resolveRoleFromLegacyQ1Q2(q1Ans.choiceId, q2Ans.choiceId);
+    if (role && validRoleIds.has(role)) {
+      migrated = answers.map((a) =>
+        a.questionId === "q1"
+          ? {
+              ...a,
+              choiceId: role,
+              choiceLabel: a.choiceLabel || role,
+            }
+          : a
+      );
+    }
+  } 
+  // Handle legacy combined IDs (q1=duelist_mobility etc)
+  else if (q1Ans && !validRoleIds.has(q1Ans.choiceId)) {
+    const role = extractRoleFromCombinedId(q1Ans.choiceId);
+    if (role && validRoleIds.has(role)) {
+      migrated = answers.map((a) =>
+        a.questionId === "q1"
+          ? {
+              ...a,
+              choiceId: role,
+              choiceLabel: a.choiceLabel || role,
+            }
+          : a
+      );
     }
   }
 
-  // Already combined, or migration done — drop legacy q2
+  // Drop legacy q2 (archetype is no longer used)
   migrated = migrated.filter((a) => a.questionId !== "q2");
+
+  // Migrate legacy q6 choice ids (kill/assist/protect → low/high/normal)
+  migrated = migrated.map((a) => {
+    if (a.questionId !== "q6") return a;
+    if (validQ6Ids.has(a.choiceId)) return a;
+    if (Object.prototype.hasOwnProperty.call(Q6_LEGACY_MAP, a.choiceId)) {
+      const mapped = Q6_LEGACY_MAP[a.choiceId];
+      return {
+        ...a,
+        choiceId: mapped,
+        choiceLabel: a.choiceLabel || mapped,
+      };
+    }
+    return a;
+  });
 
   // Migrate or drop legacy q9 choice ids from old share URLs
   migrated = migrated.flatMap((a) => {
