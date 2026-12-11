@@ -289,7 +289,7 @@
     "q6": "normal",
     "q7": "mobile",
     "q9": "hold",
-    "q10": "mysterious",
+    "q10": "cool",
     "q11": "igl",
     "q2_old": "info",
     "q12": "precision",
@@ -344,7 +344,7 @@
     "q6": "normal",
     "q7": "normal",
     "q9": "cc",
-    "q10": "cute",
+    "q10": "wild",
     "q11": "follow",
     "q2_old": "setup",
     "q12": "any",
@@ -733,7 +733,7 @@
     "q6": "normal",
     "q7": "mobile",
     "q9": "mobility",
-    "q10": "mecha",
+    "q10": "cute",
     "q11": "follow",
     "q2_old": "info",
     "q12": "rifle",
@@ -955,7 +955,7 @@
     "q6": "high",
     "q7": "anchor",
     "q9": "hold",
-    "q10": "wild",
+    "q10": "cute",
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "rifle",
@@ -1176,7 +1176,7 @@
     "q6": "normal",
     "q7": "anchor",
     "q9": "hold",
-    "q10": "mysterious",
+    "q10": "wild",
     "q11": "igl",
     "q2_old": "smoke",
     "q12": "any",
@@ -1396,7 +1396,7 @@
     "q6": "high",
     "q7": "anchor",
     "q9": "hold",
-    "q10": "mecha",
+    "q10": "cool",
     "q11": "follow",
     "q2_old": "smoke",
     "q12": "any",
@@ -1450,7 +1450,7 @@
     "q6": "low",
     "q7": "mobile",
     "q9": "mobility",
-    "q10": "mysterious",
+    "q10": "cute",
     "q11": "solo",
     "q2_old": "speed",
     "q12": "close",
@@ -2210,11 +2210,9 @@
       "bastion": 11,
       "doctrine": 11,
       "echo": 11,
-      "jetpackcat": 11,
       "orisa": 11,
       "ramattra": 11,
       "sigma": 11,
-      "symmetra": 11,
       "torbjorn": 11,
       "winston": 11,
       "zenyatta": 11
@@ -2239,7 +2237,9 @@
       "sierra": 11,
       "sojourn": 11,
       "soldier76": 11,
-      "widowmaker": 11
+      "widowmaker": 11,
+      "symmetra": 11,
+      "baptiste": 11
      },
      "reason_phrase": "クール・スタイリッシュな見た目が好み"
     },
@@ -2247,14 +2247,16 @@
      "id": "cute",
      "label": "かわいい・ポップ",
      "scores": {
-      "brigitte": 11,
       "dva": 11,
       "juno": 11,
       "lucio": 11,
       "mercy": 11,
       "mizuki": 11,
       "venture": 11,
-      "wuyang": 11
+      "wuyang": 11,
+      "tracer": 11,
+      "mei": 11,
+      "jetpackcat": 11
      },
      "reason_phrase": "かわいい・ポップな見た目が好み"
     },
@@ -2269,10 +2271,11 @@
       "junkrat": 11,
       "junkerqueen": 11,
       "mauga": 11,
-      "mei": 11,
       "roadhog": 11,
       "wreckingball": 11,
-      "zarya": 11
+      "zarya": 11,
+      "reinhardt": 11,
+      "brigitte": 11
      },
      "reason_phrase": "ワイルドな見た目が好み"
     },
@@ -2280,14 +2283,11 @@
      "id": "mysterious",
      "label": "ミステリアス",
      "scores": {
-      "baptiste": 11,
       "illari": 11,
       "lifeweaver": 11,
       "moira": 11,
       "reaper": 11,
-      "reinhardt": 11,
       "sombra": 11,
-      "tracer": 11,
       "vendetta": 11
      },
      "reason_phrase": "ミステリアスな見た目が好み"
