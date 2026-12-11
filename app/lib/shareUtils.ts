@@ -101,6 +101,12 @@ const Q9_LEGACY_MAP: Record<string, string | null> = {
 const q9 = data.questions.find((q: any) => q.id === "q9");
 const validQ9Ids = new Set((q9?.choices || []).map((c: any) => c.id as string));
 
+/** Old q10 ids → drop gracefully (q10 redesigned to visual aesthetics). */
+const Q10_LEGACY_IDS = new Set(["skill", "team", "deny", "survive"]);
+
+const q10 = data.questions.find((q: any) => q.id === "q10");
+const validQ10Ids = new Set((q10?.choices || []).map((c: any) => c.id as string));
+
 /**
  * Normalize answers for scoring.
  * - New format: q1=<role> (simple 4-choice)
@@ -181,6 +187,14 @@ export function normalizeAnswers(answers: Answer[]): Answer[] {
     }
     // Unknown q9 id — drop gracefully
     return [];
+  });
+
+  // Drop legacy q10 choice ids (q10 was redesigned to visual aesthetics)
+  migrated = migrated.filter((a) => {
+    if (a.questionId !== "q10") return true;
+    if (validQ10Ids.has(a.choiceId)) return true;
+    // Legacy q10 ids (skill/team/deny/survive) — drop gracefully
+    return !Q10_LEGACY_IDS.has(a.choiceId);
   });
 
   return migrated;
