@@ -90,7 +90,9 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
 
       {/* Header banner */}
       <div
-        className={`relative ${isTop ? "px-6 pt-7 pb-5 md:px-8 md:pt-8 md:pb-6" : "px-5 pt-6 pb-4"}`}
+        className={`relative ${
+          isTop ? "px-6 pt-16 pb-5 md:px-8 md:pt-20 md:pb-6" : "px-5 pt-16 pb-4"
+        }`}
       >
         {/* Role-tinted radial glow */}
         <div
@@ -100,7 +102,23 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
           aria-hidden="true"
         />
 
-        {/* Large watermark emblem */}
+        {/* Rank typographic watermark (top-left) */}
+        <div
+          className={`pointer-events-none absolute select-none ${
+            isTop ? "left-3 top-2 md:left-5 md:top-3" : "left-2 top-1.5"
+          } ${theme.text} ${isTop ? "opacity-[0.18]" : "opacity-[0.16]"}`}
+          aria-hidden="true"
+        >
+          <span
+            className={`font-black italic tracking-tighter leading-none ${
+              isTop ? "text-7xl md:text-8xl" : "text-5xl"
+            }`}
+          >
+            {String(rank).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* Large watermark emblem (top-right) */}
         <div
           className={`pointer-events-none absolute ${
             isTop ? "right-2 top-2 md:right-4 md:top-3" : "right-1 top-2"
@@ -114,25 +132,12 @@ export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
           />
         </div>
 
-        <div className={`relative flex ${isTop ? "flex-col items-center text-center" : "items-start gap-3"}`}>
-          {/* Rank crest */}
-          <div
-            className={`flex shrink-0 items-center justify-center border ${theme.border} bg-slate-950/70 ${
-              isTop
-                ? "mb-4 h-16 w-16 rounded-2xl md:h-[4.5rem] md:w-[4.5rem]"
-                : "h-12 w-12 rounded-xl"
-            }`}
-          >
-            <span
-              className={`font-black tracking-tight ${theme.text} ${
-                isTop ? "text-2xl md:text-3xl" : "text-lg"
-              }`}
-            >
-              #{rank}
-            </span>
-          </div>
-
-          <div className={`min-w-0 ${isTop ? "w-full space-y-3" : "space-y-2 flex-1"}`}>
+        <div
+          className={`relative flex ${
+            isTop ? "flex-col items-center text-center" : "items-start"
+          }`}
+        >
+          <div className={`min-w-0 ${isTop ? "w-full space-y-3" : "w-full space-y-2"}`}>
             <div className={isTop ? "space-y-1.5" : "space-y-1"}>
               <h2
                 className={`font-bold leading-tight text-white ${
