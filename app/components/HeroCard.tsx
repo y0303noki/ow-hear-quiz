@@ -1,4 +1,5 @@
 import { ScoredHero } from "../lib/types";
+import RoleEmblem from "./RoleEmblem";
 
 interface HeroCardProps {
   hero: ScoredHero;
@@ -6,79 +7,212 @@ interface HeroCardProps {
   isTop: boolean;
 }
 
-const roleColors = {
-  tank: "border-blue-400 bg-blue-500/10",
-  damage: "border-red-400 bg-red-500/10",
-  support: "border-green-400 bg-green-500/10",
-};
+const roleTheme = {
+  tank: {
+    accent: "from-blue-400 via-blue-500 to-blue-600",
+    glow: "bg-blue-500/25",
+    border: "border-blue-400/50",
+    ring: "shadow-[0_0_0_1px_rgba(96,165,250,0.35),0_12px_40px_-12px_rgba(37,99,235,0.55)]",
+    text: "text-blue-300",
+    pill: "bg-blue-500/15 text-blue-200 border-blue-400/40",
+    chip: "bg-blue-500/10 border-blue-400/25 text-blue-100/90",
+    sheen: "from-blue-400/15 via-transparent to-transparent",
+    button:
+      "border-blue-400/50 text-blue-200 hover:bg-blue-500/20 hover:border-blue-300",
+  },
+  damage: {
+    accent: "from-rose-400 via-red-500 to-red-700",
+    glow: "bg-red-500/25",
+    border: "border-red-400/50",
+    ring: "shadow-[0_0_0_1px_rgba(248,113,113,0.35),0_12px_40px_-12px_rgba(220,38,38,0.55)]",
+    text: "text-red-300",
+    pill: "bg-red-500/15 text-red-200 border-red-400/40",
+    chip: "bg-red-500/10 border-red-400/25 text-red-100/90",
+    sheen: "from-red-400/15 via-transparent to-transparent",
+    button:
+      "border-red-400/50 text-red-200 hover:bg-red-500/20 hover:border-red-300",
+  },
+  support: {
+    accent: "from-emerald-400 via-green-500 to-emerald-700",
+    glow: "bg-emerald-500/25",
+    border: "border-emerald-400/50",
+    ring: "shadow-[0_0_0_1px_rgba(52,211,153,0.35),0_12px_40px_-12px_rgba(16,185,129,0.5)]",
+    text: "text-emerald-300",
+    pill: "bg-emerald-500/15 text-emerald-200 border-emerald-400/40",
+    chip: "bg-emerald-500/10 border-emerald-400/25 text-emerald-100/90",
+    sheen: "from-emerald-400/15 via-transparent to-transparent",
+    button:
+      "border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-300",
+  },
+} as const;
 
-const roleTextColors = {
-  tank: "text-blue-400",
-  damage: "text-red-400",
-  support: "text-green-400",
-};
-
-const roleBgColors = {
-  tank: "bg-blue-500/20",
-  damage: "bg-red-500/20",
-  support: "bg-green-500/20",
-};
+function getTheme(role: string) {
+  return roleTheme[role as keyof typeof roleTheme] || roleTheme.damage;
+}
 
 export default function HeroCard({ hero, rank, isTop }: HeroCardProps) {
-  const roleColor = roleColors[hero.role as keyof typeof roleColors] || roleColors.damage;
-  const roleTextColor = roleTextColors[hero.role as keyof typeof roleTextColors] || roleTextColors.damage;
-  const roleBgColor = roleBgColors[hero.role as keyof typeof roleBgColors] || roleBgColors.damage;
+  const theme = getTheme(hero.role);
+  const reasonLimit = isTop ? 4 : 2;
+  const reasons = hero.reasons.slice(0, reasonLimit);
 
   return (
-    <div
-      className={`rounded-lg border-2 p-6 ${roleColor} ${
-        isTop ? "md:p-8" : ""
-      }`}
+    <article
+      className={`relative overflow-hidden rounded-xl border ${theme.border} ${theme.ring} ${
+        isTop ? "p-0" : "p-0"
+      } bg-gradient-to-br from-slate-900 via-[#0c1220] to-slate-950`}
     >
-      <div className="flex flex-col items-center space-y-4">
-        {/* Rank badge */}
-        <div className="flex items-center gap-2">
-          <span className={`text-2xl font-bold ${roleTextColor}`}>
-            {rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉"} {rank}位
-          </span>
+      {/* Top accent bar */}
+      <div
+        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.accent}`}
+        aria-hidden="true"
+      />
+
+      {/* Diagonal sheen */}
+      <div
+        className={`pointer-events-none absolute -inset-x-8 -top-16 h-40 rotate-[-12deg] bg-gradient-to-r ${theme.sheen}`}
+        aria-hidden="true"
+      />
+
+      {/* Geometric corner lines */}
+      <div
+        className="pointer-events-none absolute right-0 top-0 h-24 w-24 opacity-30"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 96 96" className={`h-full w-full ${theme.text}`}>
+          <path
+            d="M96 0 L96 48 M96 0 L48 0 M80 16 L96 16 M80 16 L80 0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
+      </div>
+
+      {/* Header banner */}
+      <div
+        className={`relative ${isTop ? "px-6 pt-7 pb-5 md:px-8 md:pt-8 md:pb-6" : "px-5 pt-6 pb-4"}`}
+      >
+        {/* Role-tinted radial glow */}
+        <div
+          className={`pointer-events-none absolute ${
+            isTop ? "-left-8 -top-10 h-48 w-48" : "-left-6 -top-8 h-36 w-36"
+          } rounded-full ${theme.glow} blur-3xl`}
+          aria-hidden="true"
+        />
+
+        {/* Large watermark emblem */}
+        <div
+          className={`pointer-events-none absolute ${
+            isTop ? "right-2 top-2 md:right-4 md:top-3" : "right-1 top-2"
+          } ${theme.text} opacity-[0.12]`}
+          aria-hidden="true"
+        >
+          <RoleEmblem
+            role={hero.role}
+            variant="watermark"
+            className={isTop ? "h-28 w-28 md:h-36 md:w-36" : "h-20 w-20"}
+          />
         </div>
 
-        {/* Hero name card */}
-        <div className={`w-full max-w-md rounded-lg ${roleBgColor} border-2 ${roleColor} p-6 text-center space-y-3`}>
-          <h2 className={`${isTop ? "text-4xl" : "text-3xl"} font-bold`}>{hero.name_ja}</h2>
-          <p className={`${roleTextColor} font-semibold text-lg`}>{hero.role_ja}</p>
-          
-          {/* Official link */}
-          {hero.officialUrl && (
-            <a
-              href={hero.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-block mt-3 px-6 py-2 rounded-lg border-2 ${roleColor} ${roleTextColor} hover:${roleBgColor} transition-all font-semibold`}
+        <div className={`relative flex ${isTop ? "flex-col items-center text-center" : "items-start gap-3"}`}>
+          {/* Rank crest */}
+          <div
+            className={`flex shrink-0 items-center justify-center border ${theme.border} bg-slate-950/70 ${
+              isTop
+                ? "mb-4 h-16 w-16 rounded-2xl md:h-[4.5rem] md:w-[4.5rem]"
+                : "h-12 w-12 rounded-xl"
+            }`}
+          >
+            <span
+              className={`font-black tracking-tight ${theme.text} ${
+                isTop ? "text-2xl md:text-3xl" : "text-lg"
+              }`}
             >
-              公式ページで見る →
-            </a>
-          )}
+              #{rank}
+            </span>
+          </div>
+
+          <div className={`min-w-0 ${isTop ? "w-full space-y-3" : "space-y-2 flex-1"}`}>
+            <div className={isTop ? "space-y-1.5" : "space-y-1"}>
+              <h2
+                className={`font-bold leading-tight text-white ${
+                  isTop ? "text-3xl md:text-5xl" : "text-2xl"
+                }`}
+              >
+                {hero.name_ja}
+              </h2>
+              <p
+                className={`font-semibold uppercase tracking-[0.22em] text-slate-400 ${
+                  isTop ? "text-xs md:text-sm" : "text-[10px]"
+                }`}
+              >
+                {hero.name_en}
+              </p>
+            </div>
+
+            {/* Role pill + emblem badge */}
+            <div className={`flex ${isTop ? "justify-center" : "justify-start"}`}>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${theme.pill}`}
+              >
+                <RoleEmblem role={hero.role} className="h-3.5 w-3.5" />
+                {hero.role_ja}
+              </span>
+            </div>
+          </div>
         </div>
+      </div>
 
-        {/* Blurb */}
-        <p className="text-gray-300 text-sm md:text-base text-center leading-relaxed">{hero.blurb}</p>
+      {/* Divider */}
+      <div
+        className={`mx-5 h-px bg-gradient-to-r from-transparent via-slate-600/60 to-transparent ${
+          isTop ? "md:mx-8" : ""
+        }`}
+        aria-hidden="true"
+      />
 
-        {/* Reasons */}
-        {hero.reasons.length > 0 && (
-          <div className="w-full space-y-2 pt-2">
-            <h3 className="font-semibold text-sm text-gray-400">選ばれた理由:</h3>
-            <ul className="space-y-1">
-              {hero.reasons.slice(0, isTop ? 4 : 2).map((reason, idx) => (
-                <li key={idx} className="text-sm text-gray-300 flex items-start">
-                  <span className="mr-2">•</span>
-                  <span>{reason}</span>
+      {/* Body */}
+      <div className={`space-y-4 ${isTop ? "px-6 py-5 md:px-8 md:py-6" : "px-5 py-4"}`}>
+        <p
+          className={`leading-relaxed text-slate-300 ${
+            isTop ? "text-center text-sm md:text-base" : "text-sm"
+          }`}
+        >
+          {hero.blurb}
+        </p>
+
+        {reasons.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              選ばれた理由
+            </h3>
+            <ul className={`flex flex-col gap-2 ${isTop ? "" : ""}`}>
+              {reasons.map((reason, idx) => (
+                <li
+                  key={idx}
+                  className={`rounded-md border px-3 py-2 text-sm leading-snug ${theme.chip}`}
+                >
+                  {reason}
                 </li>
               ))}
             </ul>
           </div>
         )}
+
+        {hero.officialUrl && (
+          <div className={isTop ? "pt-1 text-center" : "pt-0.5"}>
+            <a
+              href={hero.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${theme.button}`}
+            >
+              公式ページで見る
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
