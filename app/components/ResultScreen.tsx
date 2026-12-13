@@ -36,11 +36,11 @@ export default function ResultScreen({
   const topHero = result.top3[0];
 
   return (
-    <div className="min-h-screen flex flex-col px-4 py-8">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-gray-900 via-[#0b1220] to-gray-950 px-4 py-8">
       <div className="max-w-4xl w-full mx-auto space-y-8">
         {/* Title */}
         <div className="text-center space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold">診断結果</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">診断結果</h1>
           <p className="text-gray-400">あなたにおすすめのヒーロー</p>
         </div>
 
@@ -64,7 +64,7 @@ export default function ResultScreen({
           <div className="text-center">
             <button
               onClick={onRestart}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-lg transition-all"
+              className="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold py-3 px-8 rounded-lg transition-all"
             >
               自分も診断する
             </button>
@@ -80,11 +80,14 @@ export default function ResultScreen({
 
         {/* Opposite heroes section */}
         <div className="space-y-4 pt-8">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-900/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              Opposite
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-100">
               真逆のヒーロー TOP3
             </h2>
-            <p className="text-sm text-gray-400 mt-2">
+            <p className="text-sm text-slate-400">
               あなたのプレイスタイルとは対照的なヒーロー
             </p>
           </div>
