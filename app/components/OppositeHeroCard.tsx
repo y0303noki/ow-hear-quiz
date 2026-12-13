@@ -69,7 +69,7 @@ export default function OppositeHeroCard({ hero, rank }: OppositeHeroCardProps) 
         <RoleEmblem role={hero.role} variant="watermark" className="h-16 w-16" />
       </div>
 
-      <div className="relative space-y-2 px-4 pb-4 pl-5 pt-12">
+      <div className="relative space-y-2 px-4 pb-4 pl-5 pt-14">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded border border-slate-500/40 bg-slate-800/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-400">
