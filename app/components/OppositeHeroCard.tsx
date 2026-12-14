@@ -51,59 +51,58 @@ export default function OppositeHeroCard({ hero, rank }: OppositeHeroCardProps) 
         aria-hidden="true"
       />
 
-      {/* Watermark */}
+      {/* Rank typographic watermark (top-left) */}
       <div
-        className={`pointer-events-none absolute -right-1 top-1 ${theme.text} opacity-[0.08]`}
+        className={`pointer-events-none absolute left-3 top-1 select-none ${theme.text} opacity-[0.16]`}
+        aria-hidden="true"
+      >
+        <span className="text-5xl font-black italic leading-none tracking-tighter">
+          {String(rank).padStart(2, "0")}
+        </span>
+      </div>
+
+      {/* Large watermark emblem (top-right) */}
+      <div
+        className={`pointer-events-none absolute right-1 top-1 ${theme.text} opacity-[0.1]`}
         aria-hidden="true"
       >
         <RoleEmblem role={hero.role} variant="watermark" className="h-16 w-16" />
       </div>
 
-      <div className="relative flex items-start gap-3 p-4 pl-5">
-        {/* Rank + 真逆 badge stack */}
-        <div className="flex shrink-0 flex-col items-center gap-1.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-600/80 bg-slate-950/80">
-            <span className="text-lg font-black tracking-tight text-slate-300">
-              #{rank}
+      <div className="relative space-y-2 px-4 pb-4 pl-5 pt-14">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded border border-slate-500/40 bg-slate-800/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+              真逆
+            </span>
+            <h3 className="text-lg font-bold text-slate-100">{hero.name_ja}</h3>
+            <span
+              className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-semibold ${theme.pill}`}
+            >
+              <RoleEmblem role={hero.role} className="h-3 w-3" />
+              {hero.role_ja}
             </span>
           </div>
-          <span className="rounded border border-slate-500/40 bg-slate-800/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-400">
-            真逆
-          </span>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            {hero.name_en}
+          </p>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-bold text-slate-100">{hero.name_ja}</h3>
-              <span
-                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-semibold ${theme.pill}`}
-              >
-                <RoleEmblem role={hero.role} className="h-3 w-3" />
-                {hero.role_ja}
-              </span>
-            </div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              {hero.name_en}
-            </p>
-          </div>
+        {reason && (
+          <p className="text-sm leading-snug text-slate-400">{reason}</p>
+        )}
 
-          {reason && (
-            <p className="text-sm leading-snug text-slate-400">{reason}</p>
-          )}
-
-          {hero.officialUrl && (
-            <a
-              href={hero.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded border border-slate-600/70 px-2.5 py-1 text-xs font-semibold text-slate-300 transition-colors hover:border-slate-400 hover:bg-slate-800/60 hover:text-white"
-            >
-              公式ページで見る
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
+        {hero.officialUrl && (
+          <a
+            href={hero.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded border border-slate-600/70 px-2.5 py-1 text-xs font-semibold text-slate-300 transition-colors hover:border-slate-400 hover:bg-slate-800/60 hover:text-white"
+          >
+            公式ページで見る
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
     </article>
   );
